@@ -1,0 +1,15 @@
+{
+  "name": "Badge Counter",
+  "slug": "badge",
+  "tag": "anime-badge",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/badge.js",
+      "content": "// Sakuga Badge: a status/notification counter pill that pops on a spring with ticks &  when updated.\n(() => {\nfunction component(fx) {\nconst { at, esc, squashy, Spring, ticks, kira, sfx, hollow } = fx;\n\nclass SakugaBadge extends fx.Base {\n  static observedAttributes = ['count', 'tone'];\n  static css = `\n    .wrap { display: inline-flex; align-items: center; gap: 10px; }\n    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 2.5px solid var(--sk-ink); border-radius: 999px; background: var(--sk-card); font: italic 800 13.5px/1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; box-shadow: 3px 4px 0 var(--sk-soft); cursor: pointer; will-change: transform; }\n    .cnt { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--sk-acc); color: #fff; font: 800 12px/1 inherit; will-change: transform; }`;\n\n  get count() { return this._cnt; }\n  set count(v) { this._cnt = Math.max(0, Number(v) || 0); this.sync(); }\n\n  render() {\n    this._cnt = Math.max(0, Number(this.getAttribute('count')) || 3);\n    const label = esc(this.getAttribute('label') || 'Notifications');\n    return `<div class=\"wrap\">\n      <button class=\"pill\" type=\"button\"><span>${label}</span><span class=\"cnt\">${this._cnt}</span></button>\n    </div>`;\n  }\n\n  setup() {\n    this.pill = this.$('.pill'); this.cnt = this.$('.cnt');\n    this.sq = squashy(this.pill, { low: 0.8, wide: 0.25 });\n    this.pop = new Spring(1, 520, 14);\n    this.pill.addEventListener('click', () => this.bump());\n  }\n\n  bump(by = 1) {\n    this._cnt += by;\n    this.sync();\n    this.pop.x = 1.45;\n    const c = at(this.cnt);\n    ticks(c.x, c.y - 14, { n: 3, r: 4, len: 10, dir: -Math.PI / 2, fan: 0.55, life: 0.35 });\n    kira(c.x + 12, c.y - 10, { r: 9, life: 0.6 });\n    sfx('pon', c.x, c.y - 28, { size: 62, rot: -0.08, life: 0.5, ...hollow() });\n    this.emit('change', { count: this._cnt });\n  }\n\n  sync() { if (this.cnt) this.cnt.textContent = this._cnt; }\n\n  frame(dt) {\n    this.sq.step(dt);\n    const p = this.pop.step(dt);\n    this.cnt.style.transform = Math.abs(p - 1) < 0.002 ? '' : `scale(${p.toFixed(3)})`;\n  }\n}\nfx.define('anime-badge', SakugaBadge);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-badge label=\"Inbox\" count=\"3\"></anime-badge>",
+  "attrs": "label, count",
+  "events": "change (e.detail: count); method el.bump(n)"
+}

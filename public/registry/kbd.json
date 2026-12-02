@@ -1,0 +1,15 @@
+{
+  "name": "Keycap",
+  "slug": "kbd",
+  "tag": "anime-kbd",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/kbd.js",
+      "content": "// Sakuga Kbd: an interactive 3D keycap that squashes down on click or real keyboard press, kicking up dust & .\n(() => {\nfunction component(fx) {\nconst { at, esc, squashy, puff, ticks, sfx, hollow } = fx;\n\nclass SakugaKbd extends fx.Base {\n  static css = `\n    .key { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 36px; padding: 0 11px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 10px; background: var(--sk-card); color: var(--sk-ink); font: italic 800 13.5px/1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; box-shadow: 0 5px 0 var(--sk-ink); cursor: pointer; user-select: none; will-change: transform; }\n    .key:active, .key.down { transform: translateY(3px); box-shadow: 0 2px 0 var(--sk-ink); }`;\n\n  render() {\n    const label = esc(this.getAttribute('key') || this.textContent.trim() || 'Space');\n    return `<button class=\"key\" type=\"button\">${label}</button>`;\n  }\n\n  setup() {\n    this.k = this.$('.key');\n    this.sq = squashy(this.k, { low: 0.8, wide: 0.25 });\n    const fire = () => {\n      this.sq.pop.x = 1.15;\n      const c = at(this.k);\n      puff(c.x, c.y + 16, { n: 3, size: 6, vx: 0, vy: 10, life: 0.4 });\n      ticks(c.x, c.y - 16, { n: 2, r: 4, len: 10, dir: -Math.PI / 2, fan: 0.5, life: 0.3 });\n      sfx('kachi', c.x, c.y - 28, { size: 64, rot: -0.06, life: 0.5, ...hollow() });\n      this.emit('press');\n    };\n    this.k.addEventListener('click', fire);\n    const targetKey = (this.getAttribute('bind') || '').toLowerCase();\n    if (targetKey) {\n      this._kd = (e) => { if (e.key.toLowerCase() === targetKey && !e.repeat) { this.k.classList.add('down'); fire(); } };\n      this._ku = (e) => { if (e.key.toLowerCase() === targetKey) this.k.classList.remove('down'); };\n      document.addEventListener('keydown', this._kd);\n      document.addEventListener('keyup', this._ku);\n    }\n  }\n  disconnectedCallback() {\n    super.disconnectedCallback();\n    if (this._kd) document.removeEventListener('keydown', this._kd);\n    if (this._ku) document.removeEventListener('keyup', this._ku);\n  }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-kbd', SakugaKbd);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<div class=\"inline-row\"><anime-kbd key=\"K\" bind=\"k\"></anime-kbd><anime-kbd key=\"Space\"></anime-kbd></div>",
+  "attrs": "key, bind (keyboard shortcut)",
+  "events": "press"
+}

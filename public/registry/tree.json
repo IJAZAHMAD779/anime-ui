@@ -1,0 +1,15 @@
+{
+  "name": "File Tree",
+  "slug": "tree",
+  "tag": "anime-tree",
+  "category": "navigation",
+  "files": [
+    {
+      "path": "components/tree.js",
+      "content": "// Sakuga Tree: an expandable file/folder tree where toggling folders squashes the row and pops ticks & .\n(() => {\nfunction component(fx) {\nconst { at, esc, ticks, sfx, hollow } = fx;\n\nclass SakugaTree extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 320px; }\n    .box { padding: 10px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .row { width: 100%; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--sk-ink); font-weight: 700; font-size: 13.5px; cursor: pointer; text-align: left; }\n    .row:hover { background: var(--sk-surf, #f4f6fa); }\n    .ch { padding-left: 18px; }\n    .ch.hid { display: none; }`;\n\n  render() {\n    return `<div class=\"box\" role=\"tree\">\n      <div class=\"node\">\n        <button class=\"row dir\" type=\"button\" aria-expanded=\"true\"><span>▾ 📁</span><span>anime-vfx/</span></button>\n        <div class=\"ch\">\n          <button class=\"row file\" type=\"button\"><span>📄</span><span>core.js</span></button>\n          <button class=\"row dir2\" type=\"button\" aria-expanded=\"true\"><span>▾ 📁</span><span>components/</span></button>\n          <div class=\"ch\">\n            <button class=\"row file\" type=\"button\"><span>⚡</span><span>button.js</span></button>\n            <button class=\"row file\" type=\"button\"><span>⚡</span><span>toggle.js</span></button>\n          </div>\n        </div>\n      </div>\n    </div>`;\n  }\n\n  setup() {\n    this.$$('.dir, .dir2').forEach((d) => {\n      d.addEventListener('click', () => {\n        const ch = d.nextElementSibling;\n        const open = ch.classList.toggle('hid') === false;\n        d.setAttribute('aria-expanded', String(open));\n        d.firstElementChild.textContent = open ? '▾ 📁' : '▸ 📁';\n        const c = at(d);\n        ticks(c.x - c.w / 2 + 12, c.y, { n: 2, r: 4, len: 9, dir: -Math.PI / 2, fan: 0.5, life: 0.3 });\n        sfx('kachi', c.x + 20, c.y - 18, { size: 60, rot: -0.06, life: 0.45, ...hollow() });\n      });\n    });\n    this.$$('.file').forEach((f) => f.addEventListener('click', () => {\n      const c = at(f);\n      ticks(c.x + c.w / 2, c.y, { n: 2, r: 4, len: 9, dir: 0, fan: 0.4, life: 0.3 });\n      this.emit('select', { file: f.textContent.trim() });\n    }));\n  }\n}\nfx.define('anime-tree', SakugaTree);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-tree></anime-tree>",
+  "attrs": "Accessible role=\"tree\"",
+  "events": "select (e.detail: file)"
+}

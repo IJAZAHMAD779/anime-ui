@@ -1,0 +1,143 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const WORDMARKS = [
+  { text: "HARMONIC", style: { fontFamily: "var(--font-archivo), sans-serif", textTransform: "uppercase" as const, letterSpacing: "-0.01em" } },
+  { text: "SAKUGA FX", style: { fontFamily: "var(--font-unbounded), sans-serif", fontWeight: 700, letterSpacing: "0.02em" } },
+  { text: "ZERO DEPS", style: { fontFamily: "var(--font-syncopate), sans-serif", fontWeight: 700, fontSize: "calc(26 * var(--u))", letterSpacing: "0.04em" } },
+  { text: "CANVAS 2D", style: { fontFamily: "var(--font-michroma), sans-serif", fontSize: "calc(25 * var(--u))", letterSpacing: "0.06em" } },
+  { text: "SHADOW DOM", style: { fontWeight: 300, fontSize: "calc(28 * var(--u))", letterSpacing: "0.42em" } },
+  { text: "100 Elements", style: { fontWeight: 600, letterSpacing: "-0.03em" } },
+  { text: "INTERNALS", style: { fontFamily: "var(--font-unbounded), sans-serif", fontWeight: 700, letterSpacing: "0.02em" } },
+  { text: "SPRING KIT", style: { fontFamily: "var(--font-archivo), sans-serif", textTransform: "uppercase" as const } },
+];
+
+export function VelocityMarquee() {
+  const secRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sec = secRef.current;
+    const track = trackRef.current;
+    const list = listRef.current;
+    if (!sec || !track || !list) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let visible = false;
+    let x = 0;
+    let boost = 0;
+    let lastScroll = window.scrollY;
+    let lastTime = performance.now();
+    let rafId = 0;
+
+    const onScroll = () => {
+      const sy = window.scrollY;
+      boost += Math.abs(sy - lastScroll) * 2.2;
+      lastScroll = sy;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const tick = (now: number) => {
+      if (!visible) {
+        rafId = 0;
+        return;
+      }
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const isPhone = window.innerWidth <= 820;
+      const mult = isPhone ? 2.4 : 1;
+      const speed = (70 + boost) * (window.innerWidth / 1536) * mult;
+      x -= speed * dt;
+      boost *= Math.pow(0.04, dt);
+
+      const listW = list.offsetWidth;
+      if (listW > 0 && -x >= listW) {
+        x += listW;
+      }
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = Boolean(entries[0]?.isIntersecting);
+        if (visible && !rafId) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(sec);
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={secRef}
+      className="w-full bg-[#f4f7fb] max-md:!pt-[44px] max-md:!pb-[16px]"
+      style={{
+        paddingTop: "calc(72 * var(--u))",
+        paddingBottom: "calc(40 * var(--u))",
+      }}
+    >
+      <p
+        className="text-center m-0 max-md:!text-[14px] max-md:!px-[24px]"
+        style={{
+          fontSize: "calc(20.66 * var(--u))",
+          letterSpacing: "0.033em",
+          color: "rgba(15, 20, 30, 0.38)",
+        }}
+      >
+        Engineered for teams and developers building expressive web apps
+      </p>
+
+      <div
+        className="w-full overflow-hidden max-md:!mt-[28px]"
+        style={{
+          marginTop: "calc(52 * var(--u))",
+          maskImage:
+            "linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%)",
+        }}
+      >
+        <div ref={trackRef} className="flex w-max will-change-transform">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              ref={dup === 0 ? listRef : undefined}
+              aria-hidden={dup === 1}
+              className="flex items-center text-[#0c0e12] max-md:!h-[32px] max-md:!gap-[48px] max-md:!pr-[48px]"
+              style={{
+                height: "calc(48 * var(--u))",
+                gap: "calc(96 * var(--u))",
+                paddingRight: "calc(96 * var(--u))",
+                fontSize: "calc(30 * var(--u))",
+                lineHeight: 1,
+              }}
+            >
+              {WORDMARKS.map((w) => (
+                <span
+                  key={w.text}
+                  className="whitespace-nowrap select-none max-md:!text-[20px]"
+                  style={w.style}
+                >
+                  {w.text}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

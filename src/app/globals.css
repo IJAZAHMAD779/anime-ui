@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+  --font-unbounded: "Unbounded", sans-serif;
+  --font-syncopate: "Syncopate", sans-serif;
+  --font-michroma: "Michroma", sans-serif;
+  --font-archivo: "Archivo Black", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --u: calc(100vw / 1536);
+  --bg: #f4f7fb;
+  --surface: #eaedf4;
+  --surface-2: #e1e6f0;
+  --text: #111418;
+  --secondary: #3f4552;
+  --mute: #6b7280;
+  --border: rgba(17, 20, 24, 0.1);
+  --acc: #ff5512;
+  --soft: #b8c7e0;
+  --pri: #16191f;
+  --panel-dark: #12151b;
+
+  /* Sakuga / Anime UI Web Component Variables */
+  --sk-card: #ffffff;
+  --sk-surf: #f4f6fa;
+  --sk-surf-2: #eaeef5;
+  --sk-ink: #111418;
+  --sk-dim: #6b7280;
+  --sk-soft: #b8c7e0;
+  --sk-pri: var(--acc);
+  --sk-pri-ink: #ffffff;
+  --sk-acc: var(--acc);
+  --sk-acc-soft: color-mix(in srgb, var(--sk-acc) 14%, var(--sk-card));
+  --sk-track: #d0d7e3;
+  --sk-fill: var(--sk-acc);
+  --sk-on-pri: #ffffff;
+  --sk-btn-line: var(--sk-ink);
+  --sk-alt-line: var(--sk-ink);
+  --sk-tick: var(--sk-ink);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --u: calc(100vw / 390);
+  }
+}
+
+.hero-u {
+  --u: min(calc(100vw / 1536), calc(100vh / 864));
+}
+
+@media (max-width: 820px) {
+  .hero-u {
+    --u: calc(100vw / 390);
+  }
+}
+
+html.dark {
+  --bg: #0b0a16;
+  --surface: #131126;
+  --surface-2: #1b1836;
+  --text: #f3f2ff;
+  --secondary: #b9b5db;
+  --mute: #8883b0;
+  --border: rgba(184, 179, 255, 0.14);
+
+  --sk-card: #16142c;
+  --sk-surf: #1e1b3a;
+  --sk-surf-2: #262247;
+  --sk-ink: #f3f2ff;
+  --sk-dim: #9d98c7;
+  --sk-track: #2a264d;
+  --sk-pri-ink: #ffffff;
+  --sk-acc-soft: color-mix(in srgb, var(--sk-acc) 20%, var(--sk-card));
+  --sk-btn-line: var(--sk-soft);
+  --sk-alt-line: #8883b0;
+  --sk-tick: #f3f2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--acc);
+  color: #ffffff;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(var(--border) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+.inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.inline-stack {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+}

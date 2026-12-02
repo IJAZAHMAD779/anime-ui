@@ -1,0 +1,15 @@
+{
+  "name": "Cron Builder",
+  "slug": "cron",
+  "tag": "anime-cron",
+  "category": "workflows",
+  "files": [
+    {
+      "path": "components/cron.js",
+      "content": "// Sakuga Cron: a 5-field cron schedule builder with human-readable translation &  on preset switch.\n(() => {\nfunction component(fx) {\nconst { at, esc, squashy, ticks, sfx, hollow } = fx;\n\nclass SakugaCron extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 340px; }\n    .box { padding: 12px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); display: grid; gap: 9px; }\n    .expr { padding: 8px 10px; border: 2px solid var(--sk-ink); border-radius: 10px; background: var(--sk-ink, #111418); color: #fff; font: 800 14px/1 ui-monospace, monospace; text-align: center; letter-spacing: .08em; }\n    .desc { font-size: 12.5px; font-weight: 700; color: var(--sk-acc); text-align: center; }\n    .btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }\n    .b { padding: 4px 10px; border: 2px solid var(--sk-ink); border-radius: 99px; background: var(--sk-surf, #f4f6fa); font-size: 11.5px; font-weight: 800; cursor: pointer; will-change: transform; }\n    .b.act { background: var(--sk-soft); }`;\n\n  render() {\n    this.presets = [\n      { expr: '*/5 * * * *', desc: 'Every 5 minutes', lbl: '5m' },\n      { expr: '0 9 * * 1-5', desc: 'Weekdays at 09:00', lbl: 'Workdays' },\n      { expr: '0 0 * * 0', desc: 'Every Sunday at midnight', lbl: 'Weekly' },\n    ];\n    this.cur = this.presets[1];\n    return `<div class=\"box\">\n      <div class=\"expr\">${esc(this.cur.expr)}</div>\n      <div class=\"desc\">${esc(this.cur.desc)}</div>\n      <div class=\"btns\">${this.presets.map((p, i) => `<button class=\"b${i === 1 ? ' act' : ''}\" type=\"button\" data-i=\"${i}\">${p.lbl}</button>`).join('')}</div>\n    </div>`;\n  }\n\n  setup() {\n    this.expr = this.$('.expr'); this.desc = this.$('.desc');\n    this.btns = this.$$('.b');\n    this.sqs = this.btns.map((b) => squashy(b, { low: 0.78, wide: 0.24 }));\n    this.btns.forEach((b, i) => b.addEventListener('click', () => {\n      this.cur = this.presets[i];\n      this.expr.textContent = this.cur.expr; this.desc.textContent = this.cur.desc;\n      this.btns.forEach((x, j) => x.classList.toggle('act', j === i));\n      const c = at(b);\n      ticks(c.x, c.y - 14, { n: 2, r: 4, len: 9, dir: -Math.PI / 2, fan: 0.5, life: 0.3 });\n      sfx('pon', c.x, c.y - 26, { size: 60, rot: -0.06, life: 0.48, ...hollow() });\n      this.emit('change', this.cur);\n    }));\n  }\n\n  frame(dt) { this.sqs.forEach((s) => s.step(dt)); }\n}\nfx.define('anime-cron', SakugaCron);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-cron></anime-cron>",
+  "attrs": "5-field cron expression builder",
+  "events": "change (e.detail: expr, desc)"
+}

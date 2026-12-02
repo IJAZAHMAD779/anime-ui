@@ -1,0 +1,15 @@
+{
+  "name": "Color Swatches",
+  "slug": "color",
+  "tag": "anime-color",
+  "category": "pickers",
+  "files": [
+    {
+      "path": "components/color.js",
+      "content": "// Sakuga Color: a swatch picker where picking a colour squashes the swatch, fires a ring, ticks & kira glint.\n(() => {\nfunction component(fx) {\nconst { at, esc, Spring, ring, ticks, kira, sfx, hollow } = fx;\n\nclass SakugaColor extends fx.Base {\n  static delegates = true;\n  static formAssociated = true;\n  static observedAttributes = ['value'];\n  static css = `\n    .row { display: inline-flex; flex-wrap: wrap; gap: 10px; padding: 6px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .sw { width: 32px; height: 32px; border: 2.5px solid var(--sk-ink); border-radius: 10px; cursor: pointer; position: relative; padding: 0; will-change: transform; }\n    .sw[aria-checked=\"true\"] { outline: 2.5px solid var(--sk-acc); outline-offset: 2px; }`;\n\n  get value() { return this._val; }\n  set value(v) { this._val = v; this.sync(); }\n\n  render() {\n    this.colors = (this.getAttribute('colors') || '#ff5fa8,#8f8df7,#1d1a4a,#00c2a8,#ffb703,#ef476f').split(',').map((s) => s.trim());\n    this._val = this.getAttribute('value') || this.colors[0];\n    const label = esc(this.getAttribute('label') || 'Color');\n    return `<div class=\"row\" role=\"radiogroup\" aria-label=\"${label}\">\n      ${this.colors.map((c, i) => `<button class=\"sw\" type=\"button\" role=\"radio\" data-i=\"${i}\" data-c=\"${esc(c)}\" aria-label=\"${esc(c)}\" style=\"background:${esc(c)}\"></button>`).join('')}\n    </div>`;\n  }\n\n  setup() {\n    this.btns = this.$$('.sw');\n    this.springs = this.btns.map(() => new Spring(1, 520, 14));\n    this.sync();\n\n    this.btns.forEach((b, i) => b.addEventListener('click', () => {\n      this._val = b.dataset.c;\n      this.sync();\n      this.springs[i].x = 0.72;\n      const c = at(b);\n      ring(c.x, c.y, { rx: 22, ry: 22, life: 0.42, w: 3.5 });\n      ticks(c.x, c.y - 18, { n: 3, r: 6, len: 12, dir: -Math.PI / 2, fan: 0.55, life: 0.38 });\n      kira(c.x + 12, c.y - 12, { r: 10, life: 0.7 });\n      sfx('kachi', c.x, c.y - 34, { size: 70, rot: -0.08, life: 0.55, ...hollow() });\n      this.emit('change', { value: this._val });\n    }));\n  }\n\n  sync() {\n    this.btns?.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.c === this._val)));\n    this.internals?.setFormValue(this._val);\n  }\n\n  frame(dt) {\n    this.btns.forEach((b, i) => {\n      const s = this.springs[i].step(dt);\n      b.style.transform = Math.abs(s - 1) < 0.002 ? '' : `scale(${s.toFixed(3)})`;\n    });\n  }\n}\nfx.define('anime-color', SakugaColor);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-color label=\"Accent\"></anime-color>",
+  "attrs": "value, colors (comma-separated), label, name",
+  "events": "change (e.detail: value)"
+}

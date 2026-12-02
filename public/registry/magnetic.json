@@ -1,0 +1,15 @@
+{
+  "name": "Magnetic Button",
+  "slug": "magnetic",
+  "tag": "anime-magnetic",
+  "category": "surfaces",
+  "files": [
+    {
+      "path": "components/magnetic.js",
+      "content": "// Sakuga Magnetic: a pointer-attracted magnetic CTA button on springs that snaps back with wob & fires  on click.\n(() => {\nfunction component(fx) {\nconst { at, esc, Spring, burst, wob, sfx } = fx;\n\nclass SakugaMagnetic extends fx.Base {\n  static css = `\n    .wrap { padding: 18px; display: inline-grid; place-items: center; }\n    .btn { padding: 13px 26px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 99px; background: var(--sk-ink); color: #fff; font: italic 800 16px/1.1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; box-shadow: 5px 6px 0 var(--sk-acc); cursor: pointer; will-change: transform; }`;\n\n  render() {\n    const label = esc(this.getAttribute('label') || 'Magnetic CTA');\n    return `<div class=\"wrap\"><button class=\"btn\" type=\"button\">${label}</button></div>`;\n  }\n\n  setup() {\n    this.wrap = this.$('.wrap'); this.btn = this.$('.btn');\n    this.sx = new Spring(0, 320, 14); this.sy = new Spring(0, 320, 14);\n    this.back = this.backLayer();\n\n    this.wrap.addEventListener('pointermove', (e) => {\n      const r = this.wrap.getBoundingClientRect();\n      this.sx.to = (e.clientX - (r.left + r.width / 2)) * 0.38;\n      this.sy.to = (e.clientY - (r.top + r.height / 2)) * 0.38;\n    });\n    this.wrap.addEventListener('pointerleave', () => { this.sx.to = 0; this.sy.to = 0; });\n    this.btn.addEventListener('click', () => {\n      const c = at(this.btn);\n      burst(c.x, c.y, { r: 74, spikes: 13, life: 0.42, layer: this.back });\n      wob(c.x - c.w / 2 - 6, c.y, { dir: -1, r: 9 });\n      wob(c.x + c.w / 2 + 6, c.y, { dir: 1, r: 9 });\n      sfx('don', c.x, c.y - 44, { size: 112, rot: -0.08, life: 0.8 });\n      this.emit('click');\n    });\n  }\n\n  frame(dt) {\n    const x = this.sx.step(dt), y = this.sy.step(dt);\n    this.btn.style.transform = Math.abs(x) < 0.1 && Math.abs(y) < 0.1 ? '' : `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;\n  }\n}\nfx.define('anime-magnetic', SakugaMagnetic);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-magnetic label=\"Magnetic CTA\"></anime-magnetic>",
+  "attrs": "label",
+  "events": "click"
+}

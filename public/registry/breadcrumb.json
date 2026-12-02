@@ -1,0 +1,15 @@
+{
+  "name": "Breadcrumb",
+  "slug": "breadcrumb",
+  "tag": "anime-breadcrumb",
+  "category": "navigation",
+  "files": [
+    {
+      "path": "components/breadcrumb.js",
+      "content": "// Sakuga Breadcrumb: a navigation trail where clicking a crumb squashes it and pops ticks & .\n(() => {\nfunction component(fx) {\nconst { at, esc, squashy, ticks, sfx, hollow } = fx;\n\nclass SakugaBreadcrumb extends fx.Base {\n  static fromChildren = true;\n  static css = `\n    nav { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 999px; background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .crumb { border: 0; background: transparent; color: var(--sk-dim); font-weight: 700; font-size: 13.5px; padding: 3px 7px; border-radius: 8px; cursor: pointer; will-change: transform; }\n    .crumb:hover { color: var(--sk-ink); background: var(--sk-surf, #f4f6fa); }\n    .crumb[aria-current=\"page\"] { color: var(--sk-ink); font-weight: 800; background: var(--sk-soft); }\n    .sep { color: var(--sk-dim); font-weight: 800; user-select: none; font-size: 12px; }`;\n\n  render() {\n    this.items = [...this.querySelectorAll('a, option, span')].map((el) => ({\n      label: el.textContent.trim(),\n      value: el.getAttribute('value') || el.getAttribute('href') || el.textContent.trim(),\n    }));\n    if (!this.items.length) this.items = [{ label: 'Home', value: 'home' }, { label: 'Library', value: 'library' }, { label: 'Components', value: 'components' }];\n    return `<nav aria-label=\"Breadcrumb\">${this.items.map((it, i) => `${i ? '<span class=\"sep\" aria-hidden=\"true\">/</span>' : ''}<button class=\"crumb\" type=\"button\" data-i=\"${i}\"${i === this.items.length - 1 ? ' aria-current=\"page\"' : ''}>${esc(it.label)}</button>`).join('')}</nav>`;\n  }\n\n  setup() {\n    this.btns = this.$$('.crumb');\n    this.sqs = this.btns.map((b) => squashy(b, { low: 0.78, wide: 0.25 }));\n    this.btns.forEach((b, i) => b.addEventListener('click', () => {\n      this.btns.forEach((x, j) => (j === i ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current')));\n      const c = at(b);\n      ticks(c.x, c.y - 14, { n: 3, r: 4, len: 10, dir: -Math.PI / 2, fan: 0.5, life: 0.35 });\n      sfx('kachi', c.x, c.y - 28, { size: 68, rot: -0.06, life: 0.55, ...hollow() });\n      this.emit('navigate', { index: i, ...this.items[i] });\n    }));\n  }\n\n  frame(dt) { this.sqs.forEach((s) => s.step(dt)); }\n}\nfx.define('anime-breadcrumb', SakugaBreadcrumb);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-breadcrumb><option>Home</option><option>UI Kit</option><option>Anime</option></anime-breadcrumb>",
+  "attrs": "Child <option> or <a> elements",
+  "events": "navigate (e.detail: index, label, value)"
+}

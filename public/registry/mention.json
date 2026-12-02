@@ -1,0 +1,15 @@
+{
+  "name": "Mention Input",
+  "slug": "mention",
+  "tag": "anime-mention",
+  "category": "pickers",
+  "files": [
+    {
+      "path": "components/mention.js",
+      "content": "// Sakuga Mention: an input where typing @ or / pops an inline autocomplete menu with .\n(() => {\nfunction component(fx) {\nconst { rnd, at, esc, puff, sfx, hollow } = fx;\n\nclass SakugaMention extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 280px; }\n    .wrap { position: relative; }\n    input { width: 100%; padding: 10px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font-weight: 700; box-shadow: var(--sk-sh); }\n    .menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 12px; background: var(--sk-card); box-shadow: var(--sk-sh); padding: 4px; display: none; z-index: 60; }\n    .menu.vis { display: block; }\n    .it { width: 100%; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--sk-ink); display: block; }\n    .it:hover { background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); color: var(--sk-acc); }`;\n\n  render() {\n    this.users = ['@nakamura', '@yoshinari', '@imaishi', '@shinkai'];\n    return `<div class=\"wrap\">\n      <input type=\"text\" placeholder=\"Type @ to mention...\" aria-label=\"Mention input\">\n      <div class=\"menu\" role=\"listbox\">${this.users.map((u) => `<button class=\"it\" type=\"button\">${esc(u)}</button>`).join('')}</div>\n    </div>`;\n  }\n\n  setup() {\n    this.inp = this.$('input'); this.menu = this.$('.menu');\n    this.inp.addEventListener('input', () => {\n      const c = at(this.inp, rnd(0.2, 0.7), 0.85);\n      puff(c.x, c.y, { n: 2, size: 5, vx: 0, vy: -8, life: 0.3 });\n      const show = /(?:^|\\s)@\\w*$/.test(this.inp.value);\n      this.menu.classList.toggle('vis', show);\n    });\n    this.$$('.it').forEach((b) => b.addEventListener('click', () => {\n      this.inp.value = this.inp.value.replace(/@\\w*$/, b.textContent + ' ');\n      this.menu.classList.remove('vis'); this.inp.focus();\n      const c = at(this.inp);\n      sfx('kachi', c.x, c.y - 26, { size: 58, rot: -0.06, life: 0.45, ...hollow() });\n      this.emit('mention', { user: b.textContent });\n    }));\n  }\n}\nfx.define('anime-mention', SakugaMention);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-mention></anime-mention>",
+  "attrs": "Inline @mention trigger",
+  "events": "mention (e.detail: user)"
+}

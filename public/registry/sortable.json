@@ -1,0 +1,15 @@
+{
+  "name": "Sortable List",
+  "slug": "sortable",
+  "tag": "anime-sortable",
+  "category": "surfaces",
+  "files": [
+    {
+      "path": "components/sortable.js",
+      "content": "// Sakuga Sortable: a drag-and-drop / button reorderable list that swaps items with puffs & .\n(() => {\nfunction component(fx) {\nconst { at, esc, puff, sfx, dotted } = fx;\n\nclass SakugaSortable extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 300px; }\n    .list { display: grid; gap: 7px; }\n    .row { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 12px; background: var(--sk-card); box-shadow: 3px 4px 0 var(--sk-soft); font-weight: 700; font-size: 13px; cursor: grab; }\n    .mv { border: 1.5px solid var(--sk-ink); border-radius: 7px; background: var(--sk-surf, #f4f6fa); font-weight: 800; font-size: 11px; padding: 2px 7px; cursor: pointer; }`;\n\n  render() {\n    this.items = ['1. Rough Layout', '2. Key Animation', '3. VFX Pass'];\n    return `<div class=\"list\" role=\"list\"></div>`;\n  }\n\n  setup() {\n    this.list = this.$('.list');\n    this.draw();\n  }\n\n  draw() {\n    this.list.innerHTML = this.items.map((t, i) => `<div class=\"row\" role=\"listitem\" draggable=\"true\" data-i=\"${i}\">\n      <span>&#8942;&#8942; ${esc(t)}</span>\n      <div style=\"display:flex;gap:4px\">\n        <button class=\"mv up\" type=\"button\" data-i=\"${i}\" aria-label=\"Move up\">&uarr;</button>\n        <button class=\"mv dn\" type=\"button\" data-i=\"${i}\" aria-label=\"Move down\">&darr;</button>\n      </div>\n    </div>`).join('');\n\n    const swap = (a, b) => {\n      if (b < 0 || b >= this.items.length) return;\n      [this.items[a], this.items[b]] = [this.items[b], this.items[a]];\n      this.draw();\n      const row = this.list.children[b];\n      if (row) {\n        const c = at(row);\n        puff(c.x, c.y, { n: 3, size: 7, vx: 0, vy: 10, life: 0.42 });\n        sfx('zuza', c.x, c.y - 22, { size: 70, rot: -0.06, life: 0.52, ...dotted() });\n      }\n      this.emit('reorder', { items: [...this.items] });\n    };\n\n    this.list.querySelectorAll('.up').forEach((b) => b.addEventListener('click', () => swap(Number(b.dataset.i), Number(b.dataset.i) - 1)));\n    this.list.querySelectorAll('.dn').forEach((b) => b.addEventListener('click', () => swap(Number(b.dataset.i), Number(b.dataset.i) + 1)));\n  }\n}\nfx.define('anime-sortable', SakugaSortable);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-sortable></anime-sortable>",
+  "attrs": "Reorderable list",
+  "events": "reorder (e.detail: items)"
+}

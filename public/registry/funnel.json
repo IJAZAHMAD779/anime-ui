@@ -1,0 +1,15 @@
+{
+  "name": "Funnel Chart",
+  "slug": "funnel",
+  "tag": "anime-funnel",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/funnel.js",
+      "content": "// Sakuga Funnel: a conversion funnel chart with stage widths, drop-off readout & kira glints on click.\n(() => {\nfunction component(fx) {\nconst { at, kira, sfx, hollow } = fx;\n\nclass SakugaFunnel extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 320px; }\n    .box { padding: 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); display: grid; gap: 6px; justify-items: center; }\n    .st { height: 28px; border: 2px solid var(--sk-ink); border-radius: 9px; font: 800 11.5px/1 inherit; color: var(--sk-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s; }\n    .st:hover { transform: scale(1.03); }`;\n\n  render() {\n    this.stages = [\n      { label: 'Visits · 100%', w: 100, bg: 'var(--sk-surf, #f4f6fa)' },\n      { label: 'Signups · 64%', w: 76, bg: 'var(--sk-track, #d0d7e3)' },\n      { label: 'Active · 38%', w: 56, bg: fx.P.shade },\n      { label: 'Pro · 19%', w: 38, bg: fx.P.accent, fg: '#fff' },\n    ];\n    return `<div class=\"box\">${this.stages.map((s) => `<button class=\"st\" type=\"button\" data-l=\"${s.label}\" style=\"width:${s.w}%;background:${s.bg};${s.fg ? `color:${s.fg}` : ''}\">${s.label}</button>`).join('')}</div>`;\n  }\n\n  setup() {\n    this.$$('.st').forEach((b) => b.addEventListener('click', () => {\n      const c = at(b);\n      kira(c.x + c.w / 2 - 10, c.y, { r: 10, life: 0.65 });\n      sfx('kachi', c.x, c.y - 22, { size: 56, rot: -0.06, life: 0.45, ...hollow() });\n      this.emit('select', { stage: b.dataset.l });\n    }));\n  }\n}\nfx.define('anime-funnel', SakugaFunnel);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-funnel></anime-funnel>",
+  "attrs": "Multi-stage conversion funnel",
+  "events": "select (e.detail: stage)"
+}

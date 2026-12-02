@@ -1,0 +1,15 @@
+{
+  "name": "Power Meter",
+  "slug": "meter",
+  "tag": "anime-meter",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/meter.js",
+      "content": "// Sakuga Meter: a segmented power-level / equalizer meter; clicking levels pops segments with ticks &  at max!\n(() => {\nfunction component(fx) {\nconst { at, Spring, ticks, burst, sfx, hollow } = fx;\n\nclass SakugaMeter extends fx.Base {\n  static css = `\n    .wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 16px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .bars { display: flex; align-items: flex-end; gap: 5px; height: 48px; }\n    .seg { width: 16px; border: 2px solid var(--sk-ink); border-radius: 6px; background: var(--sk-surf-2, #eaeef5); cursor: pointer; padding: 0; transition: background .15s; will-change: transform; }\n    .seg.on { background: var(--sk-pri); }\n    .seg.on.hot { background: var(--sk-acc); }\n    .lbl { font: italic 800 12.5px/1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; color: var(--sk-dim); }`;\n\n  render() {\n    this.val = Number(this.getAttribute('value')) || 5;\n    this.max = 8;\n    return `<div class=\"wrap\" role=\"group\" aria-label=\"Power level\">\n      <div class=\"bars\">${Array.from({ length: this.max }, (_, i) => `<button class=\"seg\" type=\"button\" data-v=\"${i + 1}\" style=\"height:${18 + i * 4}px\" aria-label=\"Level ${i + 1}\"></button>`).join('')}</div>\n      <span class=\"lbl\"></span>\n    </div>`;\n  }\n\n  setup() {\n    this.segs = this.$$('.seg'); this.lbl = this.$('.lbl');\n    this.springs = this.segs.map(() => new Spring(1, 520, 14));\n    this.sync();\n\n    this.segs.forEach((s, i) => s.addEventListener('click', () => {\n      this.val = i + 1;\n      this.sync();\n      this.springs[i].x = 1.35;\n      const c = at(s);\n      ticks(c.x, c.y - 20, { n: 2, r: 4, len: 10, dir: -Math.PI / 2, fan: 0.5, life: 0.35 });\n      if (this.val === this.max) {\n        burst(c.x, c.y, { r: 60, spikes: 11, life: 0.38 });\n        sfx('gogo', c.x - 16, c.y - 40, { size: 96, rot: -0.06, life: 0.75 });\n      } else {\n        sfx('pon', c.x, c.y - 30, { size: 60, rot: -0.06, life: 0.48, ...hollow() });\n      }\n      this.emit('change', { value: this.val });\n    }));\n  }\n\n  sync() {\n    this.segs.forEach((s, i) => {\n      const on = i < this.val;\n      s.classList.toggle('on', on);\n      s.classList.toggle('hot', on && i >= this.max - 2);\n    });\n    this.lbl.textContent = `Power: ${this.val}/${this.max}`;\n  }\n\n  frame(dt) {\n    this.segs.forEach((s, i) => {\n      const sc = this.springs[i].step(dt);\n      s.style.transform = Math.abs(sc - 1) < 0.002 ? '' : `scaleY(${sc.toFixed(3)})`;\n    });\n  }\n}\nfx.define('anime-meter', SakugaMeter);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-meter value=\"5\"></anime-meter>",
+  "attrs": "value (1..8)",
+  "events": "change (e.detail: value)"
+}

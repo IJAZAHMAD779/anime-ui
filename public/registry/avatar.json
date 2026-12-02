@@ -1,0 +1,15 @@
+{
+  "name": "Avatar",
+  "slug": "avatar",
+  "tag": "anime-avatar",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/avatar.js",
+      "content": "// Sakuga Avatar: a clickable user avatar with status dot that pops a ring, kira glint & .\n(() => {\nfunction component(fx) {\nconst { at, esc, squashy, ring, kira, sfx, hollow } = fx;\n\nclass SakugaAvatar extends fx.Base {\n  static css = `\n    .av { position: relative; width: 56px; height: 56px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 16px; background: var(--sk-soft); color: var(--sk-ink); font: italic 800 20px/1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; display: grid; place-items: center; box-shadow: var(--sk-sh); cursor: pointer; padding: 0; will-change: transform; }\n    .dot { position: absolute; right: -5px; bottom: -5px; width: 15px; height: 15px; border: 2.5px solid var(--sk-ink); border-radius: 99px; background: var(--sk-acc); }`;\n\n  render() {\n    const initials = esc(this.getAttribute('initials') || 'SK');\n    const name = esc(this.getAttribute('name') || 'Sakuga Animator');\n    return `<button class=\"av\" type=\"button\" aria-label=\"${name}\">${initials}<span class=\"dot\" aria-hidden=\"true\"></span></button>`;\n  }\n\n  setup() {\n    this.av = this.$('.av');\n    this.sq = squashy(this.av, { low: 0.78, wide: 0.28 });\n    this.av.addEventListener('click', () => {\n      this.sq.pop.x = 1.18;\n      const c = at(this.av);\n      ring(c.x, c.y, { rx: 32, ry: 32, life: 0.45, w: 3.5 });\n      kira(c.x + 22, c.y - 22, { r: 11, life: 0.7 });\n      sfx('kachi', c.x, c.y - 38, { size: 68, rot: -0.06, life: 0.55, ...hollow() });\n      this.emit('select');\n    });\n  }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-avatar', SakugaAvatar);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-avatar initials=\"YF\" name=\"Yutaka Nakamura\"></anime-avatar>",
+  "attrs": "initials, name",
+  "events": "select"
+}

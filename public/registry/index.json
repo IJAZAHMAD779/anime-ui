@@ -1,0 +1,862 @@
+{
+  "version": "2.0.0",
+  "count": 100,
+  "categories": [
+    {
+      "id": "actions",
+      "name": "Actions & Core Inputs",
+      "description": "Tactile buttons, switches, sliders, checkboxes, and core text inputs with spring squash-and-stretch.",
+      "count": 12
+    },
+    {
+      "id": "pickers",
+      "name": "Pickers & Rich Forms",
+      "description": "Selects, comboboxes, OTP pins, date/time pickers, file dropzones, and signature pads.",
+      "count": 12
+    },
+    {
+      "id": "navigation",
+      "name": "Navigation & Wayfinding",
+      "description": "Navbars, sidebars, animated tabs, command palettes, docks, and hierarchical trees.",
+      "count": 10
+    },
+    {
+      "id": "overlays",
+      "name": "Overlays & Feedback",
+      "description": "Spring modals, drawers, toasts, popovers, tooltips, alerts, spinners, and skeletons.",
+      "count": 13
+    },
+    {
+      "id": "surfaces",
+      "name": "Layout & Interactive Surfaces",
+      "description": "Cards, bento grids, 3D tilt, spotlight, magnetic pulls, flipcards, and sortable lists.",
+      "count": 10
+    },
+    {
+      "id": "data-display",
+      "name": "Data Display & Dev Utils",
+      "description": "Tables, editable datagrids, badges, avatars, stats, timelines, terminals, and JSON viewers.",
+      "count": 12
+    },
+    {
+      "id": "charts",
+      "name": "Data Visualization & Charts",
+      "description": "Area, candlestick, radar, gauge, heatmap, treemap, funnel, sankey, and waveform charts.",
+      "count": 11
+    },
+    {
+      "id": "workflows",
+      "name": "Productivity & Pro Workflows",
+      "description": "Kanban boards, spreadsheets, Gantt timelines, node flows, code diffs, and rich editors.",
+      "count": 11
+    },
+    {
+      "id": "effects",
+      "name": "Media, Effects & Micro-FX",
+      "description": "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, and TOTP.",
+      "count": 9
+    }
+  ],
+  "components": [
+    {
+      "slug": "button",
+      "name": "Button",
+      "tag": "anime-button",
+      "category": "actions",
+      "tier": "core",
+      "description": "Click it. Press squashes, release inverts & fires"
+    },
+    {
+      "slug": "toggle",
+      "name": "Toggle",
+      "tag": "anime-toggle",
+      "category": "actions",
+      "tier": "core",
+      "description": "Flip it, then flip it back (43 painted smear frames)"
+    },
+    {
+      "slug": "slider",
+      "name": "Slider",
+      "tag": "anime-slider",
+      "category": "actions",
+      "tier": "core",
+      "description": "Drag fast for cumulus; let go for a flying crescent"
+    },
+    {
+      "slug": "checkbox",
+      "name": "Checkbox",
+      "tag": "anime-checkbox",
+      "category": "actions",
+      "tier": "core",
+      "description": "Tick it for crescents, crystal shards & dotted"
+    },
+    {
+      "slug": "radio",
+      "name": "Radio",
+      "tag": "anime-radio",
+      "category": "actions",
+      "tier": "core",
+      "description": "Pick the other option for wedges, puffs & hollow"
+    },
+    {
+      "slug": "input",
+      "name": "Text Input",
+      "tag": "anime-input",
+      "category": "actions",
+      "tier": "core",
+      "description": "Click it and type to kick up dust at the caret"
+    },
+    {
+      "slug": "tabs",
+      "name": "Tabs",
+      "tag": "anime-tabs",
+      "category": "navigation",
+      "tier": "core",
+      "description": "Pick another tab or use arrow keys"
+    },
+    {
+      "slug": "progress",
+      "name": "Progress",
+      "tag": "anime-progress",
+      "category": "effects",
+      "tier": "core",
+      "description": "Storm cloud & pebbles ride the edge; click to replay"
+    },
+    {
+      "slug": "rating",
+      "name": "Rating",
+      "tag": "anime-rating",
+      "category": "actions",
+      "tier": "core",
+      "description": "Give it five stars for an impact burst"
+    },
+    {
+      "slug": "toast",
+      "name": "Toast",
+      "tag": "anime-toast",
+      "category": "overlays",
+      "tier": "core",
+      "description": "Press Save to streak in with dust"
+    },
+    {
+      "slug": "tooltip",
+      "name": "Tooltip",
+      "tag": "anime-tooltip",
+      "category": "overlays",
+      "tier": "core",
+      "description": "Hover, focus, or tap the help button"
+    },
+    {
+      "slug": "select",
+      "name": "Select",
+      "tag": "anime-select",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Open the menu and pick an option for wedges"
+    },
+    {
+      "slug": "textarea",
+      "name": "Textarea",
+      "tag": "anime-textarea",
+      "category": "actions",
+      "tier": "extended",
+      "description": "Type to kick up dust; hit 40 chars for"
+    },
+    {
+      "slug": "number",
+      "name": "Number Stepper",
+      "tag": "anime-number",
+      "category": "actions",
+      "tier": "extended",
+      "description": "Click − / + to pop digits; hit 0 or 5 for"
+    },
+    {
+      "slug": "otp",
+      "name": "OTP / PIN Input",
+      "tag": "anime-otp",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Enter 4 digits to trigger an impact burst +"
+    },
+    {
+      "slug": "tags",
+      "name": "Tag Input",
+      "tag": "anime-tags",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Type a tag and press Enter , or × to shatter"
+    },
+    {
+      "slug": "file",
+      "name": "File Dropzone",
+      "tag": "anime-file",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Drag a file over or click to browse for a burst +"
+    },
+    {
+      "slug": "color",
+      "name": "Color Swatches",
+      "tag": "anime-color",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Pick a swatch to fire a ring, ticks & kira glint"
+    },
+    {
+      "slug": "accordion",
+      "name": "Accordion",
+      "tag": "anime-accordion",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Toggle a section to spring it open with puffs"
+    },
+    {
+      "slug": "breadcrumb",
+      "name": "Breadcrumb",
+      "tag": "anime-breadcrumb",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Click any crumb for ticks & hollow"
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "tag": "anime-pagination",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Switch pages to pop the active pill with dust"
+    },
+    {
+      "slug": "stepper",
+      "name": "Stepper",
+      "tag": "anime-stepper",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Click steps to slash through; final step fires"
+    },
+    {
+      "slug": "drawer",
+      "name": "Drawer",
+      "tag": "anime-drawer",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Open the slide-over panel for speed lines"
+    },
+    {
+      "slug": "modal",
+      "name": "Modal Dialog",
+      "tag": "anime-modal",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Launch the dialog for an impact burst behind it +"
+    },
+    {
+      "slug": "alert",
+      "name": "Alert Banner",
+      "tag": "anime-alert",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Dismiss with × for puffs & , or pulse it"
+    },
+    {
+      "slug": "popover",
+      "name": "Popover",
+      "tag": "anime-popover",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Click to spring open a speech-bubble card with"
+    },
+    {
+      "slug": "context",
+      "name": "Context Menu",
+      "tag": "anime-context",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Right-click (or tap) the zone for a floating menu"
+    },
+    {
+      "slug": "spinner",
+      "name": "Spinner",
+      "tag": "anime-spinner",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Click the charging ring to fire a burst +"
+    },
+    {
+      "slug": "skeleton",
+      "name": "Skeleton Loader",
+      "tag": "anime-skeleton",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Click Reveal to pop into content with kira glints"
+    },
+    {
+      "slug": "card",
+      "name": "Interactive Card",
+      "tag": "anime-card",
+      "category": "surfaces",
+      "tier": "extended",
+      "description": "Click the card to squash, glint & pop"
+    },
+    {
+      "slug": "badge",
+      "name": "Badge Counter",
+      "tag": "anime-badge",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click to increment the counter on a spring +"
+    },
+    {
+      "slug": "avatar",
+      "name": "Avatar",
+      "tag": "anime-avatar",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click the avatar for a status ring, kira glint"
+    },
+    {
+      "slug": "chip",
+      "name": "Filter Chip",
+      "tag": "anime-chip",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Toggle active state for pink wedges"
+    },
+    {
+      "slug": "copy",
+      "name": "Copy Button",
+      "tag": "anime-copy",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click to invert for 1 frame, copy text & glint"
+    },
+    {
+      "slug": "kbd",
+      "name": "Keycap",
+      "tag": "anime-kbd",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click the keycap (or press K) to squash it with dust"
+    },
+    {
+      "slug": "table",
+      "name": "Data Table",
+      "tag": "anime-table",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click headers to sort (speed lines) or click a row to select"
+    },
+    {
+      "slug": "date",
+      "name": "Date Picker",
+      "tag": "anime-date",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Open the calendar and pick a day for wedges"
+    },
+    {
+      "slug": "time",
+      "name": "Time Picker",
+      "tag": "anime-time",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Step hours/minutes to pop digits; toggle AM/PM for"
+    },
+    {
+      "slug": "combobox",
+      "name": "Combobox",
+      "tag": "anime-combobox",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Type to filter with dust; pick an item for"
+    },
+    {
+      "slug": "range",
+      "name": "Dual Range Slider",
+      "tag": "anime-range",
+      "category": "actions",
+      "tier": "extended",
+      "description": "Drag min and max handles; release for puffs & ticks"
+    },
+    {
+      "slug": "password",
+      "name": "Password Field",
+      "tag": "anime-password",
+      "category": "actions",
+      "tier": "extended",
+      "description": "Type for dust & strength bar; toggle eye for a slash"
+    },
+    {
+      "slug": "signature",
+      "name": "Signature Pad",
+      "tag": "anime-signature",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Draw with ink; click Clear for puffs"
+    },
+    {
+      "slug": "navbar",
+      "name": "Navbar",
+      "tag": "anime-navbar",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Click links to slide the active pill on a spring +"
+    },
+    {
+      "slug": "sidebar",
+      "name": "Sidebar Rail",
+      "tag": "anime-sidebar",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Click ⇄ to collapse/expand with speed lines"
+    },
+    {
+      "slug": "command",
+      "name": "Command Palette",
+      "tag": "anime-command",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Click (or press Ctrl/Cmd+K) to search & fire"
+    },
+    {
+      "slug": "split",
+      "name": "Split Pane",
+      "tag": "anime-split",
+      "category": "surfaces",
+      "tier": "extended",
+      "description": "Drag the center handle fast for speed lines & wobbles"
+    },
+    {
+      "slug": "carousel",
+      "name": "Carousel",
+      "tag": "anime-carousel",
+      "category": "surfaces",
+      "tier": "extended",
+      "description": "Switch slides to spring the track with speed lines"
+    },
+    {
+      "slug": "confirm",
+      "name": "Two-Step Confirm",
+      "tag": "anime-confirm",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "First click arms & shakes ; second click fires"
+    },
+    {
+      "slug": "banner",
+      "name": "Announcement Banner",
+      "tag": "anime-banner",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Click CTA for a glint, or × to puff away"
+    },
+    {
+      "slug": "countdown",
+      "name": "Countdown Timer",
+      "tag": "anime-countdown",
+      "category": "effects",
+      "tier": "extended",
+      "description": "Hit Start; each second ticks and 00:00 fires"
+    },
+    {
+      "slug": "confetti",
+      "name": "Anime Cannon",
+      "tag": "anime-confetti",
+      "category": "effects",
+      "tier": "extended",
+      "description": "Click for a full burst, crystal shards, glints & smoke ring!"
+    },
+    {
+      "slug": "stat",
+      "name": "Stat KPI Card",
+      "tag": "anime-stat",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click the card to recount the metric on a spring +"
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline",
+      "tag": "anime-timeline",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "Click any milestone to pop a ring, ticks"
+    },
+    {
+      "slug": "tree",
+      "name": "File Tree",
+      "tag": "anime-tree",
+      "category": "navigation",
+      "tier": "extended",
+      "description": "Expand or collapse folders for ticks"
+    },
+    {
+      "slug": "meter",
+      "name": "Power Meter",
+      "tag": "anime-meter",
+      "category": "charts",
+      "tier": "extended",
+      "description": "Click bars to set level; level 8 fires a burst +"
+    },
+    {
+      "slug": "lightbox",
+      "name": "Media Lightbox",
+      "tag": "anime-lightbox",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "Click the preview to spring open a framed lightbox +"
+    },
+    {
+      "slug": "kanban",
+      "name": "Kanban Board",
+      "tag": "anime-kanban",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Drag cards between lanes (or click to advance) for dust"
+    },
+    {
+      "slug": "spreadsheet",
+      "name": "Mini Spreadsheet",
+      "tag": "anime-spreadsheet",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Edit cells or type =SUM(A1:B1) in the formula bar + Enter"
+    },
+    {
+      "slug": "gantt",
+      "name": "Gantt Timeline",
+      "tag": "anime-gantt",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Drag task bars horizontally for speed lines"
+    },
+    {
+      "slug": "scheduler",
+      "name": "Calendar Scheduler",
+      "tag": "anime-scheduler",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Click any time slot to schedule or remove an event block"
+    },
+    {
+      "slug": "datagrid",
+      "name": "Pro Data Grid",
+      "tag": "anime-datagrid",
+      "category": "data-display",
+      "tier": "pro",
+      "description": "Filter rows, edit Animator inline, or Export CSV for"
+    },
+    {
+      "slug": "daterange",
+      "name": "Date Range Picker",
+      "tag": "anime-daterange",
+      "category": "pickers",
+      "tier": "pro",
+      "description": "Pick start and end dates to sweep the range & pop"
+    },
+    {
+      "slug": "editor",
+      "name": "Rich Text Editor",
+      "tag": "anime-editor",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Select text and click B / I / U / Quote for slashes"
+    },
+    {
+      "slug": "transfer",
+      "name": "Transfer List",
+      "tag": "anime-transfer",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Select items and shuttle them across with speed lines"
+    },
+    {
+      "slug": "flow",
+      "name": "Node Flow Canvas",
+      "tag": "anime-flow",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Drag nodes to bend live bezier wires and snap with"
+    },
+    {
+      "slug": "diff",
+      "name": "Code Diff Viewer",
+      "tag": "anime-diff",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Inspect +/- patches and click Copy Patch for an impact frame"
+    },
+    {
+      "slug": "chart",
+      "name": "Area Chart",
+      "tag": "anime-chart",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Hover for crosshair readout; click any point for kira"
+    },
+    {
+      "slug": "candlestick",
+      "name": "Candlestick Chart",
+      "tag": "anime-candlestick",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Hover candles for OHLC data; click to fire kira"
+    },
+    {
+      "slug": "gauge",
+      "name": "Radial Gauge",
+      "tag": "anime-gauge",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click presets; hitting MAX! (98%) fires a burst +"
+    },
+    {
+      "slug": "heatmap",
+      "name": "Activity Heatmap",
+      "tag": "anime-heatmap",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click any cell to cycle intensity with ticks"
+    },
+    {
+      "slug": "compare",
+      "name": "Compare Slider",
+      "tag": "anime-compare",
+      "category": "effects",
+      "tier": "pro",
+      "description": "Drag the handle left/right for speed lines"
+    },
+    {
+      "slug": "dock",
+      "name": "Magnification Dock",
+      "tag": "anime-dock",
+      "category": "navigation",
+      "tier": "pro",
+      "description": "Hover across icons for macOS magnification; click for"
+    },
+    {
+      "slug": "tilt",
+      "name": "3D Tilt Card",
+      "tag": "anime-tilt",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Move cursor over card for 3D perspective tilt + glare"
+    },
+    {
+      "slug": "bento",
+      "name": "Bento Grid",
+      "tag": "anime-bento",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Click any Bento tile for kira glints"
+    },
+    {
+      "slug": "terminal",
+      "name": "CLI Terminal",
+      "tag": "anime-terminal",
+      "category": "data-display",
+      "tier": "pro",
+      "description": "Type \"anime\" or \"help\" and press Enter for a burst +"
+    },
+    {
+      "slug": "waveform",
+      "name": "Audio Waveform",
+      "tag": "anime-waveform",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click Play or scrub any bar for speed lines"
+    },
+    {
+      "slug": "cropper",
+      "name": "Image Cropper",
+      "tag": "anime-cropper",
+      "category": "effects",
+      "tier": "pro",
+      "description": "Drag the crop box and click Crop Frame for a slash +"
+    },
+    {
+      "slug": "gradient",
+      "name": "Gradient Picker",
+      "tag": "anime-gradient",
+      "category": "effects",
+      "tier": "pro",
+      "description": "Adjust angle or switch presets; Copy CSS for kira"
+    },
+    {
+      "slug": "cron",
+      "name": "Cron Builder",
+      "tag": "anime-cron",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Pick a schedule preset to translate cron syntax +"
+    },
+    {
+      "slug": "query",
+      "name": "Query Builder",
+      "tag": "anime-query",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Add AND/OR rules to build a live SQL WHERE clause +"
+    },
+    {
+      "slug": "tour",
+      "name": "Guided Tour",
+      "tag": "anime-tour",
+      "category": "overlays",
+      "tier": "pro",
+      "description": "Step through the onboarding walkthrough; Finish fires"
+    },
+    {
+      "slug": "json",
+      "name": "JSON Explorer",
+      "tag": "anime-json",
+      "category": "data-display",
+      "tier": "pro",
+      "description": "Collapse or expand nested JSON nodes with ticks"
+    },
+    {
+      "slug": "hotkey",
+      "name": "Hotkey Recorder",
+      "tag": "anime-hotkey",
+      "category": "data-display",
+      "tier": "pro",
+      "description": "Click to arm, then press any key combo to capture with"
+    },
+    {
+      "slug": "cardinput",
+      "name": "3D Card Input",
+      "tag": "anime-cardinput",
+      "category": "pickers",
+      "tier": "pro",
+      "description": "Type card details; focus CVC to flip the 3D card +"
+    },
+    {
+      "slug": "radar",
+      "name": "Radar Chart",
+      "tag": "anime-radar",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click Switch Build to morph polygon vertices on springs"
+    },
+    {
+      "slug": "treemap",
+      "name": "Treemap Chart",
+      "tag": "anime-treemap",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click any proportional block for ticks"
+    },
+    {
+      "slug": "funnel",
+      "name": "Funnel Chart",
+      "tag": "anime-funnel",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click any conversion stage for kira glints"
+    },
+    {
+      "slug": "sankey",
+      "name": "Sankey Diagram",
+      "tag": "anime-sankey",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Hover or click flow ribbons to highlight & fire"
+    },
+    {
+      "slug": "radialbar",
+      "name": "Radial Rings",
+      "tag": "anime-radialbar",
+      "category": "charts",
+      "tier": "pro",
+      "description": "Click the concentric rings to replay spring progress +"
+    },
+    {
+      "slug": "mindmap",
+      "name": "Mindmap",
+      "tag": "anime-mindmap",
+      "category": "workflows",
+      "tier": "pro",
+      "description": "Click any node in the radial map for puffs"
+    },
+    {
+      "slug": "scrubber",
+      "name": "Frame Scrubber",
+      "tag": "anime-scrubber",
+      "category": "effects",
+      "tier": "pro",
+      "description": "Drag the playhead across 24fps keyframe diamonds for"
+    },
+    {
+      "slug": "totp",
+      "name": "2FA Authenticator",
+      "tag": "anime-totp",
+      "category": "effects",
+      "tier": "pro",
+      "description": "Live rotating 6-digit TOTP code; click to copy with"
+    },
+    {
+      "slug": "flipcard",
+      "name": "3D Flip Card",
+      "tag": "anime-flipcard",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Click to 3D-flip between front and back with a slash"
+    },
+    {
+      "slug": "mention",
+      "name": "Mention Input",
+      "tag": "anime-mention",
+      "category": "pickers",
+      "tier": "pro",
+      "description": "Type @ to pop the user mention menu +"
+    },
+    {
+      "slug": "marquee",
+      "name": "Infinite Marquee",
+      "tag": "anime-marquee",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Hover to pause ticker; click any badge for kira"
+    },
+    {
+      "slug": "spotlight",
+      "name": "Spotlight Card",
+      "tag": "anime-spotlight",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Move cursor across the dark card for a reactive radial light"
+    },
+    {
+      "slug": "magnetic",
+      "name": "Magnetic Button",
+      "tag": "anime-magnetic",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Hover near the button to pull it on springs; click for"
+    },
+    {
+      "slug": "reactions",
+      "name": "Reaction Bar",
+      "tag": "anime-reactions",
+      "category": "effects",
+      "tier": "pro",
+      "description": "Toggle emoji reactions for kira glints, ticks"
+    },
+    {
+      "slug": "sortable",
+      "name": "Sortable List",
+      "tag": "anime-sortable",
+      "category": "surfaces",
+      "tier": "pro",
+      "description": "Use ↑ / ↓ buttons to reorder items with puffs"
+    },
+    {
+      "slug": "knob",
+      "name": "Rotary Knob",
+      "tag": "anime-knob",
+      "category": "actions",
+      "tier": "pro",
+      "description": "Drag vertically (0–100); hitting 100 fires"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Sankey Diagram",
+  "slug": "sankey",
+  "tag": "anime-sankey",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/sankey.js",
+      "content": "// Sakuga Sankey: a ribbon flow diagram connecting sources to targets with hover highlight & .\n(() => {\nfunction component(fx) {\nconst { at, sfx } = fx;\n\nclass SakugaSankey extends fx.Base {\n  static css = `\n    :host { width: 100%; }\n    .box { padding: 10px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    svg { display: block; width: 100%; height: 130px; }\n    .rib { fill: none; stroke-opacity: .45; cursor: pointer; transition: stroke-opacity .15s; }\n    .rib:hover { stroke-opacity: .88; }\n    text { font: 800 11px/1 system-ui, sans-serif; fill: var(--sk-ink); }`;\n\n  render() {\n    return `<div class=\"box\"><svg viewBox=\"0 0 320 130\" aria-label=\"Sankey flow\">\n      <path class=\"rib\" data-f=\"Web -> Pro (52%)\" d=\"M40 30 C160 30, 160 28, 280 28\" stroke=fx.P.accent stroke-width=\"22\"/>\n      <path class=\"rib\" data-f=\"Web -> Free (28%)\" d=\"M40 52 C160 52, 160 95, 280 95\" stroke=fx.P.shade stroke-width=\"14\"/>\n      <path class=\"rib\" data-f=\"CLI -> Pro (20%)\" d=\"M40 100 C160 100, 160 48, 280 48\" stroke=fx.P.accent stroke-width=\"12\"/>\n      <rect x=\"8\" y=\"14\" width=\"32\" height=\"52\" rx=\"6\" fill=fx.P.ink/><text x=\"12\" y=\"44\" style=\"fill:#fff\">Web</text>\n      <rect x=\"8\" y=\"84\" width=\"32\" height=\"32\" rx=\"6\" fill=fx.P.accent/><text x=\"14\" y=\"104\" style=\"fill:#fff\">CLI</text>\n      <rect x=\"280\" y=\"12\" width=\"32\" height=\"52\" rx=\"6\" fill=fx.P.ink/><text x=\"286\" y=\"42\" style=\"fill:#fff\">Pro</text>\n      <rect x=\"280\" y=\"80\" width=\"32\" height=\"32\" rx=\"6\" fill=\"var(--sk-track, #d0d7e3)\"/><text x=\"284\" y=\"100\">Free</text>\n    </svg></div>`;\n  }\n\n  setup() {\n    this.$$('.rib').forEach((r) => r.addEventListener('click', () => {\n      const c = at(this.$('svg'));\n      sfx('shu', c.x, c.y - 36, { size: 76, rot: -0.06, life: 0.55 });\n      this.emit('select', { flow: r.dataset.f });\n    }));\n  }\n}\nfx.define('anime-sankey', SakugaSankey);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-sankey></anime-sankey>",
+  "attrs": "SVG ribbon flow diagram",
+  "events": "select (e.detail: flow)"
+}

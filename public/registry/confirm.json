@@ -1,0 +1,15 @@
+{
+  "name": "Two-Step Confirm",
+  "slug": "confirm",
+  "tag": "anime-confirm",
+  "category": "overlays",
+  "files": [
+    {
+      "path": "components/confirm.js",
+      "content": "// Sakuga Confirm: a two-step safety button; first click arms & shakes with , second click fires an impact burst + \n(() => {\nfunction component(fx) {\nconst { later, at, esc, squashy, Spring, burst, shards, puff, sfx } = fx;\n\nclass SakugaConfirm extends fx.Base {\n  static css = `\n    .btn { padding: 12px 24px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font: italic 800 16px/1.1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }\n    .btn.armed { background: var(--sk-acc); color: #fff; box-shadow: 5px 6px 0 var(--sk-ink); }`;\n\n  render() {\n    this.armed = false; this.seq = 0;\n    const label = esc(this.getAttribute('label') || 'Delete Cut');\n    return `<button class=\"btn\" type=\"button\">${label}</button>`;\n  }\n\n  setup() {\n    this.btn = this.$('.btn');\n    this.sq = squashy(this.btn, { low: 0.72, wide: 0.28 });\n    this.shake = new Spring(0, 680, 14);\n    this.back = this.backLayer();\n    const baseLabel = this.getAttribute('label') || 'Delete Cut';\n    const confirmLabel = this.getAttribute('confirm-label') || 'Click again to confirm!';\n\n    this.btn.addEventListener('click', () => {\n      const c = at(this.btn), n = ++this.seq;\n      if (!this.armed) {\n        this.armed = true;\n        this.btn.classList.add('armed');\n        this.btn.textContent = confirmLabel;\n        this.shake.v += 220;\n        sfx('gogo', c.x, c.y - 36, { size: 96, rot: -0.06, life: 0.85 });\n        later(3000, () => {\n          if (n === this.seq && this.armed) {\n            this.armed = false; this.btn.classList.remove('armed'); this.btn.textContent = baseLabel;\n          }\n        });\n      } else {\n        this.armed = false; this.btn.classList.remove('armed'); this.btn.textContent = baseLabel;\n        this.sq.pop.x = 1.24;\n        burst(c.x, c.y, { r: 88, spikes: 15, life: 0.45, layer: this.back });\n        shards(c.x, c.y, { n: 9, speed: 220, size: 7, life: 0.8, arc: 6.28 });\n        puff(c.x, c.y + 16, { n: 4, size: 10, vx: 0, vy: 12, life: 0.6 });\n        sfx('don', c.x, c.y - 54, { size: 136, rot: -0.1, life: 0.9 });\n        this.emit('confirm');\n      }\n    });\n  }\n\n  frame(dt) {\n    this.sq.step(dt);\n    const x = this.shake.step(dt);\n    if (Math.abs(x) > 0.2) this.btn.style.transform += ` translateX(${x.toFixed(1)}px)`;\n  }\n}\nfx.define('anime-confirm', SakugaConfirm);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-confirm label=\"Delete Cut\" confirm-label=\"Confirm Delete?\"></anime-confirm>",
+  "attrs": "label, confirm-label",
+  "events": "confirm"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Audio Waveform",
+  "slug": "waveform",
+  "tag": "anime-waveform",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/waveform.js",
+      "content": "// Sakuga Waveform: an interactive audio waveform scrubber with Play/Pause, animated bars &  on scrub.\n(() => {\nfunction component(fx) {\nconst { at, squashy, lines, sfx } = fx;\n\nclass SakugaWaveform extends fx.Base {\n  static css = `\n    .box { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .play { width: 36px; height: 36px; border: 2.5px solid var(--sk-ink); border-radius: 99px; background: var(--sk-acc); color: #fff; font-weight: 900; cursor: pointer; flex: none; will-change: transform; }\n    .bars { display: flex; align-items: center; gap: 3px; height: 40px; cursor: pointer; }\n    .b { width: 5px; border-radius: 9px; background: var(--sk-track, #d0d7e3); transition: background .12s, height .12s; }\n    .b.on { background: var(--sk-ink); }\n    .tm { font-size: 12px; font-weight: 800; color: var(--sk-dim); min-width: 34px; text-align: right; }`;\n\n  render() {\n    this.heights = [14, 24, 34, 20, 38, 28, 16, 32, 36, 22, 28, 18, 30, 22, 14, 26];\n    this.pos = 5; this.playing = false;\n    return `<div class=\"box\">\n      <button class=\"play\" type=\"button\" aria-label=\"Play/Pause\">&#9654;</button>\n      <div class=\"bars\">${this.heights.map((h, i) => `<span class=\"b${i <= this.pos ? ' on' : ''}\" data-i=\"${i}\" style=\"height:${h}px\"></span>`).join('')}</div>\n      <span class=\"tm\">0:12</span>\n    </div>`;\n  }\n\n  setup() {\n    this.play = this.$('.play'); this.bars = this.$$('.b'); this.tm = this.$('.tm');\n    this.sq = squashy(this.play, { low: 0.76, wide: 0.25 });\n\n    this.play.addEventListener('click', () => {\n      this.playing = !this.playing;\n      this.play.innerHTML = this.playing ? '&#10074;&#10074;' : '&#9654;';\n      if (this.playing) {\n        this._iv = setInterval(() => {\n          this.pos = (this.pos + 1) % this.bars.length;\n          this.sync();\n        }, 240);\n      } else clearInterval(this._iv);\n      this.emit('toggle', { playing: this.playing });\n    });\n\n    this.bars.forEach((b, i) => b.addEventListener('click', () => {\n      this.pos = i; this.sync();\n      const c = at(b);\n      lines(c.x, c.y, { n: 3, dir: -Math.PI / 2, len: 18, spread: 8, life: 0.22 });\n      sfx('shu', c.x, c.y - 26, { size: 60, rot: -0.06, life: 0.45 });\n      this.emit('scrub', { index: i });\n    }));\n  }\n  disconnectedCallback() { super.disconnectedCallback(); clearInterval(this._iv); }\n\n  sync() {\n    this.bars.forEach((b, i) => b.classList.toggle('on', i <= this.pos));\n    this.tm.textContent = `0:${String(this.pos * 2 + 2).padStart(2, '0')}`;\n  }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-waveform', SakugaWaveform);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-waveform></anime-waveform>",
+  "attrs": "Play/Pause + bar scrubber",
+  "events": "toggle, scrub"
+}

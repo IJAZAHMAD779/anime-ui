@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Anime UI — 100 Web Components That React Like Key Animation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="landing.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">Anime UI</span>
+        </a>
+        <nav class="navlinks" aria-label="Primary">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="components.html">Components (100)</a>
+          <a href="#architecture">Architecture</a>
+        </nav>
+        <div class="themes" role="group" aria-label="Theme presets">
+          <button class="th-btn" type="button" data-theme="manga" aria-pressed="true" title="Classic Pink" style="background:#ff5fa8"></button>
+          <button class="th-btn" type="button" data-theme="matcha" aria-pressed="false" title="Matcha Ink" style="background:#10b981"></button>
+          <button class="th-btn" type="button" data-theme="sunset" aria-pressed="false" title="Sunset Gold" style="background:#f59e0b"></button>
+          <button class="th-btn" type="button" data-theme="cyber" aria-pressed="false" title="Cyber Violet" style="background:#7c3aed"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- First Viewport: Live Interactive Thesis -->
+      <section class="hero">
+        <div>
+          <h1>UI controls that react like anime</h1>
+          <p class="lede">
+            Plain at rest, alive on contact. 100 zero-dependency Web Components powered by
+            damped harmonic springs and a single 2D canvas effects engine.
+          </p>
+          <div class="hero-acts">
+            <a class="cta-pri" href="components.html">Browse 100 components</a>
+            <anime-copy value='<script src="core.js"></script>' label='<script src="core.js">'></anime-copy>
+          </div>
+        </div>
+
+        <div class="workbench" aria-label="Interactive component workbench">
+          <div class="wb-head">
+            <span class="wb-title">Live Cel Workbench</span>
+            <span class="wb-status" id="wbStatus">Ready</span>
+          </div>
+          <div class="wb-row">
+            <anime-toggle id="wbToggle" label="Smear Frames"></anime-toggle>
+            <anime-knob id="wbKnob"></anime-knob>
+            <anime-slider id="wbSlider" value="45" label="Energy"></anime-slider>
+          </div>
+          <anime-progress id="wbProg" label="Charge"></anime-progress>
+          <div class="wb-foot">
+            <anime-button id="wbBtn">Trigger Impact</anime-button>
+            <anime-toast id="wbToast"></anime-toast>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Asymmetric Engineering Proof -->
+      <section class="proof" id="architecture">
+        <div>
+          <h2 class="sec-h">One shared canvas, zero runtime bloat</h2>
+          <p class="sec-sub">
+            Drag the nodes below. Every control on the page shares one pointer-transparent
+            2D canvas and a single <code>requestAnimationFrame</code> clock.
+          </p>
+          <anime-flow id="proofFlow"></anime-flow>
+        </div>
+        <div class="specs">
+          <div class="spec">
+            <h3>Single 2D Overlay</h3>
+            <p>Bursts, smoke puffs, shards, and speed lines render on one fixed canvas without cluttering the DOM.</p>
+          </div>
+          <div class="spec">
+            <h3>Harmonic Spring Physics</h3>
+            <p>Volume-preserving squash and velocity-driven smears respond to real pointer speed.</p>
+          </div>
+          <div class="spec">
+            <h3>Form-Associated Controls</h3>
+            <p>Inputs, selects, sliders, toggles, and date pickers integrate with <code>&lt;form&gt;</code> via <code>ElementInternals</code>.</p>
+          </div>
+          <div class="spec">
+            <h3>Accessible &amp; Themeable</h3>
+            <p>Full keyboard navigation, ARIA roles, <code>prefers-reduced-motion</code> support, and <code>--sk-*</code> CSS variables.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Curated Category Preview -->
+      <section class="preview">
+        <div class="preview-hd">
+          <div>
+            <h2 class="sec-h">From basic inputs to enterprise widgets</h2>
+            <p class="sec-sub" style="margin-bottom:0">Switch categories to test flagship controls, or open the full 100-component library.</p>
+          </div>
+          <anime-tabs id="previewTabs" label="Component categories">
+            <option value="pro" selected>Enterprise &amp; Pro</option>
+            <option value="viz">Data &amp; Viz</option>
+            <option value="forms">Forms</option>
+            <option value="overlays">Overlays</option>
+          </anime-tabs>
+        </div>
+
+        <div class="tab-panels" id="tabPanels"></div>
+      </section>
+
+      <!-- Section 4: Quick Start -->
+      <section class="start">
+        <div>
+          <h2 class="sec-h">Drop in with two script tags</h2>
+          <p class="sec-sub">
+            No bundler, no framework lock-in, and no runtime dependencies. Load <code>core.js</code> once and include only the components you need.
+          </p>
+          <a class="cta-pri" href="components.html">Explore all 100 components</a>
+        </div>
+        <pre class="snip">&lt;script src="core.js"&gt;&lt;/script&gt;
+&lt;script src="components/button.js"&gt;&lt;/script&gt;
+&lt;anime-button&gt;Confirm&lt;/anime-button&gt;</pre>
+      </section>
+
+      <footer>
+        <span>Anime UI — 100 zero-dependency Web Components</span>
+        <a href="components.html">Open Component Library &rarr;</a>
+      </footer>
+    </main>
+
+    <!-- Core + Curated Landing Components -->
+    <script src="core.js"></script>
+    <script src="components/button.js"></script>
+    <script src="components/toggle.js"></script>
+    <script src="components/slider.js"></script>
+    <script src="components/knob.js"></script>
+    <script src="components/progress.js"></script>
+    <script src="components/copy.js"></script>
+    <script src="components/toast.js"></script>
+    <script src="components/tabs.js"></script>
+    <script src="components/flow.js"></script>
+    <script src="components/kanban.js"></script>
+    <script src="components/compare.js"></script>
+    <script src="components/radar.js"></script>
+    <script src="components/chart.js"></script>
+    <script src="components/cardinput.js"></script>
+    <script src="components/daterange.js"></script>
+    <script src="components/command.js"></script>
+    <script src="components/confetti.js"></script>
+    <script src="landing.js"></script>
+  </body>
+</html>

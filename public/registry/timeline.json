@@ -1,0 +1,15 @@
+{
+  "name": "Timeline",
+  "slug": "timeline",
+  "tag": "anime-timeline",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/timeline.js",
+      "content": "// Sakuga Timeline: a vertical event timeline where clicking a node pops a ring, ticks & .\n(() => {\nfunction component(fx) {\nconst { at, esc, ring, ticks, sfx, hollow } = fx;\n\nclass SakugaTimeline extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 340px; }\n    .list { position: relative; padding-left: 22px; display: grid; gap: 12px; }\n    .list::before { content: \"\"; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 3px; border-radius: 9px; background: var(--sk-track, #d0d7e3); }\n    .ev { position: relative; padding: 10px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 13px; background: var(--sk-card); box-shadow: 4px 5px 0 var(--sk-soft); cursor: pointer; text-align: left; }\n    .dot { position: absolute; left: -19px; top: 14px; width: 13px; height: 13px; border: 2.5px solid var(--sk-ink); border-radius: 99px; background: var(--sk-card); }\n    .ev.act .dot { background: var(--sk-acc); }\n    .ttl { font: italic 800 14px/1.2 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; margin: 0 0 2px; }\n    .tm { font-size: 12px; color: var(--sk-dim); font-weight: 600; }`;\n\n  render() {\n    this.events = [\n      { title: 'Rough Keyframes', time: '00:04s · Frame 12' },\n      { title: 'Impact Smear', time: '00:12s · Frame 28' },\n      { title: 'Final Composite', time: '00:24s · Frame 43' },\n    ];\n    this.act = 1;\n    return `<div class=\"list\">${this.events.map((e, i) => `\n      <button class=\"ev${i === this.act ? ' act' : ''}\" type=\"button\" data-i=\"${i}\">\n        <span class=\"dot\" aria-hidden=\"true\"></span>\n        <div class=\"ttl\">${esc(e.title)}</div>\n        <div class=\"tm\">${esc(e.time)}</div>\n      </button>`).join('')}</div>`;\n  }\n\n  setup() {\n    this.els = this.$$('.ev');\n    this.els.forEach((b, i) => b.addEventListener('click', () => {\n      this.act = i;\n      this.els.forEach((x, j) => x.classList.toggle('act', j === i));\n      const dot = b.querySelector('.dot');\n      const c = at(dot);\n      ring(c.x, c.y, { rx: 14, ry: 14, life: 0.4, w: 3 });\n      ticks(c.x, c.y, { n: 3, r: 6, len: 10, dir: Math.PI, fan: 0.6, life: 0.35 });\n      sfx('kachi', c.x + 28, c.y - 16, { size: 62, rot: -0.06, life: 0.48, ...hollow() });\n      this.emit('select', this.events[i]);\n    }));\n  }\n}\nfx.define('anime-timeline', SakugaTimeline);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-timeline></anime-timeline>",
+  "attrs": "Interactive vertical timeline",
+  "events": "select (event object)"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "JSON Explorer",
+  "slug": "json",
+  "tag": "anime-json",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/json.js",
+      "content": "// Sakuga JSON: a collapsible JSON tree explorer with syntax coloring & ticks on toggle.\n(() => {\nfunction component(fx) {\nconst { at, ticks, sfx, hollow } = fx;\n\nclass SakugaJson extends fx.Base {\n  static css = `\n    :host { width: 100%; max-width: 340px; }\n    .box { padding: 10px 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); font: 600 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }\n    .k { color: var(--sk-ink); font-weight: 800; }\n    .s { color: var(--sk-acc); }\n    .n { color: var(--sk-ink, #111418); font-weight: 800; }\n    .tog { border: 0; background: var(--sk-surf, #f4f6fa); border-radius: 5px; padding: 0 5px; cursor: pointer; font: inherit; font-weight: 800; color: var(--sk-ink); margin-right: 4px; }\n    .sub { padding-left: 16px; border-left: 1.5px dashed var(--sk-track, #d0d7e3); margin-left: 6px; }\n    .sub.hid { display: none; }`;\n\n  render() {\n    return `<div class=\"box\" role=\"tree\" aria-label=\"JSON explorer\">\n      <div><button class=\"tog\" type=\"button\">-</button><span class=\"k\">sakuga</span>: {</div>\n      <div class=\"sub\">\n        <div><span class=\"k\">version</span>: <span class=\"n\">2.0</span>,</div>\n        <div><span class=\"k\">components</span>: <span class=\"n\">100</span>,</div>\n        <div><button class=\"tog\" type=\"button\">-</button><span class=\"k\">physics</span>: {</div>\n        <div class=\"sub\">\n          <div><span class=\"k\">stiffness</span>: <span class=\"n\">420</span>,</div>\n          <div><span class=\"k\">mode</span>: <span class=\"s\">\"spring\"</span></div>\n        </div>\n        <div>}</div>\n      </div>\n      <div>}</div>\n    </div>`;\n  }\n\n  setup() {\n    this.$$('.tog').forEach((b) => b.addEventListener('click', () => {\n      const sub = b.parentElement.nextElementSibling;\n      const open = sub.classList.toggle('hid') === false;\n      b.textContent = open ? '-' : '+';\n      const c = at(b);\n      ticks(c.x, c.y - 10, { n: 2, r: 4, len: 8, dir: -Math.PI / 2, fan: 0.5, life: 0.28 });\n      sfx('kachi', c.x + 24, c.y - 16, { size: 54, rot: -0.06, life: 0.42, ...hollow() });\n    }));\n  }\n}\nfx.define('anime-json', SakugaJson);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-json></anime-json>",
+  "attrs": "Collapsible tree inspector",
+  "events": "Interactive tree toggle"
+}

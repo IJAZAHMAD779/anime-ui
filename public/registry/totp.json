@@ -1,0 +1,15 @@
+{
+  "name": "2FA Authenticator",
+  "slug": "totp",
+  "tag": "anime-totp",
+  "category": "effects",
+  "files": [
+    {
+      "path": "components/totp.js",
+      "content": "// Sakuga TOTP: a rotating 6-digit MFA authenticator card with countdown bar & one-click copy ().\n(() => {\nfunction component(fx) {\nconst { at, squashy, kira, sfx, hollow } = fx;\n\nclass SakugaTotp extends fx.Base {\n  static css = `\n    .box { display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }\n    .code { font: italic 800 22px/1 ui-monospace, monospace; letter-spacing: .12em; color: var(--sk-ink); }\n    .ring { width: 28px; height: 28px; border-radius: 99px; border: 3px solid var(--sk-acc); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--sk-acc); }`;\n\n  render() {\n    this.code = '482 910'; this.sec = 24;\n    return `<button class=\"box\" type=\"button\" aria-label=\"Copy 2FA code\">\n      <span class=\"code\">${this.code}</span>\n      <span class=\"ring\">${this.sec}</span>\n    </button>`;\n  }\n\n  setup() {\n    this.box = this.$('.box'); this.codeEl = this.$('.code'); this.ring = this.$('.ring');\n    this.sq = squashy(this.box, { low: 0.8, wide: 0.24 });\n    this._iv = setInterval(() => {\n      this.sec--;\n      if (this.sec <= 0) {\n        this.sec = 30;\n        const n = Math.floor(100000 + Math.random() * 899999);\n        this.code = `${String(n).slice(0, 3)} ${String(n).slice(3)}`;\n        this.codeEl.textContent = this.code;\n      }\n      this.ring.textContent = this.sec;\n    }, 1000);\n\n    this.box.addEventListener('click', async () => {\n      try { await navigator.clipboard.writeText(this.code.replace(/\\s/g, '')); } catch {}\n      const c = at(this.box);\n      kira(c.x + c.w / 2 - 10, c.y - 10, { r: 10, life: 0.65 });\n      sfx('kachi', c.x, c.y - 28, { size: 60, rot: -0.06, life: 0.48, ...hollow() });\n      this.emit('copy', { code: this.code.replace(/\\s/g, '') });\n    });\n  }\n  disconnectedCallback() { super.disconnectedCallback(); clearInterval(this._iv); }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-totp', SakugaTotp);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-totp></anime-totp>",
+  "attrs": "30s rotating TOTP generator",
+  "events": "copy (e.detail: code)"
+}

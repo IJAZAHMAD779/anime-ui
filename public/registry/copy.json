@@ -1,0 +1,15 @@
+{
+  "name": "Copy Button",
+  "slug": "copy",
+  "tag": "anime-copy",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/copy.js",
+      "content": "// Sakuga Copy: a copy-to-clipboard button that inverts for one impact frame, fires kira glints & , and shows \"Copied!\".\n(() => {\nfunction component(fx) {\nconst { later, at, esc, squashy, kira, ticks, sfx, hollow } = fx;\n\nclass SakugaCopy extends fx.Base {\n  static css = `\n    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font: 700 13.5px/1.1 inherit; box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }\n    .btn.inv { background: var(--sk-ink); color: #fff; box-shadow: none; }\n    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }`;\n\n  render() {\n    const val = this.getAttribute('value') || 'npm i anime-vfx';\n    const label = this.getAttribute('label') || val;\n    return `<button class=\"btn\" type=\"button\"><span class=\"code\">${esc(label)}</span><span class=\"st\">Copy</span></button>`;\n  }\n\n  setup() {\n    this.btn = this.$('.btn'); this.st = this.$('.st');\n    this.sq = squashy(this.btn, { low: 0.78, wide: 0.25 });\n    this.btn.addEventListener('click', async () => {\n      const text = this.getAttribute('value') || this.textContent.trim();\n      try { await navigator.clipboard.writeText(text); } catch {}\n      this.btn.classList.add('inv');\n      this.sq.pop.x = 1.15;\n      this.st.textContent = 'Copied!';\n      const c = at(this.btn);\n      kira(c.x + c.w / 2 - 10, c.y - c.h / 2 + 4, { r: 12, life: 0.75 });\n      ticks(c.x - c.w / 2, c.y, { n: 3, r: 4, len: 12, dir: Math.PI, fan: 0.45, life: 0.35 });\n      sfx('pon', c.x, c.y - 30, { size: 70, rot: -0.06, life: 0.55, ...hollow() });\n      later(150, () => this.btn.classList.remove('inv'));\n      later(1600, () => { this.st.textContent = 'Copy'; });\n      this.emit('copy', { value: text });\n    });\n  }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-copy', SakugaCopy);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-copy value=\"npx shadcn add anime-ui/anime-vfx/button\" label=\"Copy install cmd\"></anime-copy>",
+  "attrs": "value, label",
+  "events": "copy (e.detail: value)"
+}

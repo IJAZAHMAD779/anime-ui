@@ -1,0 +1,15 @@
+{
+  "name": "Activity Heatmap",
+  "slug": "heatmap",
+  "tag": "anime-heatmap",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/heatmap.js",
+      "content": "// Sakuga Heatmap: a contribution/activity intensity matrix where clicking cells pops ticks & .\n(() => {\nfunction component(fx) {\nconst { at, ticks, sfx, hollow } = fx;\n\nclass SakugaHeatmap extends fx.Base {\n  static css = `\n    .box { padding: 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .hd { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 8px; color: var(--sk-dim); }\n    .grid { display: grid; grid-template-columns: repeat(10, 18px); gap: 4px; }\n    .cell { width: 18px; height: 18px; border: 1.5px solid var(--sk-ink); border-radius: 5px; cursor: pointer; padding: 0; }\n    .l0 { background: var(--sk-surf, #f4f6fa); }\n    .l1 { background: var(--sk-track, #d0d7e3); }\n    .l2 { background: var(--sk-soft, #b8c7e0); }\n    .l3 { background: var(--sk-pri, #ff5512); }\n    .l4 { background: var(--sk-acc, #ff5512); }`;\n\n  render() {\n    this.levels = [1, 2, 0, 3, 4, 2, 1, 0, 2, 3, 2, 4, 3, 1, 2, 3, 4, 2, 1, 0, 0, 1, 3, 4, 2, 1, 2, 3, 4, 2];\n    return `<div class=\"box\">\n      <div class=\"hd\"><span>Commit Intensity</span><span class=\"st\">Click any cell</span></div>\n      <div class=\"grid\">${this.levels.map((l, i) => `<button class=\"cell l${l}\" type=\"button\" data-i=\"${i}\" aria-label=\"Day ${i + 1}, level ${l}\"></button>`).join('')}</div>\n    </div>`;\n  }\n\n  setup() {\n    this.st = this.$('.st');\n    this.$$('.cell').forEach((cell, i) => cell.addEventListener('click', () => {\n      this.levels[i] = (this.levels[i] + 1) % 5;\n      cell.className = `cell l${this.levels[i]}`;\n      this.st.textContent = `Day ${i + 1}: Level ${this.levels[i]}`;\n      const c = at(cell);\n      ticks(c.x, c.y - 10, { n: 2, r: 4, len: 8, dir: -Math.PI / 2, fan: 0.5, life: 0.3 });\n      sfx('kachi', c.x, c.y - 22, { size: 54, rot: -0.06, life: 0.42, ...hollow() });\n      this.emit('change', { day: i + 1, level: this.levels[i] });\n    }));\n  }\n}\nfx.define('anime-heatmap', SakugaHeatmap);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-heatmap></anime-heatmap>",
+  "attrs": "Interactive 30-day matrix",
+  "events": "change (e.detail: day, level)"
+}

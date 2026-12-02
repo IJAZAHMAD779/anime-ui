@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+ <head>
+ <meta charset="utf-8" />
+ <meta
+ name="viewport"
+ content="width=device-width, initial-scale=1, viewport-fit=cover"
+ />
+ <title>Components — Anime UI (100 Web Components)</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link
+ href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap"
+ rel="stylesheet"
+ />
+ <link rel="stylesheet" href="styles.css" />
+ </head>
+ <body>
+ <header class="topbar">
+ <div class="wrap topbar-in">
+ <a class="brand" href="#">
+ <span class="brand-mark" aria-hidden="true">A</span>
+ <span class="brand-name">Anime UI</span>
+ <span class="ver">100 components</span>
+ </a>
+        <nav class="navlinks" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="components.html" style="color:var(--text)">Components</a>
+        </nav>
+        <div class="themes" role="group" aria-label="Theme presets">
+          <button class="th-btn" type="button" data-theme="manga" aria-pressed="true" title="Classic Pink" style="background:#ff5fa8"></button>
+          <button class="th-btn" type="button" data-theme="matcha" aria-pressed="false" title="Matcha Ink" style="background:#10b981"></button>
+          <button class="th-btn" type="button" data-theme="sunset" aria-pressed="false" title="Sunset Gold" style="background:#f59e0b"></button>
+          <button class="th-btn" type="button" data-theme="cyber" aria-pressed="false" title="Cyber Violet" style="background:#7c3aed"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <h1>UI controls that react like anime</h1>
+          <p class="lede">
+            Plain at rest, alive on contact. Built on damped spring physics and
+            a shared 2D canvas effects engine with impact bursts, smoke puffs,
+            crystal shards, and slashes. 100 zero-dependency Web Components
+            across forms, navigation, overlays, and data visualization.
+          </p>
+          <div class="hero-acts">
+            <a class="pill active" href="#library">Browse components</a>
+            <anime-copy
+              value='<script src="core.js"></script>'
+              label='<script src="core.js">'
+            ></anime-copy>
+          </div>
+        </div>
+
+ <div class="hero-box" id="playground">
+ <h2>Interactive form preview</h2>
+ <p class="sub">Test the controls together and submit</p>
+ <form class="demo-form" id="heroForm">
+ <anime-input
+ name="scene"
+ label="Scene Name"
+ placeholder="Episode 12 — Climax"
+ style="--sk-input-width: 100%"
+ ></anime-input>
+ <anime-select
+ name="fx"
+ label="VFX Preset"
+ placeholder="Select VFX preset"
+ style="--sk-select-width: 100%"
+ >
+ <option value="impact" selected>Impact Frame </option>
+ <option value="slash">Crescent Slash </option>
+ <option value="smoke">Cumulus Burst </option>
+ </anime-select>
+ <div class="demo-row">
+ <anime-toggle name="hd" label="60fps Smear"></anime-toggle>
+ <anime-rating name="hype" label="Hype" value="4"></anime-rating>
+ </div>
+ <div class="demo-foot">
+ <anime-button type="submit" id="heroSubmit"
+ >Launch Cut</anime-button
+ >
+ <anime-toast id="heroToast"></anime-toast>
+ </div>
+ </form>
+ </div>
+ </section>
+
+ <section id="library">
+ <div class="toolbar">
+ <div
+ class="cats"
+ role="tablist"
+ aria-label="Component categories"
+ id="cats"
+ >
+ <button class="pill active" type="button" data-cat="all">
+ All (100)
+ </button>
+ <button class="pill" type="button" data-cat="pro">
+ Enterprise &amp; Pro (44)
+ </button>
+ 
+ <button class="pill" type="button" data-cat="forms">Forms</button>
+ <button class="pill" type="button" data-cat="nav">
+ Navigation
+ </button>
+ <button class="pill" type="button" data-cat="overlay">
+ Overlays
+ </button>
+ <button class="pill" type="button" data-cat="data">
+ Data &amp; Viz
+ </button>
+ </div>
+ <input
+ class="search"
+ id="search"
+ type="search"
+ placeholder="Search"
+ aria-label="Search components"
+ />
+ </div>
+
+ <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="arch" id="architecture">
+ <h2>Engineered for zero-bloat performance</h2>
+ <p class="lede">
+ A standalone, framework-agnostic Web Component library powered by
+ <code>window.AnimeFX</code>.
+ </p>
+ <div class="arch-grid">
+ <div class="arch-card">
+ <h3>Single Shared Canvas</h3>
+ <p>
+ All 100 components share one fixed, pointer-transparent 2D canvas
+ and a single <code>requestAnimationFrame</code> clock.
+ </p>
+ </div>
+ <div class="arch-card">
+ <h3>Damped Spring Physics</h3>
+ <p>
+ Volume-preserving squash-and-stretch and velocity-driven smears
+ respond naturally to pointer speed.
+ </p>
+ </div>
+ <div class="arch-card">
+ <h3>Form-Associated Controls</h3>
+ <p>
+ Inputs, selects, sliders, toggles, OTPs, and ratings integrate
+ natively with <code>&lt;form&gt;</code> via
+ <code>ElementInternals</code>.
+ </p>
+ </div>
+ <div class="arch-card">
+ <h3>Accessible &amp; Themeable</h3>
+ <p>
+ Keyboard navigation, ARIA roles,
+ <code>prefers-reduced-motion</code> support, and full
+ <code>--sk-*</code> CSS variable theming.
+ </p>
+ </div>
+ </div>
+ </section>
+
+      <footer>
+        <span>Anime UI &mdash; 100 zero-dependency Web Components</span>
+        <span>Press <code>/</code> to search</span>
+      </footer>
+ </main>
+
+ <anime-modal id="docModal" title="Component Docs">
+ <div id="docBody"></div>
+ </anime-modal>
+
+ <!-- Core -->
+ <script src="core.js"></script>
+ <!-- Original 11 components -->
+ <script src="components/button.js"></script>
+ <script src="components/toggle.js"></script>
+ <script src="components/slider.js"></script>
+ <script src="components/checkbox.js"></script>
+ <script src="components/radio.js"></script>
+ <script src="components/input.js"></script>
+ <script src="components/tabs.js"></script>
+ <script src="components/progress.js"></script>
+ <script src="components/rating.js"></script>
+ <script src="components/toast.js"></script>
+ <script src="components/tooltip.js"></script>
+ <!-- 25 New components -->
+ <script src="components/select.js"></script>
+ <script src="components/textarea.js"></script>
+ <script src="components/number.js"></script>
+ <script src="components/otp.js"></script>
+ <script src="components/tags.js"></script>
+ <script src="components/file.js"></script>
+ <script src="components/color.js"></script>
+ <script src="components/accordion.js"></script>
+ <script src="components/breadcrumb.js"></script>
+ <script src="components/pagination.js"></script>
+ <script src="components/stepper.js"></script>
+ <script src="components/drawer.js"></script>
+ <script src="components/modal.js"></script>
+ <script src="components/alert.js"></script>
+ <script src="components/popover.js"></script>
+ <script src="components/context.js"></script>
+ <script src="components/spinner.js"></script>
+ <script src="components/skeleton.js"></script>
+ <script src="components/card.js"></script>
+ <script src="components/badge.js"></script>
+ <script src="components/avatar.js"></script>
+ <script src="components/chip.js"></script>
+ <script src="components/copy.js"></script>
+ <script src="components/kbd.js"></script>
+ <script src="components/table.js"></script>
+ <!-- 20 More New components -->
+ <script src="components/date.js"></script>
+ <script src="components/time.js"></script>
+ <script src="components/combobox.js"></script>
+ <script src="components/range.js"></script>
+ <script src="components/password.js"></script>
+ <script src="components/signature.js"></script>
+ <script src="components/navbar.js"></script>
+ <script src="components/sidebar.js"></script>
+ <script src="components/command.js"></script>
+ <script src="components/split.js"></script>
+ <script src="components/carousel.js"></script>
+ <script src="components/confirm.js"></script>
+ <script src="components/banner.js"></script>
+ <script src="components/countdown.js"></script>
+ <script src="components/confetti.js"></script>
+ <script src="components/stat.js"></script>
+ <script src="components/timeline.js"></script>
+ <script src="components/tree.js"></script>
+ <script src="components/meter.js"></script>
+ <script src="components/lightbox.js"></script>
+ <!-- 20 Enterprise & Pro components -->
+ <script src="components/kanban.js"></script>
+ <script src="components/spreadsheet.js"></script>
+ <script src="components/gantt.js"></script>
+ <script src="components/scheduler.js"></script>
+ <script src="components/datagrid.js"></script>
+ <script src="components/daterange.js"></script>
+ <script src="components/editor.js"></script>
+ <script src="components/transfer.js"></script>
+ <script src="components/flow.js"></script>
+ <script src="components/diff.js"></script>
+ <script src="components/chart.js"></script>
+ <script src="components/candlestick.js"></script>
+ <script src="components/gauge.js"></script>
+ <script src="components/heatmap.js"></script>
+ <script src="components/compare.js"></script>
+ <script src="components/dock.js"></script>
+ <script src="components/tilt.js"></script>
+ <script src="components/bento.js"></script>
+ <script src="components/terminal.js"></script>
+ <script src="components/waveform.js"></script>
+ <!-- 24 Rare & Specialized components (100 total) -->
+ <script src="components/cropper.js"></script>
+ <script src="components/gradient.js"></script>
+ <script src="components/cron.js"></script>
+ <script src="components/query.js"></script>
+ <script src="components/tour.js"></script>
+ <script src="components/json.js"></script>
+ <script src="components/hotkey.js"></script>
+ <script src="components/cardinput.js"></script>
+ <script src="components/radar.js"></script>
+ <script src="components/treemap.js"></script>
+ <script src="components/funnel.js"></script>
+ <script src="components/sankey.js"></script>
+ <script src="components/radialbar.js"></script>
+ <script src="components/mindmap.js"></script>
+ <script src="components/scrubber.js"></script>
+ <script src="components/totp.js"></script>
+ <script src="components/flipcard.js"></script>
+ <script src="components/mention.js"></script>
+ <script src="components/marquee.js"></script>
+ <script src="components/spotlight.js"></script>
+ <script src="components/magnetic.js"></script>
+ <script src="components/reactions.js"></script>
+ <script src="components/sortable.js"></script>
+ <script src="components/knob.js"></script>
+
+ <script src="app.js"></script>
+ </body>
+</html>

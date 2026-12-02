@@ -1,0 +1,15 @@
+{
+  "name": "Hotkey Recorder",
+  "slug": "hotkey",
+  "tag": "anime-hotkey",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/hotkey.js",
+      "content": "// Sakuga Hotkey: a keyboard shortcut recorder; click to arm, press any key combo, and fire  when captured.\n(() => {\nfunction component(fx) {\nconst { at, squashy, burst, kira, sfx } = fx;\n\nclass SakugaHotkey extends fx.Base {\n  static css = `\n    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font-weight: 700; font-size: 13.5px; box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }\n    .btn.rec { border-color: var(--sk-acc); background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); }\n    .combo { padding: 3px 9px; border: 2px solid var(--sk-ink); border-radius: 8px; background: var(--sk-surf, #f4f6fa); font: italic 800 12.5px/1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; }`;\n\n  render() {\n    this.combo = 'Ctrl + Shift + S'; this.rec = false;\n    return `<button class=\"btn\" type=\"button\"><span class=\"lbl\">Shortcut</span><span class=\"combo\">${this.combo}</span></button>`;\n  }\n\n  setup() {\n    this.btn = this.$('.btn'); this.lbl = this.$('.lbl'); this.cm = this.$('.combo');\n    this.sq = squashy(this.btn, { low: 0.8, wide: 0.24 });\n\n    this.btn.addEventListener('click', () => {\n      this.rec = !this.rec;\n      this.btn.classList.toggle('rec', this.rec);\n      this.lbl.textContent = this.rec ? 'Press keys...' : 'Shortcut';\n    });\n\n    this._kd = (e) => {\n      if (!this.rec) return;\n      e.preventDefault();\n      if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return;\n      const parts = [];\n      if (e.ctrlKey) parts.push('Ctrl');\n      if (e.altKey) parts.push('Alt');\n      if (e.shiftKey) parts.push('Shift');\n      parts.push(e.key.length === 1 ? e.key.toUpperCase() : e.key);\n      this.combo = parts.join(' + ');\n      this.cm.textContent = this.combo;\n      this.rec = false; this.btn.classList.remove('rec'); this.lbl.textContent = 'Shortcut';\n      const c = at(this.btn);\n      burst(c.x, c.y, { r: 62, spikes: 11, life: 0.36 });\n      kira(c.x + 14, c.y - 12, { r: 10, life: 0.65 });\n      sfx('don', c.x, c.y - 34, { size: 90, rot: -0.06, life: 0.7 });\n      this.emit('change', { shortcut: this.combo });\n    };\n    document.addEventListener('keydown', this._kd);\n  }\n  disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener('keydown', this._kd); }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-hotkey', SakugaHotkey);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-hotkey></anime-hotkey>",
+  "attrs": "Live key-combo capture",
+  "events": "change (e.detail: shortcut)"
+}

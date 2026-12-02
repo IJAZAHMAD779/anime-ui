@@ -1,0 +1,15 @@
+{
+  "name": "Radial Rings",
+  "slug": "radialbar",
+  "tag": "anime-radialbar",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/radialbar.js",
+      "content": "// Sakuga RadialBar: concentric activity rings that animate on springs and pop  on click.\n(() => {\nfunction component(fx) {\nconst { at, Spring, kira, sfx, hollow } = fx;\n\nclass SakugaRadialBar extends fx.Base {\n  static css = `\n    .wrap { display: inline-grid; place-items: center; cursor: pointer; }\n    svg { width: 136px; height: 136px; transform: rotate(-90deg); }`;\n\n  render() {\n    this.vals = [0.82, 0.64, 0.91];\n    return `<div class=\"wrap\" role=\"button\" tabindex=\"0\" aria-label=\"Radial activity rings\">\n      <svg viewBox=\"0 0 120 120\">\n        <circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"none\" stroke=\"var(--sk-surf-2, #eaeef5)\" stroke-width=\"10\"/>\n        <circle class=\"r0\" cx=\"60\" cy=\"60\" r=\"48\" fill=\"none\" stroke=\"var(--sk-acc)\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"301.6\" stroke-dashoffset=\"301.6\"/>\n        <circle cx=\"60\" cy=\"60\" r=\"34\" fill=\"none\" stroke=\"var(--sk-surf-2, #eaeef5)\" stroke-width=\"10\"/>\n        <circle class=\"r1\" cx=\"60\" cy=\"60\" r=\"34\" fill=\"none\" stroke=\"var(--sk-pri)\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"213.6\" stroke-dashoffset=\"213.6\"/>\n        <circle cx=\"60\" cy=\"60\" r=\"20\" fill=\"none\" stroke=\"var(--sk-surf-2, #eaeef5)\" stroke-width=\"10\"/>\n        <circle class=\"r2\" cx=\"60\" cy=\"60\" r=\"20\" fill=\"none\" stroke=\"var(--sk-ink)\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-dasharray=\"125.7\" stroke-dashoffset=\"125.7\"/>\n      </svg>\n    </div>`;\n  }\n\n  setup() {\n    this.rings = [this.$('.r0'), this.$('.r1'), this.$('.r2')];\n    this.circs = [301.6, 213.6, 125.7];\n    this.sp = this.vals.map((v) => { const s = new Spring(0, 220, 16); s.to = v; return s; });\n\n    this.$('.wrap').addEventListener('click', () => {\n      this.sp.forEach((s, i) => { s.x = 0.1; s.to = [0.85, 0.7, 0.95][i]; });\n      const c = at(this.$('svg'));\n      kira(c.x + 28, c.y - 28, { r: 11, life: 0.7 });\n      sfx('pon', c.x, c.y - 44, { size: 60, rot: -0.06, life: 0.5, ...hollow() });\n      this.emit('pulse');\n    });\n  }\n\n  frame(dt) {\n    this.sp.forEach((s, i) => {\n      const v = Math.max(0, Math.min(1, s.step(dt)));\n      this.rings[i].setAttribute('stroke-dashoffset', (this.circs[i] * (1 - v)).toFixed(1));\n    });\n  }\n}\nfx.define('anime-radialbar', SakugaRadialBar);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-radialbar></anime-radialbar>",
+  "attrs": "3-ring spring activity chart",
+  "events": "pulse"
+}

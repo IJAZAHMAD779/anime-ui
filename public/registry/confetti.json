@@ -1,0 +1,15 @@
+{
+  "name": "Anime Cannon",
+  "slug": "confetti",
+  "tag": "anime-confetti",
+  "category": "effects",
+  "files": [
+    {
+      "path": "components/confetti.js",
+      "content": "// Sakuga Confetti: an anime celebration cannon that fires bursts, crystal shards, kira glints, smoke rings & \n(() => {\nfunction component(fx) {\nconst { later, at, esc, squashy, burst, shards, kira, donut, puff, sfx } = fx;\n\nclass SakugaConfetti extends fx.Base {\n  static css = `\n    .btn { padding: 13px 26px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-acc); color: #fff; font: italic 800 17px/1.1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }`;\n\n  render() {\n    const label = esc(this.getAttribute('label') || 'Impact Burst');\n    return `<button class=\"btn\" type=\"button\">${label}</button>`;\n  }\n\n  setup() {\n    this.btn = this.$('.btn');\n    this.sq = squashy(this.btn, { low: 0.65, wide: 0.3 });\n    this.back = this.backLayer();\n    this.btn.addEventListener('click', () => this.fire());\n  }\n\n  fire() {\n    this.sq.pop.x = 1.26;\n    const c = at(this.btn);\n    burst(c.x, c.y, { r: 105, spikes: 17, life: 0.5, layer: this.back });\n    shards(c.x, c.y, { n: 16, speed: 300, size: 8, life: 1.0, arc: 6.28, grav: 280 });\n    puff(c.x - 44, c.y + 10, { n: 5, size: 12, vx: -40, vy: -12, life: 0.7 });\n    puff(c.x + 44, c.y + 10, { n: 5, size: 12, vx: 40, vy: -12, life: 0.7 });\n    for (const [dx, dy] of [[-52, -32], [56, -28], [0, -56]]) {\n      kira(c.x + dx, c.y + dy, { r: 13, life: 0.85 });\n    }\n    donut(c.x, c.y - 36, { r: 28, vx: 0, vy: -58, life: 1.1 });\n    later(90, () => sfx('don', c.x, c.y - 68, { size: 150, rot: -0.1, life: 0.95 }));\n    this.emit('fire');\n  }\n\n  frame(dt) { this.sq.step(dt); }\n}\nfx.define('anime-confetti', SakugaConfetti);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-confetti label=\"Fire Anime!\"></anime-confetti>",
+  "attrs": "label",
+  "events": "fire; method el.fire()"
+}

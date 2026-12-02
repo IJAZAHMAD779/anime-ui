@@ -1,0 +1,15 @@
+{
+  "name": "Stat KPI Card",
+  "slug": "stat",
+  "tag": "anime-stat",
+  "category": "data-display",
+  "files": [
+    {
+      "path": "components/stat.js",
+      "content": "// Sakuga Stat: a KPI metric card that springs up and counts on click with kira glints & .\n(() => {\nfunction component(fx) {\nconst { at, esc, squashy, Spring, kira, ticks, sfx, hollow } = fx;\n\nclass SakugaStat extends fx.Base {\n  static css = `\n    .card { min-width: 190px; padding: 14px 18px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); cursor: pointer; text-align: left; will-change: transform; }\n    .lbl { font-size: 12.5px; font-weight: 700; color: var(--sk-dim); margin: 0 0 4px; }\n    .val { font: italic 800 28px/1.05 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; color: var(--sk-ink); margin: 0 0 6px; will-change: transform; }\n    .del { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); color: var(--sk-acc); font-size: 11.5px; font-weight: 800; }`;\n\n  render() {\n    this.target = Number(this.getAttribute('value')) || 2480;\n    this.unit = this.getAttribute('unit') || '';\n    const label = esc(this.getAttribute('label') || 'Frames Rendered');\n    const delta = esc(this.getAttribute('delta') || '+18.4%');\n    return `<button class=\"card\" type=\"button\">\n      <p class=\"lbl\">${label}</p>\n      <p class=\"val\">${this.target.toLocaleString()}${esc(this.unit)}</p>\n      <span class=\"del\">${delta}</span>\n    </button>`;\n  }\n\n  setup() {\n    this.card = this.$('.card'); this.valEl = this.$('.val');\n    this.sq = squashy(this.card, { low: 0.88, wide: 0.16 });\n    this.num = new Spring(this.target, 180, 18);\n\n    this.card.addEventListener('click', () => {\n      this.num.x = 0; this.num.to = this.target;\n      this.sq.pop.x = 1.1;\n      const c = at(this.card);\n      kira(c.x + c.w / 2 - 14, c.y - c.h / 2 + 10, { r: 11, life: 0.7 });\n      ticks(c.x - c.w / 2, c.y, { n: 3, r: 4, len: 10, dir: Math.PI, fan: 0.45, life: 0.35 });\n      sfx('pon', c.x, c.y - c.h / 2 - 16, { size: 68, rot: -0.06, life: 0.55, ...hollow() });\n      this.emit('refresh');\n    });\n  }\n\n  frame(dt) {\n    this.sq.step(dt);\n    const v = Math.round(this.num.step(dt));\n    if (Math.abs(this.num.v) > 0.5 || v !== this.target) {\n      this.valEl.textContent = v.toLocaleString() + this.unit;\n    } else {\n      this.valEl.textContent = this.target.toLocaleString() + this.unit;\n    }\n  }\n}\nfx.define('anime-stat', SakugaStat);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-stat label=\"Keyframes Drawn\" value=\"2480\" delta=\"+24%\"></anime-stat>",
+  "attrs": "label, value, unit, delta",
+  "events": "refresh"
+}

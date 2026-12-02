@@ -1,0 +1,15 @@
+{
+  "name": "Spotlight Card",
+  "slug": "spotlight",
+  "tag": "anime-spotlight",
+  "category": "surfaces",
+  "files": [
+    {
+      "path": "components/spotlight.js",
+      "content": "// Sakuga Spotlight: a cursor-tracking radial spotlight card revealing a hidden manga pattern + kira on click.\n(() => {\nfunction component(fx) {\nconst { at, kira, sfx, hollow } = fx;\n\nclass SakugaSpotlight extends fx.Base {\n  static css = `\n    .card { position: relative; width: 250px; padding: 20px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 18px; background: var(--sk-ink, #111418); color: #fff; box-shadow: 6px 7px 0 var(--sk-acc); overflow: hidden; cursor: pointer; text-align: left; }\n    .spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 80px at var(--sx, 50%) var(--sy, 50%), rgba(255,95,168,.38), transparent 70%); opacity: 0; transition: opacity .15s; }\n    .card:hover .spot { opacity: 1; }\n    h4 { margin: 0 0 4px; font: italic 800 17px/1.1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; position: relative; }\n    p { margin: 0; font-size: 12.5px; color: var(--sk-track, #d0d7e3); position: relative; }`;\n\n  render() {\n    return `<button class=\"card\" type=\"button\">\n      <span class=\"spot\"></span>\n      <h4>Spotlight Reveal</h4>\n      <p>Move cursor across to cast a reactive radial light.</p>\n    </button>`;\n  }\n\n  setup() {\n    this.card = this.$('.card');\n    this.card.addEventListener('pointermove', (e) => {\n      const r = this.card.getBoundingClientRect();\n      this.card.style.setProperty('--sx', `${(e.clientX - r.left).toFixed(0)}px`);\n      this.card.style.setProperty('--sy', `${(e.clientY - r.top).toFixed(0)}px`);\n    });\n    this.card.addEventListener('click', () => {\n      const c = at(this.card);\n      kira(c.x, c.y, { r: 13, life: 0.75 });\n      sfx('kachi', c.x, c.y - c.h / 2 - 14, { size: 64, rot: -0.06, life: 0.5, ...hollow() });\n      this.emit('select');\n    });\n  }\n}\nfx.define('anime-spotlight', SakugaSpotlight);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-spotlight></anime-spotlight>",
+  "attrs": "Pointer-tracking radial light",
+  "events": "select"
+}

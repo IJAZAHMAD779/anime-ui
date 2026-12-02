@@ -1,0 +1,15 @@
+{
+  "name": "Treemap Chart",
+  "slug": "treemap",
+  "tag": "anime-treemap",
+  "category": "charts",
+  "files": [
+    {
+      "path": "components/treemap.js",
+      "content": "// Sakuga Treemap: a hierarchical area-proportional treemap with click-to-inspect ticks & .\n(() => {\nfunction component(fx) {\nconst { at, ticks, sfx, hollow } = fx;\n\nclass SakugaTreemap extends fx.Base {\n  static css = `\n    :host { width: 100%; }\n    .map { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6px; height: 145px; padding: 8px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }\n    .col { display: grid; gap: 6px; }\n    .blk { border: 2px solid var(--sk-ink); border-radius: 10px; padding: 8px; font: italic 800 12px/1.15 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; color: var(--sk-ink); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }\n    .blk span { font-size: 11px; font-weight: 700; opacity: .8; }\n    .b1 { background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); } .b2 { background: var(--sk-track, #d0d7e3); } .b3 { background: var(--sk-soft, #b8c7e0); } .b4 { background: var(--sk-surf, #f4f6fa); }`;\n\n  render() {\n    return `<div class=\"map\" role=\"region\" aria-label=\"Treemap chart\">\n      <button class=\"blk b1\" type=\"button\" data-n=\"Core Engine (42%)\">Core Engine<span>42%</span></button>\n      <div class=\"col\">\n        <button class=\"blk b2\" type=\"button\" data-n=\"Forms (28%)\">Forms<span>28%</span></button>\n        <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px\">\n          <button class=\"blk b3\" type=\"button\" data-n=\"Viz (18%)\">Viz<span>18%</span></button>\n          <button class=\"blk b4\" type=\"button\" data-n=\"Nav (12%)\">Nav<span>12%</span></button>\n        </div>\n      </div>\n    </div>`;\n  }\n\n  setup() {\n    this.$$('.blk').forEach((b) => b.addEventListener('click', () => {\n      const c = at(b);\n      ticks(c.x, c.y - 12, { n: 3, r: 4, len: 9, dir: -Math.PI / 2, fan: 0.5, life: 0.32 });\n      sfx('pon', c.x, c.y - 24, { size: 58, rot: -0.06, life: 0.48, ...hollow() });\n      this.emit('select', { slice: b.dataset.n });\n    }));\n  }\n}\nfx.define('anime-treemap', SakugaTreemap);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-treemap></anime-treemap>",
+  "attrs": "Hierarchical area blocks",
+  "events": "select (e.detail: slice)"
+}

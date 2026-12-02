@@ -1,0 +1,15 @@
+{
+  "name": "3D Flip Card",
+  "slug": "flipcard",
+  "tag": "anime-flipcard",
+  "category": "surfaces",
+  "files": [
+    {
+      "path": "components/flipcard.js",
+      "content": "// Sakuga Flipcard: a 3D Y-axis spring flip card with front/back faces, slash &  on flip.\n(() => {\nfunction component(fx) {\nconst { at, esc, slash, sfx } = fx;\n\nclass SakugaFlipcard extends fx.Base {\n  static css = `\n    .scene { perspective: 700px; }\n    .card { position: relative; width: 210px; height: 120px; transform-style: preserve-3d; transition: transform .38s cubic-bezier(.34,1.35,.64,1); cursor: pointer; background: none; border: 0; padding: 0; }\n    .card.flip { transform: rotateY(180deg); }\n    .face { position: absolute; inset: 0; backface-visibility: hidden; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 16px; background: var(--sk-card); box-shadow: var(--sk-sh); display: grid; place-items: center; padding: 14px; text-align: center; }\n    .back { transform: rotateY(180deg); background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); }\n    h4 { margin: 0 0 3px; font: italic 800 16px/1.1 \"Avenir Next\", \"Nunito\", system-ui, sans-serif; }\n    p { margin: 0; font-size: 12px; color: var(--sk-dim); }`;\n\n  render() {\n    const front = esc(this.getAttribute('front') || 'Question: What is Sakuga?');\n    const back = esc(this.getAttribute('back') || 'High-craft key animation!');\n    return `<div class=\"scene\"><button class=\"card\" type=\"button\" aria-label=\"Flip flashcard\">\n      <div class=\"face\"><div><h4>${front}</h4><p>Click to flip</p></div></div>\n      <div class=\"face back\"><div><h4>${back}</h4><p>Click to flip back</p></div></div>\n    </button></div>`;\n  }\n\n  setup() {\n    this.card = this.$('.card'); this.flipped = false;\n    this.card.addEventListener('click', () => {\n      this.flipped = !this.flipped;\n      this.card.classList.toggle('flip', this.flipped);\n      const c = at(this.card);\n      slash(c.x, c.y, { len: 70, ang: -0.4, life: 0.32, thick: 8 });\n      sfx('shu', c.x, c.y - 36, { size: 70, rot: -0.06, life: 0.52 });\n      this.emit('flip', { flipped: this.flipped });\n    });\n  }\n}\nfx.define('anime-flipcard', SakugaFlipcard);\n}\nif (window.SakugaFX) component(window.SakugaFX);\n})();\n"
+    }
+  ],
+  "html": "<anime-flipcard></anime-flipcard>",
+  "attrs": "front, back",
+  "events": "flip (e.detail: flipped)"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "anime-ui",
+  "version": "2.0.0",
+  "description": "CLI for installing zero-dependency Anime UI Web Components into any HTML, React, or Next.js project.",
+  "type": "module",
+  "bin": {
+    "anime-ui": "./bin/anime-ui.mjs"
+  },
+  "keywords": [
+    "ui",
+    "web-components",
+    "animation",
+    "anime",
+    "spring-physics",
+    "cli"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
