@@ -3,27 +3,33 @@
 import { useEffect, useState } from "react";
 
 const loadedScripts = new Map<string, Promise<void>>();
+const finishedScripts = new Set<string>();
 const preloadedUrls = new Set<string>();
 
 export function loadScriptOnce(src: string): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   if (src === "/anime-ui/core.js" && window.SakugaFX) {
+    finishedScripts.add(src);
+    return Promise.resolve();
+  }
+  if (finishedScripts.has(src)) {
     return Promise.resolve();
   }
   const existing = loadedScripts.get(src);
   if (existing) return existing;
 
   const promise = new Promise<void>((resolve, reject) => {
-    const el = document.querySelector(`script[src="${src}"]`);
-    if (el && (src !== "/anime-ui/core.js" || window.SakugaFX)) {
-      resolve();
-      return;
-    }
     const script = document.createElement("script");
     script.src = src;
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error(`Failed to load ${src}`));
+    script.async = false;
+    script.onload = () => {
+      finishedScripts.add(src);
+      resolve();
+    };
+    script.onerror = () => {
+      loadedScripts.delete(src);
+      reject(new Error(`Failed to load ${src}`));
+    };
     document.body.appendChild(script);
   });
 
@@ -34,7 +40,7 @@ export function loadScriptOnce(src: string): Promise<void> {
 export function preloadAnimeComponent(file: string) {
   if (typeof document === "undefined") return;
   const href = `/anime-ui/components/${file}.js`;
-  if (preloadedUrls.has(href) || loadedScripts.has(href)) return;
+  if (preloadedUrls.has(href) || finishedScripts.has(href)) return;
   preloadedUrls.add(href);
   const link = document.createElement("link");
   link.rel = "preload";
@@ -45,7 +51,7 @@ export function preloadAnimeComponent(file: string) {
 
 function areAllLoaded(files: string[]) {
   if (typeof window === "undefined" || !window.SakugaFX) return false;
-  return files.every((f) => loadedScripts.has(`/anime-ui/components/${f}.js`));
+  return files.every((f) => finishedScripts.has(`/anime-ui/components/${f}.js`));
 }
 
 export function useAnimeComponents(files: string[]) {
@@ -64,9 +70,7 @@ export function useAnimeComponents(files: string[]) {
 
     (async () => {
       try {
-        if (!window.SakugaFX) {
-          await loadScriptOnce("/anime-ui/core.js");
-        }
+        await loadScriptOnce("/anime-ui/core.js");
         await Promise.all(
           files.map((f) => loadScriptOnce(`/anime-ui/components/${f}.js`))
         );

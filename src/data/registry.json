@@ -98,7 +98,7 @@
       "html": "<anime-slider value=\"35\" label=\"Volume\"></anime-slider>",
       "attrs": "value, min, max, step, unit, label, name",
       "events": "input, change (read el.value)",
-      "sizeBytes": 6781
+      "sizeBytes": 6844
     },
     {
       "slug": "checkbox",
@@ -112,7 +112,7 @@
       "html": "<anime-checkbox>Remember me</anime-checkbox>",
       "attrs": "checked, disabled, name, value",
       "events": "change (read el.checked)",
-      "sizeBytes": 3636
+      "sizeBytes": 3825
     },
     {
       "slug": "radio",

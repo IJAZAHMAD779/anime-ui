@@ -46,6 +46,7 @@ class SakugaSlider extends fx.Base {
   setup() {
     const box = this.box = this.$('.sld'), r = this.r = this.$('input'); this.th = this.$('.th'); this.val = this.$('.val');
     this.s = new Spring(0, 420, 30); this.sync(); this.s.x = this.s.to; this.acc = 0; this.peak = 0; this.said = 0; this.t = 0;
+    r.addEventListener('pointerdown', () => fx.wake?.(1000));
     r.addEventListener('input', () => this.sync());
     r.addEventListener('change', () => {
       const c = at(this.th), dir = Math.sign(this.peak) || 1;

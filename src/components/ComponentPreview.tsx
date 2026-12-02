@@ -1,10 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { RotateCcw, Terminal, Code2, Eye } from "lucide-react";
 import { ComponentItem } from "@/lib/registry";
 import { useAnimeComponents } from "./AnimeLoader";
 import { CodeBlock } from "./CodeBlock";
+
+const StageHost = memo(function StageHost({
+  html,
+  stageRef,
+}: {
+  html: string;
+  stageRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  return (
+    <div
+      ref={stageRef}
+      className="w-full flex items-center justify-center"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+});
 
 export function ComponentPreview({ component }: { component: ComponentItem }) {
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -174,12 +190,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
                 Loading &lt;{component.tag}&gt;...
               </div>
             ) : (
-              <div
-                key={resetKey}
-                ref={stageRef}
-                className="w-full flex items-center justify-center"
-                dangerouslySetInnerHTML={{ __html: component.html }}
-              />
+              <StageHost key={resetKey} html={component.html} stageRef={stageRef} />
             )}
           </div>
           <div className="rounded-b-2xl flex items-center justify-between gap-4 px-4 py-2.5 border-t border-[var(--border)] bg-[var(--surface)] text-xs font-mono text-[var(--mute)]">

@@ -184,25 +184,46 @@ canvas.sakuga-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:
     moving = false;
     const due = timers.filter((q) => q.at <= now).sort((a, b) => a.at - b.at);
     if (due.length) for (const q of due) timers.splice(timers.indexOf(q), 1);
-    for (const q of due) q.f();
-    for (const f of frames) f(dt);
-    tick(dt);
+    for (const q of due) {
+      try {
+        q.f();
+      } catch (err) {
+        console.error("[SakugaFX timer]", err);
+      }
+    }
+    for (const f of frames) {
+      try {
+        f(dt);
+      } catch (err) {
+        console.error("[SakugaFX frame]", err);
+      }
+    }
+    try {
+      tick(dt);
+    } catch (err) {
+      console.error("[SakugaFX tick]", err);
+    }
   }
   function loop(ms) {
     if (!running) return;
-    const dt = clamp((ms - last) / 1000, 0, 0.034);
-    last = ms; // a frame's timestamp can be earlier than the moment the loop started
-    if (!api.paused) advance(dt);
-    if (
-      !moving &&
-      !timers.length &&
-      performance.now() >= activeUntil &&
-      layers.every((L) => !L.live.length && !L.dirty)
-    ) {
+    try {
+      const dt = clamp((ms - last) / 1000, 0, 0.034);
+      last = ms; // a frame's timestamp can be earlier than the moment the loop started
+      if (!api.paused) advance(dt);
+      if (
+        !moving &&
+        !timers.length &&
+        performance.now() >= activeUntil &&
+        layers.every((L) => !L.live.length && !L.dirty)
+      ) {
+        running = false;
+        return;
+      }
+      requestAnimationFrame(loop);
+    } catch (err) {
+      console.error("[SakugaFX loop]", err);
       running = false;
-      return;
     }
-    requestAnimationFrame(loop);
   }
   function start() {
     if (running) return;
@@ -860,6 +881,9 @@ canvas.back{position:absolute;left:-160px;top:-160px;width:calc(100% + 320px);he
       }
       this.tickFn ||= (dt) => this.frame(dt);
       frames.add(this.tickFn);
+      try {
+        this.frame(0);
+      } catch {}
       wake(1400);
     }
     disconnectedCallback() {
