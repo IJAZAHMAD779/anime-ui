@@ -3,6 +3,16 @@
 import { useAnimeComponents } from "@/components/AnimeLoader";
 import { CodeBlock } from "@/components/CodeBlock";
 
+const BLOCK_ANCHORS = [
+  { id: "login", label: "Login" },
+  { id: "signup", label: "Sign Up" },
+  { id: "sidebar", label: "Sidebar Shell" },
+  { id: "analytics", label: "Analytics" },
+  { id: "settings", label: "Settings" },
+  { id: "billing", label: "Billing" },
+  { id: "upload", label: "Asset Upload" },
+];
+
 export default function BlocksPage() {
   const ready = useAnimeComponents([
     "input",
@@ -13,21 +23,91 @@ export default function BlocksPage() {
     "toggle",
     "slider",
     "rating",
-    "toast",
+    "otp",
+    "sidebar",
+    "breadcrumb",
+    "avatar",
+    "badge",
     "stat",
+    "tabs",
     "chart",
+    "meter",
+    "radio",
+    "cardinput",
+    "file",
+    "tags",
+    "textarea",
   ]);
 
-  const authCode = `<form class="anime-auth-card">
-  <anime-input label="Email" placeholder="hero@studio.jp"></anime-input>
-  <anime-password label="Password"></anime-password>
-  <anime-checkbox>Keep me signed in</anime-checkbox>
-  <anime-button type="submit">Enter Studio</anime-button>
+  const loginCode = `<form class="anime-auth-card">
+  <anime-input label="Email" placeholder="animator@sakuga.dev"></anime-input>
+  <anime-password label="Passcode"></anime-password>
+  <anime-checkbox>Remember session</anime-checkbox>
+  <anime-button type="submit">Sign In</anime-button>
+</form>`;
+
+  const signupCode = `<form class="anime-signup-card">
+  <anime-input label="Full Name" placeholder="Yutaka Nakamura"></anime-input>
+  <anime-input label="Work Email" placeholder="team@studio.jp"></anime-input>
+  <anime-select label="Role" placeholder="Select role">
+    <option value="animator">Key Animator</option>
+    <option value="director">Director</option>
+    <option value="engineer">UI Engineer</option>
+  </anime-select>
+  <anime-password label="Create Password"></anime-password>
+  <anime-otp length="4" label="Invite PIN"></anime-otp>
+  <anime-checkbox>I accept the studio terms</anime-checkbox>
+  <anime-button type="submit">Create Account</anime-button>
+</form>`;
+
+  const sidebarCode = `<div class="anime-app-shell">
+  <anime-sidebar></anime-sidebar>
+  <div class="anime-main">
+    <header>
+      <anime-breadcrumb>
+        <option>Studio</option>
+        <option>Workspace</option>
+        <option>Overview</option>
+      </anime-breadcrumb>
+      <anime-badge label="Alerts" count="3"></anime-badge>
+      <anime-avatar initials="YN" name="Yutaka"></anime-avatar>
+    </header>
+    <anime-stat label="Keyframes Drawn" value="2480" delta="+24%"></anime-stat>
+  </div>
+</div>`;
+
+  const analyticsCode = `<div class="anime-analytics">
+  <anime-tabs label="Range">
+    <option selected>7 Days</option>
+    <option>30 Days</option>
+    <option>Quarter</option>
+  </anime-tabs>
+  <anime-stat label="Render FPS" value="60" unit="fps" delta="+4%"></anime-stat>
+  <anime-meter value="6"></anime-meter>
+  <anime-chart></anime-chart>
+</div>`;
+
+  const settingsCode = `npx anime-ui add toggle select slider rating button`;
+
+  const billingCode = `<form class="anime-checkout">
+  <anime-radio label="Billing Cycle">
+    <option value="monthly" selected>Monthly ($19/mo)</option>
+    <option value="yearly">Annual ($15/mo)</option>
+  </anime-radio>
+  <anime-cardinput></anime-cardinput>
+  <anime-button type="submit">Upgrade Plan</anime-button>
+</form>`;
+
+  const uploadCode = `<form class="anime-upload-form">
+  <anime-file label="Drop keyframe or click"></anime-file>
+  <anime-tags value="sakuga,impact,smear" placeholder="Add tag..."></anime-tags>
+  <anime-textarea label="Notes" maxlength="120" placeholder="Frame timing notes..."></anime-textarea>
+  <anime-button type="submit">Submit Shot</anime-button>
 </form>`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-12">
-      <header className="space-y-3 border-b border-[var(--border)] pb-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-14">
+      <header className="space-y-4 border-b border-[var(--border)] pb-8">
         <span className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-mono text-[var(--acc)]">
           UI Blocks
         </span>
@@ -35,11 +115,24 @@ export default function BlocksPage() {
           Compositions
         </h1>
         <p className="text-[var(--secondary)] max-w-2xl">
-          Examples combining multiple components in forms, settings panels, and dashboards.
+          Examples combining multiple components in auth flows, sidebar shells, analytics panels, checkout cards, and upload forms.
         </p>
+
+        <nav aria-label="Block sections" className="flex flex-wrap gap-2 pt-2">
+          {BLOCK_ANCHORS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)]/60 hover:bg-[var(--surface)] hover:border-[var(--acc)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </header>
 
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      {/* 1. Login Card */}
+      <section id="login" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
           {ready ? (
             <div className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-4 shadow-xl">
@@ -62,15 +155,133 @@ export default function BlocksPage() {
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-xl font-display font-semibold">Authentication Card</h2>
+          <h2 className="text-xl font-display font-semibold">Login Card</h2>
           <p className="text-sm text-[var(--secondary)]">
             Combines <code>&lt;anime-input&gt;</code>, <code>&lt;anime-password&gt;</code>, <code>&lt;anime-checkbox&gt;</code>, and <code>&lt;anime-button&gt;</code>. All values participate natively in <code>FormData</code>.
           </p>
-          <CodeBlock code={authCode} language="html" />
+          <CodeBlock code={loginCode} language="html" />
         </div>
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-8 border-t border-[var(--border)]">
+      {/* 2. Sign Up & Verification Form */}
+      <section id="signup" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
+          {ready ? (
+            <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-4 shadow-xl">
+              <div>
+                <h2 className="text-lg font-display font-bold">Create Studio Account</h2>
+                <p className="text-xs text-[var(--mute)]">
+                  Registration with role select and invite PIN
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <anime-input label="Full Name" placeholder="Yutaka Nakamura" />
+                <anime-input label="Work Email" placeholder="team@studio.jp" />
+              </div>
+              <anime-select label="Role" placeholder="Select role">
+                <option value="animator">Key Animator</option>
+                <option value="director">Director</option>
+                <option value="engineer">UI Engineer</option>
+              </anime-select>
+              <anime-password label="Create Password" />
+              <anime-otp length="4" label="Invite PIN" />
+              <anime-checkbox>I accept the studio terms</anime-checkbox>
+              <div className="pt-1">
+                <anime-button>Create Account</anime-button>
+              </div>
+            </div>
+          ) : (
+            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-display font-semibold">Sign Up &amp; Verification Form</h2>
+          <p className="text-sm text-[var(--secondary)]">
+            Multi-field onboarding form pairing <code>&lt;anime-input&gt;</code>, <code>&lt;anime-select&gt;</code>, <code>&lt;anime-password&gt;</code>, and <code>&lt;anime-otp&gt;</code>.
+          </p>
+          <CodeBlock code={signupCode} language="html" />
+        </div>
+      </section>
+
+      {/* 3. App Shell & Collapsible Sidebar */}
+      <section id="sidebar" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
+          {ready ? (
+            <div className="w-full rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row gap-4">
+              <div className="shrink-0">
+                <anime-sidebar />
+              </div>
+              <div className="flex-1 min-w-0 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                  <anime-breadcrumb>
+                    <option>Studio</option>
+                    <option>Workspace</option>
+                    <option>Overview</option>
+                  </anime-breadcrumb>
+                  <div className="flex items-center gap-3">
+                    <anime-badge label="Alerts" count="3" />
+                    <anime-avatar initials="YN" name="Yutaka" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <anime-stat label="Keyframes" value="2480" delta="+24%" />
+                  <anime-stat label="Active Shots" value="18" delta="+3" />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-display font-semibold">App Shell &amp; Collapsible Sidebar</h2>
+          <p className="text-sm text-[var(--secondary)]">
+            Dashboard workspace layout combining <code>&lt;anime-sidebar&gt;</code> with <code>&lt;anime-breadcrumb&gt;</code>, <code>&lt;anime-badge&gt;</code>, <code>&lt;anime-avatar&gt;</code>, and <code>&lt;anime-stat&gt;</code>.
+          </p>
+          <CodeBlock code={sidebarCode} language="html" />
+        </div>
+      </section>
+
+      {/* 4. Analytics & Telemetry Panel */}
+      <section id="analytics" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
+          {ready ? (
+            <div className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-5 shadow-xl">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-lg font-display font-bold">Engine Telemetry</h2>
+                <anime-tabs label="Range">
+                  <option>7 Days</option>
+                  <option>30 Days</option>
+                  <option>Quarter</option>
+                </anime-tabs>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <anime-stat label="Render FPS" value="60" unit="fps" delta="+4%" />
+                <div className="space-y-1.5">
+                  <span className="text-xs font-mono text-[var(--mute)]">GPU Budget</span>
+                  <anime-meter value="6" />
+                </div>
+              </div>
+              <anime-chart />
+            </div>
+          ) : (
+            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-display font-semibold">Analytics &amp; Telemetry Panel</h2>
+          <p className="text-sm text-[var(--secondary)]">
+            Time-range switcher and live metrics combining <code>&lt;anime-tabs&gt;</code>, <code>&lt;anime-stat&gt;</code>, <code>&lt;anime-meter&gt;</code>, and <code>&lt;anime-chart&gt;</code>.
+          </p>
+          <CodeBlock code={analyticsCode} language="html" />
+        </div>
+      </section>
+
+      {/* 5. Studio Control Panel */}
+      <section id="settings" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
         <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
           {ready ? (
             <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-5 shadow-xl">
@@ -98,10 +309,73 @@ export default function BlocksPage() {
           <p className="text-sm text-[var(--secondary)]">
             A compact settings card pairing <code>&lt;anime-toggle&gt;</code>, <code>&lt;anime-select&gt;</code>, <code>&lt;anime-slider&gt;</code>, and <code>&lt;anime-rating&gt;</code>.
           </p>
-          <CodeBlock
-            code={`npx anime-ui add toggle select slider rating button`}
-            language="bash"
-          />
+          <CodeBlock code={settingsCode} language="bash" />
+        </div>
+      </section>
+
+      {/* 6. Checkout & Billing Card */}
+      <section id="billing" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
+          {ready ? (
+            <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-5 shadow-xl">
+              <div>
+                <h2 className="text-lg font-display font-bold">Pro Studio Plan</h2>
+                <p className="text-xs text-[var(--mute)]">
+                  Select billing cycle and enter card details
+                </p>
+              </div>
+              <anime-radio label="Billing Cycle">
+                <option value="monthly" selected>Monthly ($19/mo)</option>
+                <option value="yearly">Annual ($15/mo)</option>
+              </anime-radio>
+              <anime-cardinput />
+              <div className="pt-1">
+                <anime-button>Upgrade Plan</anime-button>
+              </div>
+            </div>
+          ) : (
+            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-display font-semibold">Checkout &amp; Billing Card</h2>
+          <p className="text-sm text-[var(--secondary)]">
+            Subscription checkout flow with <code>&lt;anime-radio&gt;</code>, the 3D-flipping <code>&lt;anime-cardinput&gt;</code>, and <code>&lt;anime-button&gt;</code>.
+          </p>
+          <CodeBlock code={billingCode} language="html" />
+        </div>
+      </section>
+
+      {/* 7. Asset Upload & Tagging Form */}
+      <section id="upload" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
+          {ready ? (
+            <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-4 shadow-xl">
+              <div>
+                <h2 className="text-lg font-display font-bold">Submit Keyframe</h2>
+                <p className="text-xs text-[var(--mute)]">
+                  Attach artwork, tag frames, and add timing notes
+                </p>
+              </div>
+              <anime-file label="Drop keyframe or click" />
+              <anime-tags value="sakuga,impact,smear" placeholder="Add tag..." />
+              <anime-textarea label="Notes" maxlength="120" placeholder="Frame timing notes..." />
+              <div className="pt-1">
+                <anime-button>Submit Shot</anime-button>
+              </div>
+            </div>
+          ) : (
+            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-display font-semibold">Asset Upload &amp; Tagging Form</h2>
+          <p className="text-sm text-[var(--secondary)]">
+            Combines <code>&lt;anime-file&gt;</code> dropzone, <code>&lt;anime-tags&gt;</code> chips, and <code>&lt;anime-textarea&gt;</code> with character limits.
+          </p>
+          <CodeBlock code={uploadCode} language="html" />
         </div>
       </section>
     </div>
