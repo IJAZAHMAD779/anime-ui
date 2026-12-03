@@ -94,6 +94,9 @@ declare global {
       };
       wake?: (ms?: number) => void;
       isRunning?: boolean;
+      calm?: boolean;
+      motionOptIn?: boolean;
+      setMotionOptIn?: (value: boolean) => void;
     };
   }
 }

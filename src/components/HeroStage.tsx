@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Check, Copy } from "lucide-react";
 import { useAnimeComponents } from "./AnimeLoader";
+
+type MotionButton = HTMLElement & {
+  impact?: () => void;
+  done?: (hold?: number) => void;
+};
+type MotionSlider = HTMLElement & { value?: string };
 
 const ANIME_CAST = [
   {
@@ -60,12 +66,105 @@ export function HeroStage({
   const [copiedCli, setCopiedCli] = useState(false);
   const [previewStatus, setPreviewStatus] = useState("Button + slider");
   const previewReady = useAnimeComponents(["button", "slider"]);
-  const previewButtonRef = useRef<HTMLElement>(null);
-  const previewSliderRef = useRef<HTMLElement & { value?: string }>(null);
+  const previewCardRef = useRef<HTMLDivElement>(null);
+  const previewButtonRef = useRef<MotionButton>(null);
+  const previewSliderRef = useRef<MotionSlider>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [demoPlaying, setDemoPlaying] = useState(false);
+  const [demoPlayed, setDemoPlayed] = useState(false);
+  const demoTimers = useRef<number[]>([]);
+  const autoplayedRef = useRef(false);
 
   useEffect(() => {
     onReady();
   }, [onReady]);
+
+  // Follow the system motion preference: autoplay is only for visitors who allow motion.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+
+  // Plays the preview card's real <anime-button> / <anime-slider> once, in view, with no
+  // user input needed. Reduced-motion visitors get the same run only when they ask for it.
+  const runDemo = useCallback(() => {
+    const button = previewButtonRef.current;
+    const slider = previewSliderRef.current;
+    if (!button) return;
+
+    demoTimers.current.forEach((id) => window.clearTimeout(id));
+    demoTimers.current = [];
+    setDemoPlaying(true);
+    button.impact?.();
+    if (slider) {
+      slider.value = "72";
+      demoTimers.current.push(
+        window.setTimeout(() => {
+          const live = previewSliderRef.current;
+          if (live) live.value = "45";
+        }, 850)
+      );
+    }
+    demoTimers.current.push(
+      window.setTimeout(() => previewButtonRef.current?.done?.(1.2), 620)
+    );
+    demoTimers.current.push(
+      window.setTimeout(() => {
+        setDemoPlaying(false);
+        setDemoPlayed(true);
+      }, 2100)
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!enterSignal || !previewReady || reducedMotion) return;
+    // Desktop/tablet only: phones already invite a tap and shouldn't burst mid-scroll.
+    if (!window.matchMedia("(min-width: 821px)").matches) return;
+    const card = previewCardRef.current;
+    if (!card || autoplayedRef.current) return;
+
+    let timer = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting || autoplayedRef.current) return;
+        autoplayedRef.current = true;
+        io.disconnect();
+        timer = window.setTimeout(() => {
+          // Re-check at fire time: the tab may be hidden or the preference may have changed.
+          if (document.visibilityState !== "visible") return;
+          if (window.SakugaFX?.calm) return;
+          runDemo();
+        }, 1100);
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(card);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [enterSignal, previewReady, reducedMotion, runDemo]);
+
+  // Explicit opt-in for reduced-motion visitors: unlock the engine for this one run, then
+  // hand control straight back to the system preference.
+  const playMotionPreview = useCallback(() => {
+    window.SakugaFX?.setMotionOptIn?.(true);
+    runDemo();
+    demoTimers.current.push(
+      window.setTimeout(() => window.SakugaFX?.setMotionOptIn?.(false), 2000)
+    );
+  }, [runDemo]);
+
+  useEffect(
+    () => () => {
+      demoTimers.current.forEach((id) => window.clearTimeout(id));
+      window.SakugaFX?.setMotionOptIn?.(false);
+    },
+    []
+  );
 
   // Entrance choreography synced to LoaderCurtain wipe
   useEffect(() => {
@@ -347,12 +446,29 @@ export function HeroStage({
               </button>
             </div>
 
-            <div className="hero-preview pointer-events-auto w-full max-w-md rounded-2xl border border-[#111418]/12 bg-white/80 p-4 text-left shadow-[0_14px_34px_rgba(20,30,60,0.08)] backdrop-blur-sm">
+            <div
+              ref={previewCardRef}
+              className="hero-preview pointer-events-auto w-full max-w-md rounded-2xl border border-[#111418]/12 bg-white/80 p-4 text-left shadow-[0_14px_34px_rgba(20,30,60,0.08)] backdrop-blur-sm"
+            >
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#111418]/55">
                   Live component preview
                 </span>
-                <span className="text-[11px] text-[#3f4552]">{previewStatus}</span>
+                {reducedMotion ? (
+                  <button
+                    type="button"
+                    onClick={playMotionPreview}
+                    className="inline-flex min-h-[40px] -my-3 items-center rounded-md px-1 text-[11px] font-medium text-[#3f4552] underline decoration-[#111418]/30 underline-offset-4 transition-colors hover:text-[#111418] hover:decoration-[#111418]/60"
+                  >
+                    {demoPlaying
+                      ? "Playing preview…"
+                      : demoPlayed
+                        ? "Replay preview"
+                        : "Play motion preview"}
+                  </button>
+                ) : (
+                  <span className="text-[11px] text-[#3f4552]">{previewStatus}</span>
+                )}
               </div>
               <div className="flex min-h-[64px] flex-wrap items-end gap-4 pt-7">
                 {previewReady ? (
