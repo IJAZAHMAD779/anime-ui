@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, Moon, Search, Sun, X, Github } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Menu, Moon, Search, Sun, X, Github } from "lucide-react";
 import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
 import { CommandSearch } from "./CommandSearch";
 import { AnimeLogo } from "./AnimeLogo";
@@ -23,6 +23,8 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 40);
@@ -52,20 +54,30 @@ export function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const menu = menuRef.current;
+    menu?.querySelector<HTMLElement>("a, button")?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   if (isHome) {
     return (
       <>
         <header
-          className="fixed z-30 pointer-events-none flex items-start justify-between max-[820px]:!top-[12px] max-[820px]:!left-[12px] max-[820px]:!right-[12px]"
-          style={{
-            top: "calc(24 * var(--u))",
-            left: "calc(90 * var(--u))",
-            right: "calc(90 * var(--u))",
-          }}
+          className="home-header fixed z-30 pointer-events-none flex items-start justify-between"
+          data-compact={compact ? "true" : "false"}
         >
           {/* Left Floating Frosted Pill */}
           <div
-            className="hero-pill pointer-events-auto flex items-center overflow-hidden bg-[rgba(234,239,246,0.82)] backdrop-blur-[14px] text-[#111418] max-[820px]:!w-[128px] max-[820px]:!h-[46px] max-[820px]:!rounded-[12px] max-[820px]:!px-[14px]"
+            className="hero-pill pointer-events-auto flex items-center overflow-visible min-[1024px]:overflow-hidden bg-[rgba(234,239,246,0.82)] backdrop-blur-[14px] text-[#111418] max-[1023px]:!w-[128px] max-[1023px]:!h-[46px] max-[1023px]:!rounded-[12px] max-[1023px]:!px-[14px]"
             style={{
               height: "calc(64 * var(--u))",
               width: compact ? "calc(250 * var(--u))" : "calc(708 * var(--u))",
@@ -78,7 +90,7 @@ export function Navbar() {
             <Link
               href="/"
               aria-label="Anime UI home"
-              className="inline-flex items-baseline shrink-0 no-underline text-[#111418] max-[820px]:!text-[22px]"
+              className="inline-flex items-baseline shrink-0 no-underline text-[#111418] max-[1023px]:!text-[22px]"
               style={{
                 fontFamily: "var(--font-script), cursive",
                 fontSize: "calc(31 * var(--u))",
@@ -89,7 +101,7 @@ export function Navbar() {
             >
               <span>Anime</span>
               <span
-                className="inline-block rounded-full bg-[#111418] max-[820px]:!w-[3px] max-[820px]:!h-[3px]"
+                className="inline-block rounded-full bg-[#111418] max-[1023px]:!w-[3px] max-[1023px]:!h-[3px]"
                 style={{
                   width: "calc(4.5 * var(--u))",
                   height: "calc(4.5 * var(--u))",
@@ -100,15 +112,19 @@ export function Navbar() {
 
             <nav
               aria-label="Primary"
-              className="hidden min-[821px]:flex items-center shrink-0"
+              aria-hidden={compact}
+              inert={compact}
+              className="hidden min-[1024px]:flex items-center shrink-0 overflow-hidden"
               style={{
-                marginLeft: "calc(52 * var(--u))",
+                marginLeft: compact ? 0 : "calc(52 * var(--u))",
                 gap: "calc(25 * var(--u))",
                 fontSize: "calc(18 * var(--u))",
                 color: "#1e2128",
                 opacity: compact ? 0 : 1,
+                maxWidth: compact ? 0 : "calc(620 * var(--u))",
                 pointerEvents: compact ? "none" : "auto",
-                transition: "opacity 0.35s ease",
+                transition:
+                  "opacity 0.3s ease, max-width 0.5s cubic-bezier(0.7, 0, 0.2, 1), margin-left 0.5s cubic-bezier(0.7, 0, 0.2, 1)",
               }}
             >
               {NAV_LINKS.map((link) => (
@@ -123,18 +139,24 @@ export function Navbar() {
             </nav>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="More navigation"
-              className="ml-auto grid place-items-center shrink-0 cursor-pointer hover:opacity-60 transition-opacity"
+              className="ml-auto grid place-items-center shrink-0 cursor-pointer hover:opacity-60 transition-opacity max-[1023px]:!w-[40px] max-[1023px]:!h-[40px]"
               style={{
-                width: "calc(30 * var(--u))",
-                height: "calc(30 * var(--u))",
+                width: "clamp(26px, calc(30 * var(--u)), 30px)",
+                height: "clamp(26px, calc(30 * var(--u)), 30px)",
               }}
+              aria-expanded={mobileOpen}
+              aria-controls="home-nav-menu"
             >
               <svg
                 viewBox="0 0 4 16"
-                style={{ width: "calc(4 * var(--u))", height: "calc(16 * var(--u))" }}
+                style={{
+                  width: "clamp(4px, calc(4 * var(--u)), 4px)",
+                  height: "clamp(14px, calc(16 * var(--u)), 16px)",
+                }}
                 fill="#111418"
                 aria-hidden="true"
               >
@@ -146,7 +168,7 @@ export function Navbar() {
 
           {/* Right Floating Frosted Pill */}
           <div
-            className="hero-pill pointer-events-auto flex items-center bg-[rgba(234,239,246,0.82)] backdrop-blur-[14px] text-[#111418] max-[820px]:!h-[46px] max-[820px]:!rounded-[12px] max-[820px]:!pl-[12px] max-[820px]:!pr-[6px] max-[820px]:!gap-[10px] max-[820px]:!text-[14px]"
+            className="hero-pill pointer-events-auto flex items-center bg-[rgba(234,239,246,0.82)] backdrop-blur-[14px] text-[#111418] max-[1023px]:!h-[46px] max-[1023px]:!rounded-[12px] max-[1023px]:!pl-[12px] max-[1023px]:!pr-[6px] max-[1023px]:!gap-[10px] max-[1023px]:!text-[14px]"
             style={{
               height: "calc(60 * var(--u))",
               marginTop: "calc(2 * var(--u))",
@@ -160,7 +182,8 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[#1e2128] hover:opacity-55 transition-opacity cursor-pointer"
+              aria-haspopup="dialog"
+              className="inline-flex items-center gap-1.5 text-[#1e2128] hover:opacity-55 transition-opacity cursor-pointer max-[1023px]:min-h-10 max-[1023px]:min-w-10 max-[1023px]:justify-center"
             >
               <Search className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Search</span>
@@ -191,7 +214,7 @@ export function Navbar() {
 
             <Link
               href="/components"
-              className="inline-flex items-center justify-center bg-[#16191f] text-[#fafafa] hover:bg-[#2b3140] transition-colors font-medium whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-[#16191f] text-[#fafafa] hover:bg-[#2b3140] transition-colors font-medium whitespace-nowrap max-[1023px]:min-h-10"
               style={{
                 borderRadius: "calc(9 * var(--u))",
                 padding: "calc(8 * var(--u)) calc(16 * var(--u))",
@@ -203,30 +226,48 @@ export function Navbar() {
         </header>
 
         {mobileOpen && (
-          <div className="fixed inset-x-4 top-20 z-40 rounded-2xl border border-black/10 bg-white/95 backdrop-blur-xl p-4 shadow-2xl space-y-2">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-[#111418] hover:bg-black/5"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="flex items-center justify-between pt-3 mt-2 border-t border-black/10 px-2">
-              <span className="text-xs text-[#6b7280]">Theme Preset</span>
-              <div className="flex items-center gap-2">
+          <div
+            ref={menuRef}
+            id="home-nav-menu"
+            role="dialog"
+            aria-label="Navigation menu"
+            data-compact={compact ? "true" : "false"}
+            className="nav-menu fixed z-40 rounded-2xl border border-black/10 bg-white/95 backdrop-blur-xl p-3 shadow-2xl"
+          >
+            <nav aria-label="More navigation" className="space-y-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block px-3 py-3 rounded-xl text-sm font-medium text-[#111418] hover:bg-black/5 focus-visible:bg-black/5"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="pt-3 mt-2 border-t border-black/10">
+              <p className="px-3 pb-1.5 text-xs font-medium text-[#6b7280]">
+                Theme preset
+              </p>
+              <div role="group" aria-label="Theme presets" className="grid gap-0.5">
                 {(Object.keys(THEME_PRESETS) as ThemePreset[]).map((key) => (
                   <button
                     key={key}
                     type="button"
-                    aria-label={THEME_PRESETS[key].label}
+                    aria-pressed={preset === key}
                     onClick={() => setPreset(key)}
-                    className={`w-5 h-5 rounded-full cursor-pointer ${
-                      preset === key ? "ring-2 ring-[#111418] ring-offset-2" : ""
-                    }`}
-                    style={{ background: THEME_PRESETS[key].swatch }}
-                  />
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#111418] hover:bg-black/5 focus-visible:bg-black/5 cursor-pointer"
+                  >
+                    <span
+                      className={`h-4 w-4 shrink-0 rounded-full ${
+                        preset === key ? "ring-2 ring-[#111418] ring-offset-2" : ""
+                      }`}
+                      style={{ background: THEME_PRESETS[key].swatch }}
+                      aria-hidden="true"
+                    />
+                    <span>{THEME_PRESETS[key].label}</span>
+                    {preset === key && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
+                  </button>
                 ))}
               </div>
             </div>

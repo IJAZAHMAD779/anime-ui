@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Pause, Play } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,8 +68,24 @@ export function StudioFlipSection() {
   const sentenceSlotsRef = useRef<(HTMLSpanElement | null)[]>([]);
 
   const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const pausedRef = useRef(false);
   pausedRef.current = paused;
+
+  // Reduced-motion users start paused; pressing play is an explicit opt-in.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) {
+        pausedRef.current = true;
+        setPaused(true);
+      }
+    };
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
 
   // Sweeping Playhead (0s -> 6s loop)
   useEffect(() => {
@@ -128,7 +145,8 @@ export function StudioFlipSection() {
     const sentence = sentenceRef.current;
     if (!sec || !tlWrap || !sentence) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Reduced-motion visitors get a static composition until they press play.
+    if (reducedMotion && pausedRef.current) return;
 
     const getDelta = (i: number) => {
       const tSlot = timelineSlotsRef.current[i];
@@ -151,7 +169,7 @@ export function StudioFlipSection() {
           start: "top 28%",
           endTrigger: sentence,
           end: "center 58%",
-          scrub: reduced ? true : 0.8,
+          scrub: reducedMotion ? true : 0.8,
           invalidateOnRefresh: true,
         },
       });
@@ -159,7 +177,7 @@ export function StudioFlipSection() {
       blocksRef.current.forEach((b, i) => {
         if (!b) return;
         const start = i * 0.08;
-        const wobble = reduced ? 0 : (i % 2 === 0 ? -1 : 1) * (10 + (i % 3) * 3);
+        const wobble = reducedMotion ? 0 : (i % 2 === 0 ? -1 : 1) * (10 + (i % 3) * 3);
 
         flightTl.fromTo(
           b,
@@ -203,7 +221,7 @@ export function StudioFlipSection() {
       window.removeEventListener("load", onLoad);
       ctx.revert();
     };
-  }, []);
+  }, [reducedMotion, reducedMotion && paused]);
 
   return (
     <section
@@ -213,11 +231,59 @@ export function StudioFlipSection() {
       {/* Part A: Dark Sakuga Studio Timeline Panel */}
       <div
         ref={timelineWrapRef}
-        className="relative z-[1] flex justify-center max-[820px]:!px-[12px] max-[820px]:!pt-[72px] max-[820px]:!pb-[20px]"
+        className="relative z-[1] flex flex-col items-center max-[820px]:!px-[12px] max-[820px]:!pt-[72px] max-[820px]:!pb-[20px]"
         style={{
           padding: "calc(150 * var(--u)) calc(68 * var(--u)) calc(60 * var(--u))",
         }}
       >
+        <div
+          className="w-full"
+          style={{
+            maxWidth: "calc(1400 * var(--u))",
+            marginBottom: "calc(24 * var(--u))",
+          }}
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p
+                className="m-0 font-mono uppercase text-[#111418]/55"
+                style={{
+                  fontSize: "clamp(11px, calc(12 * var(--u)), 12px)",
+                  letterSpacing: "0.16em",
+                }}
+              >
+                Motion study
+              </p>
+              <p
+                className="m-0 text-[#3f4552]"
+                style={{
+                  marginTop: "calc(8 * var(--u))",
+                  maxWidth: "620px",
+                  fontSize: "clamp(14px, calc(16 * var(--u)), 16px)",
+                  lineHeight: 1.5,
+                }}
+              >
+                A six-second timeline of spring timing and canvas impact. Scroll
+                to scrub the sequence, or pause the playhead.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Play timeline" : "Pause timeline"}
+              aria-pressed={paused}
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#111418]/12 bg-white/70 px-4 text-xs font-medium text-[#111418] transition-colors hover:bg-white cursor-pointer"
+            >
+              {paused ? (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{paused ? "Play timeline" : "Pause timeline"}</span>
+            </button>
+          </div>
+        </div>
+
         <div
           className="relative w-full aspect-[1372/500] max-[820px]:aspect-[1372/640]"
           style={{ maxWidth: "calc(1400 * var(--u))" }}
@@ -231,40 +297,6 @@ export function StudioFlipSection() {
                 "0 calc(40 * var(--u)) calc(70 * var(--u)) rgba(40,60,110,0.22), 0 calc(6 * var(--u)) calc(14 * var(--u)) rgba(20,30,60,0.18)",
             }}
           />
-
-          {/* Pause / Play Button */}
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play timeline" : "Pause timeline"}
-            className="absolute z-[3] grid place-items-center bg-[#2a2f39] hover:bg-[#363c48] transition-colors cursor-pointer max-[820px]:!w-[17px] max-[820px]:!h-[17px] max-[820px]:!rounded-[5px]"
-            style={{
-              left: "1.7%",
-              top: "4.4%",
-              width: "calc(40 * var(--u))",
-              height: "calc(40 * var(--u))",
-              borderRadius: "calc(11 * var(--u))",
-            }}
-          >
-            {paused ? (
-              <svg
-                viewBox="0 0 10 12"
-                className="fill-white max-[820px]:!w-[5px] max-[820px]:!h-[6px]"
-                style={{ width: "calc(10 * var(--u))", height: "calc(12 * var(--u))" }}
-              >
-                <polygon points="1,0 10,6 1,12" />
-              </svg>
-            ) : (
-              <svg
-                viewBox="0 0 11 12"
-                className="fill-white max-[820px]:!w-[5px] max-[820px]:!h-[6px]"
-                style={{ width: "calc(11 * var(--u))", height: "calc(12 * var(--u))" }}
-              >
-                <rect x="0" y="0" width="3.5" height="12" rx="1" />
-                <rect x="7" y="0" width="3.5" height="12" rx="1" />
-              </svg>
-            )}
-          </button>
 
           {/* Time Ruler */}
           <div
