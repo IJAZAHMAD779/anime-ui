@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { getCategories, getCategoryById, getComponentsByCategory } from "@/lib/registry";
 
 export function generateStaticParams() {
@@ -34,10 +33,7 @@ export default async function CategoryPage({
   const items = getComponentsByCategory(cat.id);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-8">
+    <main className="flex-1 min-w-0 py-10 space-y-8">
         <div className="space-y-3 border-b border-[var(--border)] pb-6">
           <Link
             href="/components"
@@ -84,6 +80,5 @@ export default async function CategoryPage({
           ))}
         </div>
       </main>
-    </div>
   );
 }

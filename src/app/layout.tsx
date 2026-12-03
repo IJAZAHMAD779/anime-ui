@@ -1,8 +1,76 @@
 import type { Metadata } from "next";
+import {
+  Archivo_Black,
+  Inter_Tight,
+  JetBrains_Mono,
+  Kaushan_Script,
+  Michroma,
+  Syncopate,
+  Unbounded,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const kaushanScript = Kaushan_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
+  display: "swap",
+});
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-unbounded",
+  display: "swap",
+});
+
+const syncopate = Syncopate({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-syncopate",
+  display: "swap",
+});
+
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
+  display: "swap",
+});
+
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const fontVars = [
+  interTight.variable,
+  jetbrainsMono.variable,
+  kaushanScript.variable,
+  unbounded.variable,
+  syncopate.variable,
+  michroma.variable,
+  archivoBlack.variable,
+].join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anime-ui.ijazahmad.dev"),
@@ -45,15 +113,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Kaushan+Script&family=Michroma&family=Syncopate:wght@700&family=Unbounded:wght@700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={fontVars} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <Navbar />

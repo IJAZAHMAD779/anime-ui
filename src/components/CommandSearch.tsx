@@ -46,27 +46,32 @@ export function CommandSearch({
 
   const matchedDocs = useMemo(
     () =>
-      DOC_LINKS.filter(
-        (d) =>
-          !q ||
-          d.title.toLowerCase().includes(q) ||
-          d.desc.toLowerCase().includes(q)
-      ),
-    [q]
+      open
+        ? DOC_LINKS.filter(
+            (d) =>
+              !q ||
+              d.title.toLowerCase().includes(q) ||
+              d.desc.toLowerCase().includes(q)
+          )
+        : [],
+    [open, q]
   );
 
   const matchedCats = useMemo(
     () =>
-      categories.filter(
-        (c) =>
-          !q ||
-          c.name.toLowerCase().includes(q) ||
-          c.description.toLowerCase().includes(q)
-      ),
-    [q, categories]
+      open
+        ? categories.filter(
+            (c) =>
+              !q ||
+              c.name.toLowerCase().includes(q) ||
+              c.description.toLowerCase().includes(q)
+          )
+        : [],
+    [open, q, categories]
   );
 
   const matchedComps = useMemo(() => {
+    if (!open) return [];
     if (!q) return components.slice(0, 12);
     return components
       .filter(
@@ -77,7 +82,7 @@ export function CommandSearch({
           c.description.toLowerCase().includes(q)
       )
       .slice(0, 24);
-  }, [q, components]);
+  }, [open, q, components]);
 
   if (!open) return null;
 

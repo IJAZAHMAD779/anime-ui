@@ -97,7 +97,7 @@ export function VelocityMarquee() {
           color: "rgba(15, 20, 30, 0.38)",
         }}
       >
-        Engineered for teams and developers building expressive web apps
+        100 web components with spring physics &amp; canvas FX
       </p>
 
       <div

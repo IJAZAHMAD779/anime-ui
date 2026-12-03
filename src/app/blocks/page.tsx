@@ -32,10 +32,10 @@ export default function BlocksPage() {
           UI Blocks
         </span>
         <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
-          Pre-built Compositions
+          Compositions
         </h1>
         <p className="text-[var(--secondary)] max-w-2xl">
-          See how multiple Anime UI components work together inside real application layouts.
+          Examples combining multiple components in forms, settings panels, and dashboards.
         </p>
       </header>
 

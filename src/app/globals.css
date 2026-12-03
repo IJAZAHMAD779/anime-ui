@@ -1,14 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: "Inter Tight", system-ui, sans-serif;
-  --font-script: "Kaushan Script", cursive;
-  --font-unbounded: "Unbounded", sans-serif;
-  --font-syncopate: "Syncopate", sans-serif;
-  --font-michroma: "Michroma", sans-serif;
-  --font-archivo: "Archivo Black", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
   --u: calc(100vw / 1536);
   --bg: #f4f7fb;
   --surface: #eaedf4;

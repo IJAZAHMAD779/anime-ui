@@ -368,6 +368,8 @@ export function StudioFlipSection() {
                     <img
                       src={clip.image}
                       alt={clip.label}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   ) : clip.id === 0 ? (
@@ -446,7 +448,7 @@ export function StudioFlipSection() {
             maxWidth: "31.5ch",
           }}
         >
-          Anime UI{" "}
+          Interactive UI{" "}
           <span
             ref={(el) => {
               sentenceSlotsRef.current[0] = el;
@@ -454,7 +456,7 @@ export function StudioFlipSection() {
             className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
-          is the first UI{" "}
+          primitives{" "}
           <span
             ref={(el) => {
               sentenceSlotsRef.current[1] = el;
@@ -462,7 +464,7 @@ export function StudioFlipSection() {
             className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
-          library where creatives can{" "}
+          with real{" "}
           <span
             ref={(el) => {
               sentenceSlotsRef.current[2] = el;
@@ -470,7 +472,7 @@ export function StudioFlipSection() {
             className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
-          build and remix{" "}
+          spring physics{" "}
           <span
             ref={(el) => {
               sentenceSlotsRef.current[3] = el;
@@ -478,7 +480,7 @@ export function StudioFlipSection() {
             className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
-          custom motion tools{" "}
+          and canvas FX{" "}
           <span
             ref={(el) => {
               sentenceSlotsRef.current[4] = el;

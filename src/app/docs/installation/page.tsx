@@ -1,4 +1,3 @@
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
@@ -8,16 +7,13 @@ export const metadata = {
 
 export default function InstallationPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">
+    <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">
         <header className="space-y-3 border-b border-[var(--border)] pb-8">
           <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
             Installation
           </h1>
           <p className="text-base text-[var(--secondary)]">
-            Copy-paste ownership with zero npm runtime dependencies. Use the CLI to pull only the components you need.
+            Copy components directly into your project with the CLI, or load them via script tags.
           </p>
         </header>
 
@@ -67,6 +63,5 @@ export default function MyPage() {
           />
         </section>
       </main>
-    </div>
   );
 }

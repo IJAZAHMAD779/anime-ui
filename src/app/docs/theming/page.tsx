@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { THEME_PRESETS, ThemePreset, useTheme } from "@/components/ThemeProvider";
 import { useAnimeComponents } from "@/components/AnimeLoader";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -33,10 +32,7 @@ export default function ThemingPage() {
 }`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-10 max-w-4xl">
+    <main className="flex-1 min-w-0 py-10 space-y-10 max-w-4xl">
         <header className="space-y-3 border-b border-[var(--border)] pb-8">
           <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
             Theme Studio
@@ -139,6 +135,5 @@ export default function ThemingPage() {
           <CodeBlock code={cssOutput} language="css" />
         </section>
       </main>
-    </div>
   );
 }

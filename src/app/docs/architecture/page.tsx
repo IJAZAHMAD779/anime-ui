@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { useAnimeComponents } from "@/components/AnimeLoader";
 
 export default function ArchitecturePage() {
@@ -10,16 +9,14 @@ export default function ArchitecturePage() {
 
   useEffect(() => {
     const id = setInterval(() => {
+      if (document.hidden) return;
       setRunning(Boolean(window.SakugaFX?.isRunning));
     }, 200);
     return () => clearInterval(id);
   }, []);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-10 max-w-4xl">
+    <main className="flex-1 min-w-0 py-10 space-y-10 max-w-4xl">
         <header className="space-y-3 border-b border-[var(--border)] pb-8">
           <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
             VFX Engine Architecture
@@ -96,6 +93,5 @@ export default function ArchitecturePage() {
           </div>
         </section>
       </main>
-    </div>
   );
 }

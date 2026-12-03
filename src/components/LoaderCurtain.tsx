@@ -21,7 +21,14 @@ export function LoaderCurtain({
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("anime-ui:curtain-seen") === "1";
+    } catch {
+      seen = false;
+    }
+
+    if (reduced || seen) {
       setDone(true);
       onWipeStart();
       return;
@@ -42,6 +49,11 @@ export function LoaderCurtain({
     const triggerExit = () => {
       if (wipedRef.current) return;
       wipedRef.current = true;
+      try {
+        sessionStorage.setItem("anime-ui:curtain-seen", "1");
+      } catch {
+        // Ignore storage errors
+      }
       const tl = gsap.timeline({
         onComplete: () => setDone(true),
       });

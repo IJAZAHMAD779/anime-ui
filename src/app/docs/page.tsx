@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, Cpu, Layers, Sparkles, Terminal } from "lucide-react";
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
@@ -10,10 +9,7 @@ export const metadata = {
 
 export default function DocsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">
+    <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">
         <header className="space-y-3 border-b border-[var(--border)] pb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-mono text-[var(--acc)]">
             <Sparkles className="w-3.5 h-3.5" />
@@ -23,7 +19,7 @@ export default function DocsPage() {
             Introduction to Anime UI
           </h1>
           <p className="text-base text-[var(--secondary)] leading-relaxed">
-            Anime UI is a free, open-source collection of <strong>100 zero-dependency Web Components</strong> inspired by anime key animation (<em>sakuga</em>). Controls are clean and understated at rest, and react on contact with damped spring physics and a shared 2D canvas effects engine.
+            Open-source collection of <strong>100 Shadow DOM web components</strong>. Clean at rest, with spring physics and 2D canvas effects on interaction.
           </p>
         </header>
 
@@ -74,6 +70,5 @@ export default function DocsPage() {
           </Link>
         </div>
       </main>
-    </div>
   );
 }

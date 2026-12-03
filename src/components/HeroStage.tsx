@@ -179,7 +179,7 @@ export function HeroStage({
         className="absolute inset-x-0 top-0 bottom-[34%] md:bottom-[22%] z-[1] pointer-events-none flex items-center justify-center"
       >
         <div className="relative w-full max-w-[1220px] h-full mx-auto">
-          {ANIME_CAST.map((char) => (
+          {ANIME_CAST.map((char, idx) => (
             <div
               key={char.src}
               data-charm
@@ -188,6 +188,8 @@ export function HeroStage({
               <img
                 src={char.src}
                 alt={char.alt}
+                decoding="async"
+                fetchPriority={idx === 0 ? "high" : "auto"}
                 className="w-full h-auto rounded-3xl mix-blend-multiply drop-shadow-[0_24px_40px_rgba(20,30,60,0.1)]"
                 style={{
                   maskImage: char.mask,
@@ -248,9 +250,9 @@ export function HeroStage({
               letterSpacing: "0.01em",
             }}
           >
-            Anime UI, the first motion kit
+            Anime UI, 100 spring-driven web components
             <br />
-            you can drop anywhere.
+            you can drop into any stack.
           </p>
 
           <div

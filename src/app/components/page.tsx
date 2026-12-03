@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { getAllComponents, getCategories } from "@/lib/registry";
 
 export const metadata = {
@@ -13,10 +12,7 @@ export default function ComponentsIndexPage() {
   const components = getAllComponents();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-12">
+    <main className="flex-1 min-w-0 py-10 space-y-12">
         <div className="space-y-3 border-b border-[var(--border)] pb-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-mono text-[var(--acc)]">
             <Sparkles className="w-3.5 h-3.5" />
@@ -26,7 +22,7 @@ export default function ComponentsIndexPage() {
             Component Library
           </h1>
           <p className="text-[var(--secondary)] max-w-2xl">
-            Every component is a zero-dependency Custom Element powered by damped harmonic springs and a single shared 2D canvas. Pick a category or open any component for its live playground, API docs, and CLI command.
+            100 standalone Custom Elements across 9 categories. Select any component for its live preview, attributes, events, and CLI install command.
           </p>
         </div>
 
@@ -103,6 +99,5 @@ export default function ComponentsIndexPage() {
           </div>
         </section>
       </main>
-    </div>
   );
 }

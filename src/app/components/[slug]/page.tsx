@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
-import { DocsSidebar } from "@/components/DocsSidebar";
 import { ComponentPreview } from "@/components/ComponentPreview";
 import {
   getAdjacentComponents,
@@ -41,10 +40,7 @@ export default async function ComponentDetailPage({
   const { prev, next } = getAdjacentComponents(comp.slug);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
-
-      <main className="flex-1 min-w-0 py-10 space-y-10">
+    <main className="flex-1 min-w-0 py-10 space-y-10">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-[var(--mute)]" aria-label="Breadcrumb">
           <Link href="/components" className="hover:text-[var(--text)]">
@@ -152,6 +148,5 @@ export default async function ComponentDetailPage({
           )}
         </nav>
       </main>
-    </div>
   );
 }

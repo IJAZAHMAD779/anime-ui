@@ -7,8 +7,8 @@ export function Footer() {
     <DoodleCrewFooter
       wordmark="ANIME UI"
       brand="Anime UI"
-      blurb="100 zero-dependency Web Components powered by damped harmonic springs and a single shared 2D canvas effects engine."
-      tagline="Plain at rest, alive on contact — built for expressive web apps."
+      blurb="100 spring-physics web components on a shared 2D canvas."
+      tagline="Quiet at rest, responsive on contact."
       palette={{
         background: "var(--bg)",
         ink: "var(--text)",
