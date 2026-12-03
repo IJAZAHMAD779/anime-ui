@@ -60,6 +60,10 @@ canvas.sakuga-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:
   reduce.addEventListener?.("change", (e) => {
     calm = e.matches;
   });
+  // The system preference always wins by default. A page can call setMotionOptIn(true)
+  // after an explicit visitor choice (e.g. a "Play motion preview" button) to allow
+  // effects for that preview only; it is never enabled automatically.
+  let motionOptIn = false;
 
   // ───────── layers ─────────
   // The front layer is one fixed canvas over the whole page. A component can also have a back layer: a canvas inside it, behind the control.
@@ -93,7 +97,7 @@ canvas.sakuga-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:
   }
   const add = (life, draw, L) => {
     const p = { t: 0, life, draw };
-    if (!calm) {
+    if (!calm || motionOptIn) {
       L = L || front;
       if (L === front) ensureFront();
       L.live.push(p);
@@ -929,6 +933,14 @@ canvas.back{position:absolute;left:-160px;top:-160px;width:calc(100% + 320px);he
     },
     get calm() {
       return calm;
+    },
+    get motionOptIn() {
+      return motionOptIn;
+    },
+    // Explicit, visitor-initiated opt-in. Pass false to return to the system preference.
+    setMotionOptIn(v) {
+      motionOptIn = !!v;
+      if (motionOptIn) wake(1600);
     },
     get now() {
       return now;
