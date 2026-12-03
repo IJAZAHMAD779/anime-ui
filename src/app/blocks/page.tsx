@@ -40,7 +40,7 @@ export default function BlocksPage() {
       </header>
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        <div className="rounded-2xl border border-[var(--border)] bg-dot-grid p-8 flex justify-center">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
           {ready ? (
             <div className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-4 shadow-xl">
               <div>
@@ -71,7 +71,7 @@ export default function BlocksPage() {
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-8 border-t border-[var(--border)]">
-        <div className="rounded-2xl border border-[var(--border)] bg-dot-grid p-8 flex justify-center">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
           {ready ? (
             <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 space-y-5 shadow-xl">
               <div className="flex items-center justify-between">

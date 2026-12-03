@@ -83,14 +83,14 @@ export function VelocityMarquee() {
   return (
     <section
       ref={secRef}
-      className="w-full bg-[#f4f7fb] max-md:!pt-[44px] max-md:!pb-[16px]"
+      className="w-full bg-[#f4f7fb] max-[820px]:!pt-[44px] max-[820px]:!pb-[16px]"
       style={{
         paddingTop: "calc(72 * var(--u))",
         paddingBottom: "calc(40 * var(--u))",
       }}
     >
       <p
-        className="text-center m-0 max-md:!text-[14px] max-md:!px-[24px]"
+        className="text-center m-0 max-[820px]:!text-[14px] max-[820px]:!px-[24px]"
         style={{
           fontSize: "calc(20.66 * var(--u))",
           letterSpacing: "0.033em",
@@ -101,7 +101,7 @@ export function VelocityMarquee() {
       </p>
 
       <div
-        className="w-full overflow-hidden max-md:!mt-[28px]"
+        className="w-full overflow-hidden max-[820px]:!mt-[28px]"
         style={{
           marginTop: "calc(52 * var(--u))",
           maskImage:
@@ -116,7 +116,7 @@ export function VelocityMarquee() {
               key={dup}
               ref={dup === 0 ? listRef : undefined}
               aria-hidden={dup === 1}
-              className="flex items-center text-[#0c0e12] max-md:!h-[32px] max-md:!gap-[48px] max-md:!pr-[48px]"
+              className="flex items-center text-[#0c0e12] max-[820px]:!h-[32px] max-[820px]:!gap-[48px] max-[820px]:!pr-[48px]"
               style={{
                 height: "calc(48 * var(--u))",
                 gap: "calc(96 * var(--u))",
@@ -128,7 +128,7 @@ export function VelocityMarquee() {
               {WORDMARKS.map((w) => (
                 <span
                   key={w.text}
-                  className="whitespace-nowrap select-none max-md:!text-[20px]"
+                  className="whitespace-nowrap select-none max-[820px]:!text-[20px]"
                   style={w.style}
                 >
                   {w.text}

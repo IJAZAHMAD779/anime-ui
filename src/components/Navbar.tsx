@@ -146,7 +146,7 @@ export function Navbar() {
 
           {/* Right Floating Frosted Pill */}
           <div
-            className="hero-pill pointer-events-auto flex items-center bg-[rgba(234,239,246,0.82)] backdrop-blur-[14px] text-[#111418] max-[820px]:!h-[46px] max-[820px]:!rounded-[12px] max-[820px]:!px-[6px_6px_6px_14px] max-[820px]:!gap-[12px] max-[820px]:!text-[14px]"
+            className="hero-pill pointer-events-auto flex items-center bg-[rgba(234,239,246,0.82)] backdrop-blur-[14px] text-[#111418] max-[820px]:!h-[46px] max-[820px]:!rounded-[12px] max-[820px]:!pl-[12px] max-[820px]:!pr-[6px] max-[820px]:!gap-[10px] max-[820px]:!text-[14px]"
             style={{
               height: "calc(60 * var(--u))",
               marginTop: "calc(2 * var(--u))",
@@ -213,6 +213,23 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <div className="flex items-center justify-between pt-3 mt-2 border-t border-black/10 px-2">
+              <span className="text-xs text-[#6b7280]">Theme Preset</span>
+              <div className="flex items-center gap-2">
+                {(Object.keys(THEME_PRESETS) as ThemePreset[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-label={THEME_PRESETS[key].label}
+                    onClick={() => setPreset(key)}
+                    className={`w-5 h-5 rounded-full cursor-pointer ${
+                      preset === key ? "ring-2 ring-[#111418] ring-offset-2" : ""
+                    }`}
+                    style={{ background: THEME_PRESETS[key].swatch }}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         )}
 

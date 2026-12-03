@@ -76,7 +76,6 @@ export function StudioFlipSection() {
     const tc = timecodeRef.current;
     const sec = sectionRef.current;
     if (!ph || !tc || !sec) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let visible = false;
     let t = 2.4;
@@ -120,15 +119,16 @@ export function StudioFlipSection() {
     };
   }, []);
 
-  // Timeline <-> Statement FLIP Flight
+  // Smooth scroll-scrubbed Timeline <-> Statement FLIP Flight
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
     const sec = sectionRef.current;
+    const tlWrap = timelineWrapRef.current;
     const sentence = sentenceRef.current;
-    if (!sec || !sentence) return;
+    if (!sec || !tlWrap || !sentence) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let inSentence = false;
-    let flightTl: gsap.core.Timeline | null = null;
 
     const getDelta = (i: number) => {
       const tSlot = timelineSlotsRef.current[i];
@@ -136,6 +136,7 @@ export function StudioFlipSection() {
       if (!tSlot || !sSlot) return { x: 0, y: 0, scale: 1 };
       const tr = tSlot.getBoundingClientRect();
       const sr = sSlot.getBoundingClientRect();
+      if (!tr.width || !sr.width) return { x: 0, y: 0, scale: 1 };
       return {
         scale: sr.width / tr.width,
         x: sr.left - tr.left + (sr.width - tr.width) / 2,
@@ -143,104 +144,64 @@ export function StudioFlipSection() {
       };
     };
 
-    const snapCurrent = () => {
-      blocksRef.current.forEach((b, i) => {
-        if (!b) return;
-        if (inSentence) {
-          const d = getDelta(i);
-          gsap.set(b, { x: d.x, y: d.y, scale: d.scale, rotation: 0 });
-        } else {
-          gsap.set(b, { x: 0, y: 0, scale: 1, rotation: 0 });
-        }
+    const ctx = gsap.context(() => {
+      const flightTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: tlWrap,
+          start: "top 28%",
+          endTrigger: sentence,
+          end: "center 58%",
+          scrub: reduced ? true : 0.8,
+          invalidateOnRefresh: true,
+        },
       });
-    };
-
-    const fly = (toSentence: boolean) => {
-      if (toSentence === inSentence) return;
-      inSentence = toSentence;
-
-      if (reduced) {
-        snapCurrent();
-        return;
-      }
-
-      if (flightTl) flightTl.kill();
-      flightTl = gsap.timeline();
 
       blocksRef.current.forEach((b, i) => {
         if (!b) return;
-        const start = i * (toSentence ? 0.1 : 0.05);
-        const target = toSentence ? getDelta(i) : { x: 0, y: 0, scale: 1 };
-        const wobble = gsap.utils.random(-15, 15);
+        const start = i * 0.08;
+        const wobble = reduced ? 0 : (i % 2 === 0 ? -1 : 1) * (10 + (i % 3) * 3);
 
-        flightTl!.to(
+        flightTl.fromTo(
           b,
+          { x: 0, y: 0, scale: 1 },
           {
-            x: target.x,
-            y: target.y,
-            scale: target.scale,
-            duration: 1.5,
+            x: () => getDelta(i).x,
+            y: () => getDelta(i).y,
+            scale: () => getDelta(i).scale,
+            duration: 0.72,
             ease: "power2.inOut",
           },
           start
         );
 
-        flightTl!.to(
-          b,
-          {
-            rotation: wobble,
-            duration: 0.75,
-            ease: "power2.in",
-          },
-          start
-        );
-
-        flightTl!.to(
-          b,
-          {
-            rotation: 0,
-            duration: 0.75,
-            ease: "power2.out",
-          },
-          start + 0.75
-        );
+        if (wobble !== 0) {
+          flightTl.fromTo(
+            b,
+            { rotation: 0 },
+            {
+              rotation: wobble,
+              duration: 0.36,
+              yoyo: true,
+              repeat: 1,
+              ease: "sine.inOut",
+            },
+            start
+          );
+        }
       });
-    };
+    }, sec);
 
-    let lastScrollY = window.scrollY;
-    const onScroll = () => {
-      const sy = window.scrollY;
-      const dir = sy - lastScrollY;
-      lastScrollY = sy;
-      if (Math.abs(dir) < 0.5) return;
-
-      const sr = sentence.getBoundingClientRect();
-      const onScreen = sr.top < window.innerHeight && sr.bottom > 0;
-      if (!onScreen) return;
-
-      if (dir > 0) fly(true);
-      else if (dir < 0) fly(false);
-    };
-
-    const st = ScrollTrigger.create({
-      trigger: sec,
-      start: "top bottom",
-      end: "bottom top",
-      onEnter: () => window.addEventListener("scroll", onScroll, { passive: true }),
-      onEnterBack: () => window.addEventListener("scroll", onScroll, { passive: true }),
-      onLeave: () => window.removeEventListener("scroll", onScroll),
-      onLeaveBack: () => window.removeEventListener("scroll", onScroll),
-    });
-
-    const onResize = () => snapCurrent();
-    window.addEventListener("resize", onResize);
-    document.fonts?.ready?.then(snapCurrent);
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const t1 = setTimeout(() => ScrollTrigger.refresh(), 500);
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready?.then(() => ScrollTrigger.refresh());
 
     return () => {
-      st.kill();
-      flightTl?.kill();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(raf);
+      clearTimeout(t1);
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
     };
   }, []);
 
@@ -252,18 +213,18 @@ export function StudioFlipSection() {
       {/* Part A: Dark Sakuga Studio Timeline Panel */}
       <div
         ref={timelineWrapRef}
-        className="relative z-[1] flex justify-center max-md:!px-[12px] max-md:!pt-[72px] max-md:!pb-[20px]"
+        className="relative z-[1] flex justify-center max-[820px]:!px-[12px] max-[820px]:!pt-[72px] max-[820px]:!pb-[20px]"
         style={{
           padding: "calc(150 * var(--u)) calc(68 * var(--u)) calc(60 * var(--u))",
         }}
       >
         <div
-          className="relative w-full aspect-[1372/500] max-md:aspect-[1372/640]"
+          className="relative w-full aspect-[1372/500] max-[820px]:aspect-[1372/640]"
           style={{ maxWidth: "calc(1400 * var(--u))" }}
         >
           {/* Panel Shell */}
           <div
-            className="absolute inset-0 bg-[#12151b] max-md:!rounded-[16px]"
+            className="absolute inset-0 bg-[#12151b] max-[820px]:!rounded-[16px]"
             style={{
               borderRadius: "calc(44 * var(--u))",
               boxShadow:
@@ -276,7 +237,7 @@ export function StudioFlipSection() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Play timeline" : "Pause timeline"}
-            className="absolute z-[3] grid place-items-center bg-[#2a2f39] hover:bg-[#363c48] transition-colors cursor-pointer max-md:!w-[17px] max-md:!h-[17px] max-md:!rounded-[5px]"
+            className="absolute z-[3] grid place-items-center bg-[#2a2f39] hover:bg-[#363c48] transition-colors cursor-pointer max-[820px]:!w-[17px] max-[820px]:!h-[17px] max-[820px]:!rounded-[5px]"
             style={{
               left: "1.7%",
               top: "4.4%",
@@ -288,7 +249,7 @@ export function StudioFlipSection() {
             {paused ? (
               <svg
                 viewBox="0 0 10 12"
-                className="fill-white max-md:!w-[5px] max-md:!h-[6px]"
+                className="fill-white max-[820px]:!w-[5px] max-[820px]:!h-[6px]"
                 style={{ width: "calc(10 * var(--u))", height: "calc(12 * var(--u))" }}
               >
                 <polygon points="1,0 10,6 1,12" />
@@ -296,7 +257,7 @@ export function StudioFlipSection() {
             ) : (
               <svg
                 viewBox="0 0 11 12"
-                className="fill-white max-md:!w-[5px] max-md:!h-[6px]"
+                className="fill-white max-[820px]:!w-[5px] max-[820px]:!h-[6px]"
                 style={{ width: "calc(11 * var(--u))", height: "calc(12 * var(--u))" }}
               >
                 <rect x="0" y="0" width="3.5" height="12" rx="1" />
@@ -307,7 +268,7 @@ export function StudioFlipSection() {
 
           {/* Time Ruler */}
           <div
-            className="absolute flex items-center justify-between max-md:!h-[14px]"
+            className="absolute flex items-center justify-between max-[820px]:!h-[14px]"
             style={{
               left: "8%",
               right: "2.4%",
@@ -318,7 +279,7 @@ export function StudioFlipSection() {
             {["0s", "1s", "2s", "3s", "4s", "5s", "6s"].map((lbl, idx) => (
               <div key={lbl} className="contents">
                 <span
-                  className="font-semibold text-[#e9edf3] max-md:!text-[8px]"
+                  className="font-semibold text-[#e9edf3] max-[820px]:!text-[8px]"
                   style={{ fontSize: "calc(13 * var(--u))" }}
                 >
                   {lbl}
@@ -326,7 +287,7 @@ export function StudioFlipSection() {
                 {idx < 6 && (
                   <>
                     <span
-                      className="w-px bg-white/22 max-md:!h-[5px]"
+                      className="w-px bg-white/22 max-[820px]:!h-[5px]"
                       style={{ height: "calc(10 * var(--u))" }}
                     />
                     <span
@@ -341,13 +302,13 @@ export function StudioFlipSection() {
 
           {/* Track Labels */}
           <span
-            className="absolute -translate-y-1/2 font-mono font-semibold text-[#8d97a8] tracking-[0.04em] max-md:!text-[8px]"
+            className="absolute -translate-y-1/2 font-mono font-semibold text-[#8d97a8] tracking-[0.04em] max-[820px]:!text-[8px]"
             style={{ left: "2.9%", top: "32.5%", fontSize: "calc(13 * var(--u))" }}
           >
             V1
           </span>
           <span
-            className="absolute -translate-y-1/2 font-mono font-semibold text-[#8d97a8] tracking-[0.04em] max-md:!text-[8px]"
+            className="absolute -translate-y-1/2 font-mono font-semibold text-[#8d97a8] tracking-[0.04em] max-[820px]:!text-[8px]"
             style={{ left: "2.9%", top: "72.5%", fontSize: "calc(13 * var(--u))" }}
           >
             V2
@@ -355,7 +316,7 @@ export function StudioFlipSection() {
 
           {/* Track Lanes */}
           <div
-            className="absolute bg-white/5 max-md:!rounded-[7px]"
+            className="absolute bg-white/5 max-[820px]:!rounded-[7px]"
             style={{
               left: "8%",
               right: "2.4%",
@@ -365,7 +326,7 @@ export function StudioFlipSection() {
             }}
           />
           <div
-            className="absolute bg-white/5 max-md:!rounded-[7px]"
+            className="absolute bg-white/5 max-[820px]:!rounded-[7px]"
             style={{
               left: "8%",
               right: "2.4%",
@@ -455,7 +416,7 @@ export function StudioFlipSection() {
           >
             <span
               ref={timecodeRef}
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-[var(--acc)] text-white font-semibold tabular-nums whitespace-nowrap max-md:!text-[7.5px] max-md:!px-[4px] max-md:!py-[3px]"
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-[var(--acc)] text-white font-semibold tabular-nums whitespace-nowrap max-[820px]:!text-[7.5px] max-[820px]:!px-[4px] max-[820px]:!py-[3px]"
               style={{
                 fontSize: "calc(11.5 * var(--u))",
                 padding: "calc(5 * var(--u)) calc(7 * var(--u))",
@@ -470,14 +431,14 @@ export function StudioFlipSection() {
 
       {/* Part B: Centered 3-Line Statement with 5 Inline Target Slots */}
       <div
-        className="max-md:!px-[18px] max-md:!pt-[56px] max-md:!pb-[90px]"
+        className="max-[820px]:!px-[18px] max-[820px]:!pt-[56px] max-[820px]:!pb-[90px]"
         style={{
           padding: "calc(120 * var(--u)) calc(90 * var(--u)) calc(170 * var(--u))",
         }}
       >
         <h2
           ref={sentenceRef}
-          className="mx-auto text-center font-medium text-[#111418] max-md:!text-[9.2vw] max-md:!leading-[1.12]"
+          className="mx-auto text-center font-medium text-[#111418] max-[820px]:!text-[9.2vw] max-[820px]:!leading-[1.12]"
           style={{
             fontSize: "calc(57.2 * var(--u))",
             lineHeight: 1.08,
@@ -490,7 +451,7 @@ export function StudioFlipSection() {
             ref={(el) => {
               sentenceSlotsRef.current[0] = el;
             }}
-            className="inline-block align-baseline w-[1em] h-[1em] max-md:!w-[1.15em] max-md:!h-[1.15em]"
+            className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
           is the first UI{" "}
@@ -498,7 +459,7 @@ export function StudioFlipSection() {
             ref={(el) => {
               sentenceSlotsRef.current[1] = el;
             }}
-            className="inline-block align-baseline w-[1em] h-[1em] max-md:!w-[1.15em] max-md:!h-[1.15em]"
+            className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
           library where creatives can{" "}
@@ -506,7 +467,7 @@ export function StudioFlipSection() {
             ref={(el) => {
               sentenceSlotsRef.current[2] = el;
             }}
-            className="inline-block align-baseline w-[1em] h-[1em] max-md:!w-[1.15em] max-md:!h-[1.15em]"
+            className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
           build and remix{" "}
@@ -514,7 +475,7 @@ export function StudioFlipSection() {
             ref={(el) => {
               sentenceSlotsRef.current[3] = el;
             }}
-            className="inline-block align-baseline w-[1em] h-[1em] max-md:!w-[1.15em] max-md:!h-[1.15em]"
+            className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
           custom motion tools{" "}
@@ -522,7 +483,7 @@ export function StudioFlipSection() {
             ref={(el) => {
               sentenceSlotsRef.current[4] = el;
             }}
-            className="inline-block align-baseline w-[1em] h-[1em] max-md:!w-[1.15em] max-md:!h-[1.15em]"
+            className="inline-block align-baseline w-[1em] h-[1em] max-[820px]:!w-[1.15em] max-[820px]:!h-[1.15em]"
             style={{ margin: "0.1em 0.2em -0.15em 0.2em" }}
           />{" "}
           right in the DOM.

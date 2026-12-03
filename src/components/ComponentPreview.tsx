@@ -16,7 +16,7 @@ const StageHost = memo(function StageHost({
   return (
     <div
       ref={stageRef}
-      className="w-full flex items-center justify-center"
+      className="w-full min-w-0 max-w-full flex items-center justify-center"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
