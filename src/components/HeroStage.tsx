@@ -8,39 +8,39 @@ import { useAnimeComponents } from "./AnimeLoader";
 
 const ANIME_CAST = [
   {
-    src: "/images/anime/hero-mascot.jpg",
+    src: "/images/anime/hero-mascot.webp",
     alt: "Anime UI Hero Mascot",
-    className:
-      "left-1/2 -translate-x-1/2 top-[11%] md:top-[12%] w-[150px] sm:w-[195px] md:w-[240px] z-[2]",
-    mask: "radial-gradient(ellipse 86% 86% at 50% 48%, #000 66%, transparent 100%)",
+    size: "cast-mascot",
+    layout:
+      "order-2 sm:order-none sm:col-start-3 sm:row-start-1 z-[2]",
   },
   {
-    src: "/images/anime/ronin-hero.jpg",
+    src: "/images/anime/ronin-hero.webp",
     alt: "Anime Ronin Character",
-    className:
-      "hidden sm:block left-[10%] md:left-[14%] top-[16%] md:top-[17%] w-[110px] md:w-[160px] z-[1]",
-    mask: "radial-gradient(ellipse 84% 84% at 50% 50%, #000 65%, transparent 100%)",
+    size: "cast-side",
+    layout:
+      "hidden sm:block sm:order-none sm:col-start-1 sm:row-start-1 z-[1]",
   },
   {
-    src: "/images/anime/animator-girl.jpg",
+    src: "/images/anime/animator-girl.webp",
     alt: "Anime Animator Character",
-    className:
-      "hidden sm:block right-[9%] md:right-[13%] top-[15%] md:top-[16%] w-[110px] md:w-[160px] z-[1]",
-    mask: "radial-gradient(ellipse 84% 84% at 50% 50%, #000 65%, transparent 100%)",
+    size: "cast-animator",
+    layout:
+      "hidden sm:block sm:order-none sm:col-start-5 sm:row-start-1 z-[1]",
   },
   {
-    src: "/images/anime/chibi-mascot.jpg",
+    src: "/images/anime/chibi-mascot.webp",
     alt: "Anime Cyber Fox Chibi",
-    className:
-      "left-[8%] md:left-[28%] top-[36%] md:top-[22%] w-[64px] sm:w-[76px] md:w-[88px] z-[3]",
-    mask: "radial-gradient(circle at 50% 50%, #000 64%, transparent 100%)",
+    size: "cast-chibi",
+    layout:
+      "order-1 sm:order-none sm:col-start-2 sm:row-start-1 z-[3]",
   },
   {
-    src: "/images/anime/spirit-mascot.jpg",
+    src: "/images/anime/spirit-mascot.webp",
     alt: "Anime Spirit Cat Mascot",
-    className:
-      "right-[8%] md:right-[28%] top-[36%] md:top-[24%] w-[64px] sm:w-[76px] md:w-[88px] z-[3]",
-    mask: "radial-gradient(circle at 50% 50%, #000 64%, transparent 100%)",
+    size: "cast-chibi",
+    layout:
+      "order-3 sm:order-none sm:col-start-4 sm:row-start-1 z-[3]",
   },
 ];
 
@@ -216,28 +216,24 @@ export function HeroStage({
         background: "linear-gradient(180deg, #dbe3ee 0%, #eef2f8 62%, #f4f7fb 100%)",
       }}
     >
-      {/* Floating Anime Character Constellation */}
+      {/* Anime character cast: transparent cutouts, centre focal, feet aligned */}
       <div
         ref={stageRef}
-        className="absolute inset-x-0 top-0 bottom-[34%] md:bottom-[22%] z-[1] pointer-events-none flex items-center justify-center"
+        className="hero-cast absolute inset-x-0 top-[68px] sm:top-[84px] lg:top-[96px] z-[1] pointer-events-none flex justify-center"
       >
-        <div className="relative w-full max-w-[1220px] h-full mx-auto">
-          {ANIME_CAST.map((char, idx) => (
+        <div className="flex w-full max-w-[1180px] items-end justify-center gap-[clamp(16px,4vw,44px)] px-5 sm:grid sm:grid-cols-5 sm:justify-items-center sm:gap-0 sm:px-8">
+          {ANIME_CAST.map((char) => (
             <div
               key={char.src}
               data-charm
-              className={`absolute pointer-events-auto select-none ${char.className}`}
+              className={`pointer-events-auto select-none ${char.size} ${char.layout}`}
             >
               <img
                 src={char.src}
                 alt={char.alt}
                 decoding="async"
-                fetchPriority={idx === 0 ? "high" : "auto"}
-                className="w-full h-auto rounded-3xl mix-blend-multiply drop-shadow-[0_24px_40px_rgba(20,30,60,0.1)]"
-                style={{
-                  maskImage: char.mask,
-                  WebkitMaskImage: char.mask,
-                }}
+                fetchPriority={char.size === "cast-mascot" ? "high" : "auto"}
+                className="object-contain drop-shadow-[0_22px_34px_rgba(20,30,60,0.12)]"
               />
             </div>
           ))}
@@ -309,8 +305,8 @@ export function HeroStage({
 
           <div
             ref={ctaRef}
-            className="pointer-events-auto flex w-full flex-col items-start gap-4 max-[820px]:!mt-[22px]"
-            style={{ marginTop: "calc(28 * var(--u))" }}
+            className="pointer-events-auto flex w-full flex-col items-start gap-5 max-[820px]:!mt-[18px]"
+            style={{ marginTop: "calc(22 * var(--u))" }}
           >
             <div className="flex flex-wrap items-center gap-3">
               <Link

@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Pause, Play } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,81 +59,10 @@ export function StudioFlipSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const sentenceRef = useRef<HTMLHeadingElement>(null);
   const timelineWrapRef = useRef<HTMLDivElement>(null);
-  const playheadRef = useRef<HTMLDivElement>(null);
-  const timecodeRef = useRef<HTMLSpanElement>(null);
 
   const timelineSlotsRef = useRef<(HTMLDivElement | null)[]>([]);
   const blocksRef = useRef<(HTMLDivElement | null)[]>([]);
   const sentenceSlotsRef = useRef<(HTMLSpanElement | null)[]>([]);
-
-  const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const pausedRef = useRef(false);
-  pausedRef.current = paused;
-
-  // Reduced-motion users start paused; pressing play is an explicit opt-in.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) {
-        pausedRef.current = true;
-        setPaused(true);
-      }
-    };
-    sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
-  }, []);
-
-  // Sweeping Playhead (0s -> 6s loop)
-  useEffect(() => {
-    const ph = playheadRef.current;
-    const tc = timecodeRef.current;
-    const sec = sectionRef.current;
-    if (!ph || !tc || !sec) return;
-
-    let visible = false;
-    let t = 2.4;
-    let last = performance.now();
-    let raf = 0;
-
-    const tick = (now: number) => {
-      if (!visible) {
-        raf = 0;
-        return;
-      }
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-
-      if (!pausedRef.current) {
-        t = (t + dt) % 6;
-        const pct = 8 + (89.6 * t) / 6;
-        ph.style.left = `${pct.toFixed(3)}%`;
-        const secs = Math.floor(t);
-        const cs = Math.floor((t - secs) * 100);
-        tc.textContent = `00:0${secs}.${String(cs).padStart(2, "0")}`;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        visible = Boolean(entries[0]?.isIntersecting);
-        if (visible && !raf) {
-          last = performance.now();
-          raf = requestAnimationFrame(tick);
-        }
-      },
-      { rootMargin: "150px" }
-    );
-    io.observe(sec);
-
-    return () => {
-      io.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
 
   // Smooth scroll-scrubbed Timeline <-> Statement FLIP Flight
   useEffect(() => {
@@ -145,8 +73,8 @@ export function StudioFlipSection() {
     const sentence = sentenceRef.current;
     if (!sec || !tlWrap || !sentence) return;
 
-    // Reduced-motion visitors get a static composition until they press play.
-    if (reducedMotion && pausedRef.current) return;
+    // Reduced-motion visitors get a static timeline and statement.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const getDelta = (i: number) => {
       const tSlot = timelineSlotsRef.current[i];
@@ -169,7 +97,7 @@ export function StudioFlipSection() {
           start: "top 28%",
           endTrigger: sentence,
           end: "center 58%",
-          scrub: reducedMotion ? true : 0.8,
+          scrub: 0.8,
           invalidateOnRefresh: true,
         },
       });
@@ -177,7 +105,7 @@ export function StudioFlipSection() {
       blocksRef.current.forEach((b, i) => {
         if (!b) return;
         const start = i * 0.08;
-        const wobble = reducedMotion ? 0 : (i % 2 === 0 ? -1 : 1) * (10 + (i % 3) * 3);
+        const wobble = (i % 2 === 0 ? -1 : 1) * (10 + (i % 3) * 3);
 
         flightTl.fromTo(
           b,
@@ -221,7 +149,7 @@ export function StudioFlipSection() {
       window.removeEventListener("load", onLoad);
       ctx.revert();
     };
-  }, [reducedMotion, reducedMotion && paused]);
+  }, []);
 
   return (
     <section
@@ -264,23 +192,9 @@ export function StudioFlipSection() {
                 }}
               >
                 A six-second timeline of spring timing and canvas impact. Scroll
-                to scrub the sequence, or pause the playhead.
+                to scrub the sequence.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? "Play timeline" : "Pause timeline"}
-              aria-pressed={paused}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#111418]/12 bg-white/70 px-4 text-xs font-medium text-[#111418] transition-colors hover:bg-white cursor-pointer"
-            >
-              {paused ? (
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{paused ? "Play timeline" : "Pause timeline"}</span>
-            </button>
           </div>
         </div>
 
@@ -436,9 +350,8 @@ export function StudioFlipSection() {
             </div>
           ))}
 
-          {/* Sweeping Accent Playhead */}
+          {/* Static accent playhead */}
           <div
-            ref={playheadRef}
             className="absolute z-[2] bg-[var(--acc)]"
             style={{
               left: "43.8%",
@@ -449,8 +362,7 @@ export function StudioFlipSection() {
             }}
           >
             <span
-              ref={timecodeRef}
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-[var(--acc)] text-white font-semibold tabular-nums whitespace-nowrap max-[820px]:!text-[7.5px] max-[820px]:!px-[4px] max-[820px]:!py-[3px]"
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-[var(--acc)] text-white font-semibold tabular-nums whitespace-nowrap max-[820px]:hidden"
               style={{
                 fontSize: "calc(11.5 * var(--u))",
                 padding: "calc(5 * var(--u)) calc(7 * var(--u))",
