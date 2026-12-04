@@ -285,10 +285,10 @@ export function Navbar() {
       <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2.5 no-underline">
+            <Link href="/" className="flex shrink-0 items-center gap-2.5 no-underline">
               <AnimeLogo size={32} />
               <span
-                className="text-lg font-bold tracking-tight text-[var(--text)]"
+                className="whitespace-nowrap text-lg font-bold tracking-tight text-[var(--text)]"
                 style={{ fontFamily: "var(--font-script), cursive", transform: "skewX(-6deg)" }}
               >
                 Anime UI
@@ -326,8 +326,8 @@ export function Navbar() {
               className="inline-flex items-center gap-2 h-10 lg:h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--mute)] hover:text-[var(--text)] hover:border-[var(--text)]/30 transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline">Search components...</span>
-              <kbd className="hidden lg:inline-flex items-center gap-0.5 rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px] font-mono">
+              <span className="hidden xl:inline">Search components...</span>
+              <kbd className="hidden xl:inline-flex items-center gap-0.5 rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px] font-mono">
                 ⌘K
               </kbd>
             </button>

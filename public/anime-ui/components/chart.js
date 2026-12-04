@@ -55,7 +55,8 @@ class SakugaChart extends fx.Base {
     g.beginPath();
     this.pts.forEach((v, i) => g[i ? 'lineTo' : 'moveTo'](xs(i), ys(v)));
     g.lineTo(xs(this.pts.length - 1), H - pad); g.lineTo(xs(0), H - pad); g.closePath();
-    g.fillStyle = 'var(--sk-surf-2, #eaeef5)'; g.fill();
+    const surf2 = getComputedStyle(this).getPropertyValue('--sk-surf-2').trim() || '#eaeef5';
+    g.fillStyle = surf2; g.fill();
 
     g.beginPath();
     this.pts.forEach((v, i) => g[i ? 'lineTo' : 'moveTo'](xs(i), ys(v)));

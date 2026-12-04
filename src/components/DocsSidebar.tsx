@@ -9,22 +9,55 @@ import {
   useRef,
   useState,
 } from "react";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import {
+  BookOpen,
+  ChartLine,
+  ChevronDown,
+  Compass,
+  Cpu,
+  History,
+  Layers,
+  Menu,
+  MousePointerClick,
+  Palette,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  Table2,
+  Terminal,
+  Workflow,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { getAllComponents, getCategories } from "@/lib/registry";
 import { preloadAnimeComponent } from "./AnimeLoader";
+import { categoryShortLabel } from "@/lib/categoryLabels";
 
-const DOC_NAV = [
-  { href: "/docs", label: "Introduction" },
-  { href: "/docs/installation", label: "Installation & CLI" },
-  { href: "/docs/theming", label: "Theme Studio" },
-  { href: "/docs/architecture", label: "VFX Architecture" },
-  { href: "/changelog", label: "Changelog" },
+const DOC_NAV: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/docs", label: "Introduction", icon: BookOpen },
+  { href: "/docs/installation", label: "Installation & CLI", icon: Terminal },
+  { href: "/docs/theming", label: "Theme Studio", icon: Palette },
+  { href: "/docs/architecture", label: "VFX Architecture", icon: Cpu },
+  { href: "/changelog", label: "Changelog", icon: History },
 ];
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  actions: MousePointerClick,
+  pickers: SlidersHorizontal,
+  navigation: Compass,
+  overlays: Layers,
+  surfaces: Square,
+  "data-display": Table2,
+  charts: ChartLine,
+  workflows: Workflow,
+  effects: Sparkles,
+};
 
 const SCROLL_STORAGE_KEY = "anime-ui:sidebar-scroll";
 
 const headingClass =
-  "px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--mute)]";
+  "px-2 pb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--mute)]";
 
 export function DocsSidebar() {
   const pathname = usePathname();
@@ -167,9 +200,9 @@ export function DocsSidebar() {
           type="text"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          placeholder="Filter components..."
+          placeholder="Filter sidebar..."
           aria-label="Filter sidebar components"
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)]/60 pl-8 pr-7 py-1.5 text-xs text-[var(--text)] placeholder:text-[var(--mute)] focus:outline-none focus:border-[var(--acc)]"
+          className="h-9 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)]/50 pl-8 pr-8 text-xs text-[var(--text)] placeholder:text-[var(--mute)] focus:border-[var(--acc)] focus:outline-none"
         />
         {filter && (
           <button
@@ -185,10 +218,11 @@ export function DocsSidebar() {
 
       {!isFiltering && (
         <nav aria-label="Documentation guides">
-          <p className={headingClass}>Guides</p>
+          <p className={headingClass}>Documentation</p>
           <div className="space-y-px">
             {DOC_NAV.map((item) => {
               const active = pathname === item.href;
+              const DocIcon = item.icon;
               return (
                 <Link
                   key={item.href}
@@ -196,12 +230,18 @@ export function DocsSidebar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
-                  className={`block rounded-md px-2 py-1.5 text-[13px] transition-colors ${
+                  className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] transition-colors ${
                     active
                       ? "bg-[var(--surface)] font-medium text-[var(--acc)]"
                       : "text-[var(--secondary)] hover:bg-[var(--surface)]/60 hover:text-[var(--text)]"
                   }`}
                 >
+                  <DocIcon
+                    className={`h-3.5 w-3.5 shrink-0 ${
+                      active ? "text-[var(--acc)]" : "text-[var(--mute)]"
+                    }`}
+                    aria-hidden="true"
+                  />
                   {item.label}
                 </Link>
               );
@@ -212,8 +252,8 @@ export function DocsSidebar() {
 
       <div>
         <div className="flex items-baseline justify-between gap-2 px-2 pb-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--mute)]">
-            Components
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--mute)]">
+            Categories
           </p>
           <Link
             href="/components"
@@ -234,22 +274,33 @@ export function DocsSidebar() {
             const open = isFiltering || openCategories.has(cat.id);
             const categoryActive =
               pathname === `/components/category/${cat.id}`;
+            const CategoryIcon = CATEGORY_ICONS[cat.id] ?? Layers;
             return (
               <li key={cat.id}>
-                <div className="flex items-center">
+                <div className="flex items-center rounded-lg transition-colors hover:bg-[var(--surface)]/50">
                   <Link
                     href={`/components/category/${cat.id}`}
                     aria-current={categoryActive ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex min-w-0 flex-1 items-baseline gap-1.5 rounded-md px-2 py-1.5 text-[13px] leading-snug transition-colors ${
+                    className={`flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-snug transition-colors ${
                       categoryActive
-                        ? "font-medium text-[var(--acc)]"
-                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/60 hover:text-[var(--text)]"
+                        ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                        : "text-[var(--secondary)] hover:text-[var(--text)]"
                     }`}
                   >
-                    <span className="leading-snug">{cat.name}</span>
-                    <span className="shrink-0 font-mono text-[10px] text-[var(--mute)]">
-                      {cat.count}
+                    <CategoryIcon
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        categoryActive
+                          ? "text-[var(--acc)]"
+                          : "text-[var(--mute)]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate leading-snug">
+                      {categoryShortLabel(cat.id, cat.name)}
+                    </span>
+                    <span className="ml-auto shrink-0 font-mono text-[10px] text-[var(--mute)]">
+                      {isFiltering ? cat.items.length : cat.count}
                     </span>
                   </Link>
                   {!isFiltering && (
@@ -259,7 +310,7 @@ export function DocsSidebar() {
                       aria-expanded={open}
                       aria-controls={`${prefix}-docs-cat-${cat.id}`}
                       aria-label={`${open ? "Collapse" : "Expand"} ${cat.name}`}
-                      className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)] cursor-pointer"
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)] cursor-pointer"
                     >
                       <ChevronDown
                         className={`h-3.5 w-3.5 transition-transform ${
