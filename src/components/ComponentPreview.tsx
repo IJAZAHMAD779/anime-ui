@@ -5,6 +5,7 @@ import { RotateCcw, Terminal, Code2, Eye } from "lucide-react";
 import { ComponentItem } from "@/lib/registry";
 import { useAnimeComponents } from "./AnimeLoader";
 import { CodeBlock } from "./CodeBlock";
+import { DemoStatus } from "./DemoStatus";
 
 const StageHost = memo(function StageHost({
   html,
@@ -35,7 +36,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
     )
   );
   const filesToLoad = Array.from(new Set([component.file, ...detectedTags]));
-  const ready = useAnimeComponents(filesToLoad);
+  const { ready, error, retry } = useAnimeComponents(filesToLoad);
 
   useEffect(() => {
     if (!ready || !stageRef.current) return;
@@ -148,7 +149,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
           <button
             type="button"
             onClick={() => setTab("preview")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               tab === "preview"
                 ? "bg-[var(--bg)] text-[var(--text)] shadow-sm"
                 : "text-[var(--mute)] hover:text-[var(--text)]"
@@ -160,7 +161,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
           <button
             type="button"
             onClick={() => setTab("code")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               tab === "code"
                 ? "bg-[var(--bg)] text-[var(--text)] shadow-sm"
                 : "text-[var(--mute)] hover:text-[var(--text)]"
@@ -178,7 +179,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
               setResetKey((k) => k + 1);
               setEventLog("Stage reset");
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
@@ -190,14 +191,17 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]">
           <div
             onPointerDown={() => window.SakugaFX?.wake?.(1200)}
-            className="bg-dot-grid rounded-t-2xl min-h-[300px] p-8 flex items-center justify-center relative"
+            aria-busy={!ready && !error ? true : undefined}
+            className="bg-dot-grid rounded-t-2xl min-h-[300px] p-5 sm:p-8 flex items-center justify-center relative overflow-x-clip"
           >
-            {!ready ? (
-              <div className="text-xs font-mono text-[var(--mute)] animate-pulse">
-                Loading &lt;{component.tag}&gt;...
-              </div>
-            ) : (
+            {ready ? (
               <StageHost key={resetKey} html={component.html} stageRef={stageRef} />
+            ) : (
+              <DemoStatus
+                label={`<${component.tag}>`}
+                error={error}
+                onRetry={retry}
+              />
             )}
           </div>
           <div className="rounded-b-2xl flex items-center justify-between gap-4 px-4 py-2.5 border-t border-[var(--border)] bg-[var(--surface)] text-xs font-mono text-[var(--mute)]">
@@ -215,7 +219,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
                 key={k}
                 type="button"
                 onClick={() => setCodeTab(k)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer ${
                   codeTab === k
                     ? "bg-[var(--bg)] text-[var(--text)] shadow-sm"
                     : "text-[var(--mute)] hover:text-[var(--text)]"

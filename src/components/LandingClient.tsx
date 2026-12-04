@@ -1,23 +1,24 @@
 "use client";
 
-import { ReactNode, useCallback, useState } from "react";
-import { LoaderCurtain } from "./LoaderCurtain";
+import { ReactNode, useEffect, useState } from "react";
 import { HeroStage } from "./HeroStage";
 import { VelocityMarquee } from "./VelocityMarquee";
 import { StudioFlipSection } from "./StudioFlipSection";
 
 export function LandingClient({ children }: { children: ReactNode }) {
-  const [heroReady, setHeroReady] = useState(false);
-  const [enterSignal, setEnterSignal] = useState(false);
+  // The page is server-rendered, so there is nothing to cover while it loads.
+  // Trigger the entrance choreography after the first paint instead of holding
+  // the whole page behind a timed curtain.
+  const [entered, setEntered] = useState(false);
 
-  const handleReady = useCallback(() => setHeroReady(true), []);
-  const handleWipeStart = useCallback(() => setEnterSignal(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <main className="bg-[#f4f7fb] text-[#111418]">
-      <LoaderCurtain ready={heroReady} onWipeStart={handleWipeStart} />
-
-      <HeroStage enterSignal={enterSignal} onReady={handleReady} />
+      <HeroStage enterSignal={entered} />
 
       <VelocityMarquee />
 

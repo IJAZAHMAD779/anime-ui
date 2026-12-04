@@ -7,7 +7,8 @@ class SakugaSplit extends fx.Base {
   static css = `
     :host { width: 100%; max-width: 380px; }
     .box { display: flex; height: 120px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); overflow: hidden; user-select: none; }
-    .pane { padding: 12px; font-size: 13px; font-weight: 700; color: var(--sk-dim); overflow: hidden; display: grid; place-items: center; text-align: center; }
+    .pane { min-width: 0; padding: 12px; font-size: 13px; font-weight: 700; color: var(--sk-dim); overflow: hidden; display: grid; place-items: center; text-align: center; }
+    @media (max-width: 400px) { .pane { padding: 8px; font-size: 12px; } }
     .left { background: var(--sk-surf, #f4f6fa); color: var(--sk-ink); }
     .bar { width: 12px; background: var(--sk-soft); border-left: 2.5px solid var(--sk-ink); border-right: 2.5px solid var(--sk-ink); cursor: col-resize; display: grid; place-items: center; flex: none; touch-action: none; }
     .grip { width: 3px; height: 26px; border-radius: 9px; background: var(--sk-ink); }`;

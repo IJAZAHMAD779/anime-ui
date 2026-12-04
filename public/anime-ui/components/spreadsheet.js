@@ -10,10 +10,17 @@ class SakugaSpreadsheet extends fx.Base {
     .fbar { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 2px solid var(--sk-ink); background: var(--sk-surf, #f4f6fa); font-size: 12.5px; }
     .cref { min-width: 32px; font: italic 800 13px/1 "Avenir Next", "Nunito", system-ui, sans-serif; color: var(--sk-acc); }
     .finp { flex: 1; border: 1.5px solid var(--sk-track, #d0d7e3); border-radius: 7px; padding: 4px 8px; background: var(--sk-card); font: 600 12.5px/1.2 ui-monospace, monospace; color: var(--sk-ink); }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; }
     th { background: var(--sk-surf, #f4f6fa); border-bottom: 1.5px solid var(--sk-track, #d0d7e3); border-right: 1.5px solid var(--sk-track, #d0d7e3); padding: 5px 8px; font-weight: 800; color: var(--sk-dim); text-align: center; }
     td { border-bottom: 1.5px solid var(--sk-surf-2, #eaeef5); border-right: 1.5px solid var(--sk-surf-2, #eaeef5); padding: 0; }
-    td input { width: 100%; border: 0; padding: 6px 8px; background: transparent; font: 600 12.5px/1.2 inherit; color: var(--sk-ink); outline: none; }
+    th:first-child, td:first-child { width: 30px; }
+    td input { width: 100%; min-width: 0; border: 0; padding: 6px 6px; background: transparent; font: 600 12.5px/1.2 inherit; color: var(--sk-ink); outline: none; }
+    @media (max-width: 400px) {
+      td input { padding: 6px 4px; font-size: 11.5px; }
+      th { padding: 5px 3px; }
+      .fbar { gap: 6px; padding: 6px 8px; }
+      .finp { font-size: 11.5px; }
+    }
     td input:focus { background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); }
     td.fx input { color: var(--sk-acc); font-weight: 800; }`;
 

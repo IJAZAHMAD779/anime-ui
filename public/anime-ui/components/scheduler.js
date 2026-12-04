@@ -7,15 +7,21 @@ class SakugaScheduler extends fx.Base {
   static css = `
     :host { width: 100%; }
     .box { border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); overflow: hidden; }
-    .grid { display: grid; grid-template-columns: 56px repeat(4, 1fr); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: 52px repeat(4, minmax(0, 1fr)); font-size: 12px; }
     .hd { padding: 7px 6px; background: var(--sk-surf, #f4f6fa); border-bottom: 2px solid var(--sk-ink); border-right: 1.5px solid var(--sk-track, #d0d7e3); font-weight: 800; text-align: center; }
     .hd:last-child { border-right: 0; }
     .tm { padding: 10px 6px; background: var(--sk-surf, #f4f6fa); border-bottom: 1.5px solid var(--sk-surf-2, #eaeef5); border-right: 1.5px solid var(--sk-track, #d0d7e3); font-weight: 700; color: var(--sk-dim); text-align: center; }
     .cell { padding: 4px; border-bottom: 1.5px solid var(--sk-surf-2, #eaeef5); border-right: 1.5px solid var(--sk-surf-2, #eaeef5); min-height: 40px; cursor: pointer; display: grid; place-items: center; }
     .cell:hover { background: var(--sk-surf, #f4f6fa); }
-    .ev { width: 100%; padding: 4px 6px; border: 2px solid var(--sk-ink); border-radius: 8px; background: var(--sk-soft); font-size: 11px; font-weight: 800; text-align: center; animation: pop .22s cubic-bezier(.34,1.56,.64,1); }
+    .ev { width: 100%; min-width: 0; padding: 4px 3px; border: 2px solid var(--sk-ink); border-radius: 8px; background: var(--sk-soft); font-size: 11px; font-weight: 800; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: pop .22s cubic-bezier(.34,1.56,.64,1); }
     .ev.hot { background: var(--sk-acc); color: #fff; }
-    @keyframes pop { from { transform: scale(.65); } to { transform: scale(1); } }`;
+    @keyframes pop { from { transform: scale(.65); } to { transform: scale(1); } }
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 44px repeat(4, minmax(0, 1fr)); font-size: 10.5px; }
+      .hd, .tm { padding: 5px 2px; }
+      .cell { padding: 2px; }
+      .ev { padding: 3px 1px; font-size: 9.5px; border-width: 1.5px; border-radius: 6px; }
+    }`;
 
   render() {
     this.days = ['Mon', 'Tue', 'Wed', 'Thu'];

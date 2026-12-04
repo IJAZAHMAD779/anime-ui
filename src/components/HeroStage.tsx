@@ -51,13 +51,7 @@ const ANIME_CAST = [
   },
 ];
 
-export function HeroStage({
-  enterSignal,
-  onReady,
-}: {
-  enterSignal: boolean;
-  onReady: () => void;
-}) {
+export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
   const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const headline1Ref = useRef<HTMLSpanElement>(null);
@@ -66,7 +60,11 @@ export function HeroStage({
   const ctaRef = useRef<HTMLDivElement>(null);
   const [copiedCli, setCopiedCli] = useState(false);
   const [previewStatus, setPreviewStatus] = useState("Button + slider");
-  const previewReady = useAnimeComponents(["button", "slider"]);
+  const {
+    ready: previewReady,
+    error: previewError,
+    retry: retryPreview,
+  } = useAnimeComponents(["button", "slider"]);
   const previewCardRef = useRef<HTMLDivElement>(null);
   const previewButtonRef = useRef<MotionButton>(null);
   const previewSliderRef = useRef<MotionSlider>(null);
@@ -75,10 +73,6 @@ export function HeroStage({
   const [demoPlayed, setDemoPlayed] = useState(false);
   const demoTimers = useRef<number[]>([]);
   const autoplayedRef = useRef(false);
-
-  useEffect(() => {
-    onReady();
-  }, [onReady]);
 
   // Follow the system motion preference: autoplay is only for visitors who allow motion.
   useEffect(() => {
@@ -481,8 +475,20 @@ export function HeroStage({
                       label="Energy"
                     />
                   </>
+                ) : previewError ? (
+                  <button
+                    type="button"
+                    onClick={retryPreview}
+                    className="min-h-10 pb-2 text-xs font-mono text-[#111418]/60 underline decoration-[#111418]/25 underline-offset-4 hover:text-[#111418]"
+                  >
+                    Preview unavailable · Retry
+                  </button>
                 ) : (
-                  <span className="pb-2 text-xs font-mono text-[#111418]/50">
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    className="demo-status pb-2 text-xs font-mono text-[#111418]/50"
+                  >
                     Loading live controls…
                   </span>
                 )}

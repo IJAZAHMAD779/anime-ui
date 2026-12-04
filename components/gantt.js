@@ -16,7 +16,13 @@ class SakugaGantt extends fx.Base {
     .lane { position: relative; height: 38px; border-left: 1.5px solid var(--sk-track, #d0d7e3); touch-action: none; }
     .bar { position: absolute; top: 7px; height: 24px; border: 2px solid var(--sk-ink); border-radius: 8px; background: var(--sk-soft); cursor: grab; display: flex; align-items: center; padding: 0 8px; font-size: 11px; font-weight: 800; user-select: none; }
     .bar.pri { background: var(--sk-acc); color: #fff; }
-    .bar:active { cursor: grabbing; }`;
+    .bar:active { cursor: grabbing; }
+    @media (max-width: 420px) {
+      .hd, .row { grid-template-columns: 120px minmax(0, 1fr); }
+      .hd > div { padding: 6px; }
+      .name { padding: 8px 6px; font-size: 11px; }
+      .bar { padding: 0; font-size: 0; }
+    }`;
 
   render() {
     this.tasks = [

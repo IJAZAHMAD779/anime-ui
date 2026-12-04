@@ -2,6 +2,7 @@
 
 import { useAnimeComponents } from "@/components/AnimeLoader";
 import { CodeBlock } from "@/components/CodeBlock";
+import { DemoStatus } from "@/components/DemoStatus";
 
 const BLOCK_ANCHORS = [
   { id: "login", label: "Login" },
@@ -15,7 +16,7 @@ const BLOCK_ANCHORS = [
 ];
 
 export default function BlocksPage() {
-  const ready = useAnimeComponents([
+  const { ready, error: loadError, retry: retryLoad } = useAnimeComponents([
     "input",
     "password",
     "checkbox",
@@ -140,7 +141,7 @@ export default function BlocksPage() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="rounded-lg border border-[var(--border)] bg-[var(--surface)]/60 hover:bg-[var(--surface)] hover:border-[var(--acc)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors"
+              className="inline-flex min-h-9 items-center rounded-lg border border-[var(--border)] bg-[var(--surface)]/60 hover:bg-[var(--surface)] hover:border-[var(--acc)]/50 px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors"
             >
               {item.label}
             </a>
@@ -167,7 +168,7 @@ export default function BlocksPage() {
               </div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -208,7 +209,7 @@ export default function BlocksPage() {
               </div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -248,7 +249,7 @@ export default function BlocksPage() {
               </div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -284,7 +285,7 @@ export default function BlocksPage() {
               <anime-chart />
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -317,7 +318,7 @@ export default function BlocksPage() {
               </div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -351,7 +352,7 @@ export default function BlocksPage() {
               </div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -383,7 +384,7 @@ export default function BlocksPage() {
               </div>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
@@ -434,7 +435,7 @@ export default function BlocksPage() {
               </p>
             </div>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+            <DemoStatus label="block preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
 
