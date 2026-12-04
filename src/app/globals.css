@@ -86,7 +86,6 @@ body {
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 code,
@@ -124,10 +123,27 @@ h1, h2, h3, h4, .font-display {
   width: 100%;
 }
 
-/* Homepage-only keyboard focus ring; other routes keep their existing styling. */
+/* One visible keyboard focus ring for site chrome and demos. Shadow-DOM
+   components keep their own rings. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--acc) !important;
+  outline-offset: 2px !important;
+}
+
 :where(body:has(.hero-stage)) :where(a, button, [role="button"]):focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
+  outline-offset: 3px !important;
+}
+
+/* The hero nav pill clips at its rounded edge, so keep its focus ring inset. */
+.home-header nav[aria-label="Primary"] a:focus-visible {
+  outline-offset: -2px !important;
+  border-radius: 4px;
 }
 
 /* Homepage floating header: two pills over the hero, a single readable bar on scroll. */
@@ -302,8 +318,8 @@ h1, h2, h3, h4, .font-display {
   }
 
   .home-header button[aria-label="More navigation"] {
-    width: 36px !important;
-    height: 36px !important;
+    width: 40px !important;
+    height: 40px !important;
   }
 
   .home-header .hero-pill:last-child {
@@ -313,8 +329,8 @@ h1, h2, h3, h4, .font-display {
   }
 
   .home-header .hero-pill:last-child button[aria-haspopup="dialog"] {
-    min-width: 36px !important;
-    min-height: 40px !important;
+    min-width: 40px !important;
+    min-height: 44px !important;
   }
 
   .home-header .hero-pill:last-child a[href="/components"] {
@@ -370,5 +386,27 @@ h1, h2, h3, h4, .font-display {
 @media (prefers-reduced-motion: reduce) {
   html:has(.hero-stage) {
     scroll-behavior: auto;
+  }
+}
+
+/* Delayed, quiet loading surfaces: a real load is never covered, and a fast one
+   never flashes a skeleton. Reduced-motion visitors get the same content at once. */
+.route-skeleton,
+.demo-status {
+  opacity: 0;
+  animation: loading-surface-in 0.2s ease-out 0.12s forwards;
+}
+
+@keyframes loading-surface-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-skeleton,
+  .demo-status {
+    opacity: 1;
+    animation: none;
   }
 }

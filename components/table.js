@@ -14,7 +14,11 @@ class SakugaTable extends fx.Base {
     tr:last-child td { border-bottom: 0; }
     tbody tr { cursor: pointer; }
     tbody tr:hover { background: var(--sk-surf, #f4f6fa); }
-    tbody tr.sel { background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); font-weight: 700; }`;
+    tbody tr.sel { background: var(--sk-acc-soft, rgba(255, 85, 18, 0.14)); font-weight: 700; }
+    @media (max-width: 400px) {
+      th { padding: 8px 7px; font-size: 12px; }
+      td { padding: 8px 7px; font-size: 12.5px; }
+    }`;
 
   render() {
     this.rows = [

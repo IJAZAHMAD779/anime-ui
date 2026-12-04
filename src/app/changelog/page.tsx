@@ -34,7 +34,7 @@ const RELEASES = [
 
 export default function ChangelogPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8 overflow-x-clip">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
       <DocsSidebar />
 
       <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">

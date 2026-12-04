@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const loadedScripts = new Map<string, Promise<void>>();
 const finishedScripts = new Set<string>();
@@ -20,16 +20,35 @@ export function loadScriptOnce(src: string): Promise<void> {
 
   const promise = new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
+    let settled = false;
+    let timer = 0;
+
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      script.onload = null;
+      script.onerror = null;
+    };
+    const fail = (message: string) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      script.remove();
+      loadedScripts.delete(src);
+      reject(new Error(message));
+    };
+
     script.src = src;
     script.async = false;
     script.onload = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
       finishedScripts.add(src);
       resolve();
     };
-    script.onerror = () => {
-      loadedScripts.delete(src);
-      reject(new Error(`Failed to load ${src}`));
-    };
+    script.onerror = () => fail(`Failed to load ${src}`);
+    // A blocked or dropped request must not leave a preview loading forever.
+    timer = window.setTimeout(() => fail(`Timed out loading ${src}`), 12000);
     document.body.appendChild(script);
   });
 
@@ -54,19 +73,28 @@ function areAllLoaded(files: string[]) {
   return files.every((f) => finishedScripts.has(`/anime-ui/components/${f}.js`));
 }
 
-export function useAnimeComponents(files: string[]) {
+export type AnimeLoadState = {
+  ready: boolean;
+  error: Error | null;
+  retry: () => void;
+};
+
+export function useAnimeComponents(files: string[]): AnimeLoadState {
   const key = files.join(",");
-  const [ready, setReady] = useState(() => areAllLoaded(files));
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<{ ready: boolean; error: Error | null }>(
+    () => ({ ready: areAllLoaded(files), error: null })
+  );
 
   useEffect(() => {
     if (areAllLoaded(files)) {
       window.SakugaFX?.wake?.(1000);
-      setReady(true);
+      setState({ ready: true, error: null });
       return;
     }
 
     let cancelled = false;
-    setReady(false);
+    setState({ ready: false, error: null });
 
     (async () => {
       try {
@@ -76,10 +104,16 @@ export function useAnimeComponents(files: string[]) {
         );
         if (!cancelled) {
           window.SakugaFX?.wake?.(1000);
-          setReady(true);
+          setState({ ready: true, error: null });
         }
       } catch (err) {
         console.error(err);
+        if (!cancelled) {
+          setState({
+            ready: false,
+            error: err instanceof Error ? err : new Error("Unable to load preview"),
+          });
+        }
       }
     })();
 
@@ -87,7 +121,12 @@ export function useAnimeComponents(files: string[]) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, attempt]);
 
-  return ready;
+  const retry = useCallback(() => {
+    setState({ ready: false, error: null });
+    setAttempt((value) => value + 1);
+  }, []);
+
+  return { ...state, retry };
 }

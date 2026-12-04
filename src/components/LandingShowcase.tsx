@@ -6,9 +6,14 @@ import { ArrowRight, Check, Copy, Sparkles, Terminal, Zap } from "lucide-react";
 import counts from "@/data/counts.json";
 import { useAnimeComponents } from "./AnimeLoader";
 import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
+import { DemoStatus } from "./DemoStatus";
 
 export function LandingHeroWorkbench() {
-  const ready = useAnimeComponents(["button", "toggle", "slider", "knob", "progress", "toast"]);
+  const {
+    ready,
+    error: loadError,
+    retry: retryLoad,
+  } = useAnimeComponents(["button", "toggle", "slider", "knob", "progress", "toast"]);
   const { preset, setPreset, customAccent } = useTheme();
   const [status, setStatus] = useState("Ready");
   const [engineActive, setEngineActive] = useState(false);
@@ -166,8 +171,8 @@ export function LandingHeroWorkbench() {
             </div>
 
             {!ready ? (
-              <div className="h-64 grid place-items-center text-xs font-mono text-[var(--mute)]">
-                Initializing spring engine...
+              <div className="grid h-64 place-items-center">
+                <DemoStatus label="workbench" error={loadError} onRetry={retryLoad} />
               </div>
             ) : (
               <div className="space-y-6">
@@ -213,7 +218,11 @@ export function LandingHeroWorkbench() {
 }
 
 export function LandingBentoShowcase() {
-  const ready = useAnimeComponents(["kanban", "chart", "command", "cardinput", "flow"]);
+  const {
+    ready,
+    error: loadError,
+    retry: retryLoad,
+  } = useAnimeComponents(["kanban", "chart", "command", "cardinput", "flow"]);
 
   const featured = [
     {
@@ -288,7 +297,7 @@ export function LandingBentoShowcase() {
               {ready ? (
                 <div className="w-full flex justify-center" dangerouslySetInnerHTML={{ __html: item.html }} />
               ) : (
-                <span className="text-xs font-mono text-[var(--mute)]">Loading preview...</span>
+                <DemoStatus label="component preview" error={loadError} onRetry={retryLoad} />
               )}
             </div>
           </div>
@@ -316,7 +325,7 @@ export function LandingBentoShowcase() {
           </Link>
         </div>
         <div className="lg:col-span-7 bg-dot-grid rounded-xl border border-[var(--border)] p-4">
-          {ready ? <anime-flow /> : <div className="h-44 grid place-items-center text-xs font-mono text-[var(--mute)]">Loading flow...</div>}
+          {ready ? <anime-flow /> : <div className="grid h-44 place-items-center"><DemoStatus label="flow preview" error={loadError} onRetry={retryLoad} /></div>}
         </div>
       </div>
     </section>

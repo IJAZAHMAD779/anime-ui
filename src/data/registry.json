@@ -560,7 +560,7 @@
       "html": "<anime-table></anime-table>",
       "attrs": "Built-in sortable rows",
       "events": "sort (e.detail: key, asc), select (row object)",
-      "sizeBytes": 2881
+      "sizeBytes": 3017
     },
     {
       "slug": "date",
@@ -658,7 +658,7 @@
       "html": "<anime-navbar brand=\"Anime\"><option>Home</option><option>Components</option><option>Docs</option><option>Studio</option></anime-navbar>",
       "attrs": "brand; child <option>s",
       "events": "navigate (e.detail: index, label)",
-      "sizeBytes": 2835
+      "sizeBytes": 5284
     },
     {
       "slug": "sidebar",
@@ -700,7 +700,7 @@
       "html": "<anime-split></anime-split>",
       "attrs": "Draggable 2-pane splitter",
       "events": "resize (e.detail: percent)",
-      "sizeBytes": 2440
+      "sizeBytes": 2529
     },
     {
       "slug": "carousel",
@@ -868,7 +868,7 @@
       "html": "<anime-spreadsheet></anime-spreadsheet>",
       "attrs": "Supports =SUM(...) and =AVG(...) formulas",
       "events": "change (e.detail: cell, value)",
-      "sizeBytes": 4848
+      "sizeBytes": 5139
     },
     {
       "slug": "gantt",
@@ -882,7 +882,7 @@
       "html": "<anime-gantt></anime-gantt>",
       "attrs": "Interactive draggable task bars",
       "events": "change (e.detail: task, start)",
-      "sizeBytes": 3845
+      "sizeBytes": 4074
     },
     {
       "slug": "scheduler",
@@ -896,7 +896,7 @@
       "html": "<anime-scheduler></anime-scheduler>",
       "attrs": "Weekly resource time-slot grid",
       "events": "change (e.detail: action, slot)",
-      "sizeBytes": 3479
+      "sizeBytes": 3854
     },
     {
       "slug": "datagrid",
@@ -966,7 +966,7 @@
       "html": "<anime-flow></anime-flow>",
       "attrs": "Interactive node-and-wire canvas",
       "events": "move (e.detail: node, x, y)",
-      "sizeBytes": 3578
+      "sizeBytes": 3688
     },
     {
       "slug": "diff",

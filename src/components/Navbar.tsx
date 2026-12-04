@@ -323,7 +323,7 @@ export function Navbar() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search components"
-              className="inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--mute)] hover:text-[var(--text)] hover:border-[var(--text)]/30 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 lg:h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--mute)] hover:text-[var(--text)] hover:border-[var(--text)]/30 transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span className="hidden lg:inline">Search components...</span>
@@ -359,7 +359,7 @@ export function Navbar() {
               type="button"
               onClick={() => setDark(!dark)}
               aria-label="Toggle dark mode"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="grid h-10 w-10 lg:h-9 lg:w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -369,16 +369,19 @@ export function Navbar() {
               target="_blank"
               rel="noreferrer"
               aria-label="Anime UI GitHub repository"
-              className="hidden sm:grid h-9 w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--secondary)] hover:text-[var(--text)] transition-colors"
+              className="hidden sm:grid h-10 w-10 lg:h-9 lg:w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--secondary)] hover:text-[var(--text)] transition-colors"
             >
               <Github className="w-4 h-4" />
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Open menu"
-              className="lg:hidden grid h-9 w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] cursor-pointer"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-menu"
+              className="lg:hidden grid h-10 w-10 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] cursor-pointer"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -386,7 +389,11 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 space-y-3">
+          <div
+            ref={menuRef}
+            id="mobile-nav-menu"
+            className="lg:hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 space-y-3"
+          >
             <nav className="grid gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => (
                 <Link

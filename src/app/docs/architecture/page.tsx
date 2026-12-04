@@ -2,9 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useAnimeComponents } from "@/components/AnimeLoader";
+import { DemoStatus } from "@/components/DemoStatus";
 
 export default function ArchitecturePage() {
-  const ready = useAnimeComponents(["flow", "button"]);
+  const {
+    ready,
+    error: loadError,
+    retry: retryLoad,
+  } = useAnimeComponents(["flow", "button"]);
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
@@ -55,7 +60,7 @@ export default function ArchitecturePage() {
           </div>
         </div>
 
-        <div className="bg-dot-grid rounded-xl border border-[var(--border)] p-6 space-y-4">
+        <div className="bg-dot-grid rounded-xl border border-[var(--border)] p-6 space-y-4 overflow-x-clip">
           {ready ? (
             <>
               <anime-flow />
@@ -64,9 +69,7 @@ export default function ArchitecturePage() {
               </div>
             </>
           ) : (
-            <div className="text-xs font-mono text-[var(--mute)]">
-              Loading engine...
-            </div>
+            <DemoStatus label="engine preview" error={loadError} onRetry={retryLoad} />
           )}
         </div>
       </div>

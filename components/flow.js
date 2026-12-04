@@ -15,13 +15,13 @@ class SakugaFlow extends fx.Base {
 
   render() {
     this.nodes = [
-      { id: 'a', label: 'Trigger', x: 18, y: 24, acc: false },
-      { id: 'b', label: 'Spring', x: 145, y: 92, acc: true },
-      { id: 'c', label: 'Burst!', x: 270, y: 36, acc: false },
+      { id: 'a', label: 'Trigger', left: '4%', top: 24, acc: false },
+      { id: 'b', label: 'Spring', left: '36%', top: 92, acc: true },
+      { id: 'c', label: 'Burst!', right: '4%', top: 36, acc: false },
     ];
     return `<div class="canvas" role="region" aria-label="Node workflow canvas">
       <svg><path class="w1"/><path class="w2"/></svg>
-      ${this.nodes.map((n, i) => `<div class="node${n.acc ? ' acc' : ''}" data-i="${i}" style="left:${n.x}px;top:${n.y}px">${n.label}</div>`).join('')}
+      ${this.nodes.map((n, i) => `<div class="node${n.acc ? ' acc' : ''}" data-i="${i}" style="${n.right ? `right:${n.right};` : `left:${n.left};`}top:${n.top}px">${n.label}</div>`).join('')}
     </div>`;
   }
 
@@ -42,8 +42,8 @@ class SakugaFlow extends fx.Base {
         const cr = this.cv.getBoundingClientRect();
         const x = clamp(e.clientX - cr.left - ox, 6, cr.width - el.offsetWidth - 6);
         const y = clamp(e.clientY - cr.top - oy, 6, cr.height - el.offsetHeight - 6);
-        this.nodes[i].x = Math.round(x); this.nodes[i].y = Math.round(y);
-        el.style.left = `${x}px`; el.style.top = `${y}px`;
+        this.nodes[i].left = `${Math.round(x)}px`; this.nodes[i].right = null;
+        el.style.left = `${x}px`; el.style.right = 'auto'; el.style.top = `${y}px`;
         this.wires();
       });
       el.addEventListener('pointerup', () => {
@@ -52,7 +52,7 @@ class SakugaFlow extends fx.Base {
         const c = at(el);
         ticks(c.x, c.y - 16, { n: 2, r: 4, len: 9, dir: -Math.PI / 2, fan: 0.5, life: 0.3 });
         sfx('kachi', c.x, c.y - 24, { size: 58, rot: -0.06, life: 0.45, ...hollow() });
-        this.emit('move', { node: this.nodes[i].label, x: this.nodes[i].x, y: this.nodes[i].y });
+        this.emit('move', { node: this.nodes[i].label, x: Math.round(el.offsetLeft), y: Math.round(el.offsetTop) });
       });
     });
   }

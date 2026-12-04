@@ -10,6 +10,7 @@ import {
 } from "@/components/ThemeProvider";
 import { useAnimeComponents } from "@/components/AnimeLoader";
 import { CodeBlock } from "@/components/CodeBlock";
+import { DemoStatus } from "@/components/DemoStatus";
 
 export default function ThemingPage() {
   const { dark, setDark, preset, setPreset, accent, customAccent, setCustomAccent } =
@@ -17,7 +18,11 @@ export default function ThemingPage() {
   const [radius, setRadius] = useState(15);
   const [borderWidth, setBorderWidth] = useState(3.2);
   const [hexDraft, setHexDraft] = useState(accent.replace("#", ""));
-  const ready = useAnimeComponents(["button", "checkbox", "slider", "input", "rating"]);
+  const {
+    ready,
+    error: loadError,
+    retry: retryLoad,
+  } = useAnimeComponents(["button", "checkbox", "slider", "input", "rating"]);
 
   useEffect(() => {
     setHexDraft(accent.replace("#", ""));
@@ -221,9 +226,9 @@ export default function ThemingPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-dot-grid p-6 flex flex-col justify-center items-center gap-6 min-h-[280px]">
+          <div className="rounded-2xl border border-[var(--border)] bg-dot-grid p-6 flex flex-col justify-center items-center gap-6 min-h-[280px] overflow-x-clip">
             {!ready ? (
-              <span className="text-xs font-mono text-[var(--mute)]">Loading preview...</span>
+              <DemoStatus label="theme preview" error={loadError} onRetry={retryLoad} />
             ) : (
               <>
                 <anime-input label="Scene Title" placeholder="Episode 24 — Finale" />
