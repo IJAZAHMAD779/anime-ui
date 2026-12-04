@@ -2,39 +2,54 @@ import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
   title: "Installation & CLI — Anime UI",
-  description: "Install Anime UI via npx anime-ui CLI, Next.js Script tags, or plain HTML.",
+  description:
+    "Install Anime UI with the npx anime-ui CLI, load it in Next.js / React, or use plain script tags.",
 };
 
 export default function InstallationPage() {
   return (
     <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">
-        <header className="space-y-3 border-b border-[var(--border)] pb-8">
-          <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
-            Installation
-          </h1>
-          <p className="text-base text-[var(--secondary)]">
-            Copy components directly into your project with the CLI, or load them via script tags.
-          </p>
-        </header>
+      <header className="space-y-3 border-b border-[var(--border)] pb-8">
+        <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight leading-[1.12]">
+          Installation
+        </h1>
+        <p className="text-base text-[var(--secondary)]">
+          Add components with the CLI, or load the scripts directly into an
+          existing page.
+        </p>
+      </header>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-display font-semibold">1. Using the CLI (Recommended)</h2>
-          <p className="text-sm text-[var(--secondary)]">
-            Initialize <code>anime-ui.json</code> and install <code>core.js</code> into your <code>public/anime-ui</code> folder, then add any of the 100 components:
-          </p>
-          <CodeBlock
-            code={`npx anime-ui init\nnpx anime-ui add button slider kanban command\nnpx anime-ui list`}
-            language="bash"
-          />
-        </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-display font-semibold">
+          1. CLI (recommended)
+        </h2>
+        <p className="text-sm text-[var(--secondary)] leading-relaxed">
+          <code>init</code> writes <code>anime-ui.json</code> and copies{" "}
+          <code>core.js</code> into <code>public/anime-ui</code> (or{" "}
+          <code>anime-ui/</code> when the project has no{" "}
+          <code>public</code> folder). <code>add</code> copies the component
+          scripts by name:
+        </p>
+        <CodeBlock
+          code={`npx anime-ui init\nnpx anime-ui add button slider kanban command\nnpx anime-ui list`}
+          language="bash"
+        />
+        <p className="text-xs text-[var(--mute)]">
+          Requires Node.js 18 or newer. <code>list</code> prints all 100
+          components grouped by category.
+        </p>
+      </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-display font-semibold">2. Next.js / React Usage</h2>
-          <p className="text-sm text-[var(--secondary)]">
-            Load <code>core.js</code> and the component scripts you added via <code>next/script</code>, then use any <code>&lt;anime-*&gt;</code> tag directly in JSX:
-          </p>
-          <CodeBlock
-            code={`"use client";
+      <section className="space-y-3">
+        <h2 className="text-xl font-display font-semibold">
+          2. Next.js / React
+        </h2>
+        <p className="text-sm text-[var(--secondary)] leading-relaxed">
+          Load <code>core.js</code> and the component scripts you added with{" "}
+          <code>next/script</code>, then use the tag directly in JSX:
+        </p>
+        <CodeBlock
+          code={`"use client";
 import Script from "next/script";
 
 export default function MyPage() {
@@ -46,22 +61,22 @@ export default function MyPage() {
     </>
   );
 }`}
-            language="tsx"
-          />
-        </section>
+          language="tsx"
+        />
+      </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-display font-semibold">3. Plain HTML</h2>
-          <p className="text-sm text-[var(--secondary)]">
-            No bundler required. Drop two script tags into any HTML page:
-          </p>
-          <CodeBlock
-            code={`<script src="/anime-ui/core.js"></script>
+      <section className="space-y-3">
+        <h2 className="text-xl font-display font-semibold">3. Plain HTML</h2>
+        <p className="text-sm text-[var(--secondary)]">
+          No bundler required. Two script tags are enough:
+        </p>
+        <CodeBlock
+          code={`<script src="/anime-ui/core.js"></script>
 <script src="/anime-ui/components/button.js"></script>
 <anime-button>Confirm</anime-button>`}
-            language="html"
-          />
-        </section>
-      </main>
+          language="html"
+        />
+      </section>
+    </main>
   );
 }
