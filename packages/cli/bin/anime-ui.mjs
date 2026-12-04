@@ -60,12 +60,12 @@ async function fetchCore(registryUrl) {
 
 function printHelp() {
   console.log(`
-${c.pink}${c.bold}Anime UI CLI${c.reset} ${c.dim}v2.0.0 — 100 zero-dependency spring-physics Web Components${c.reset}
+${c.pink}${c.bold}Anime UI CLI${c.reset} ${c.dim}v2.0.0 — zero-dependency spring-physics Web Components${c.reset}
 
 ${c.bold}Usage:${c.reset}
   npx anime-ui init [--dir <path>]       Initialize Anime UI & install core.js
   npx anime-ui add <name...>             Add one or more components
-  npx anime-ui list                      List all 100 components by category
+  npx anime-ui list                      List all components by category
   npx anime-ui --help                    Show this help message
 
 ${c.bold}Examples:${c.reset}

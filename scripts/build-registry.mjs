@@ -70,8 +70,8 @@ const CATEGORIES = [
   {
     id: "pickers",
     name: "Pickers & Rich Forms",
-    description: "Selects, comboboxes, OTP pins, date/time pickers, file dropzones, and signature pads.",
-    ids: ["select", "combobox", "otp", "tags", "file", "color", "date", "daterange", "time", "cardinput", "signature", "mention"],
+    description: "Selects, comboboxes, OTP pins, date/time pickers, multi-step wizards, file dropzones, and signature pads.",
+    ids: ["select", "combobox", "otp", "tags", "file", "color", "date", "daterange", "time", "cardinput", "signature", "mention", "wizard"],
   },
   {
     id: "navigation",
@@ -112,8 +112,8 @@ const CATEGORIES = [
   {
     id: "effects",
     name: "Media, Effects & Micro-FX",
-    description: "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, and TOTP.",
-    ids: ["progress", "confetti", "countdown", "reactions", "compare", "cropper", "gradient", "scrubber", "totp"],
+    description: "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, audio playback, and TOTP.",
+    ids: ["progress", "confetti", "countdown", "reactions", "compare", "cropper", "gradient", "scrubber", "totp", "audio"],
   },
 ];
 
@@ -190,6 +190,13 @@ const registry = {
 };
 
 fs.writeFileSync(path.join(SRC_DATA, "registry.json"), JSON.stringify(registry, null, 2), "utf8");
+// A tiny generated copy of the headline counts keeps UI copy, metadata, and the CLI-in-UI in sync
+// with the registry without shipping the full component manifest to every client component.
+fs.writeFileSync(
+  path.join(SRC_DATA, "counts.json"),
+  JSON.stringify({ components: components.length, categories: CATEGORIES.length }, null, 2) + "\n",
+  "utf8"
+);
 fs.writeFileSync(
   path.join(PUBLIC_REG, "index.json"),
   JSON.stringify(

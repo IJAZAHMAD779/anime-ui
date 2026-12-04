@@ -1,5 +1,6 @@
 import { CodeBlock } from "@/components/CodeBlock";
 
+import counts from "@/data/counts.json";
 export const metadata = {
   title: "Installation & CLI — Anime UI",
   description:
@@ -35,7 +36,7 @@ export default function InstallationPage() {
           language="bash"
         />
         <p className="text-xs text-[var(--mute)]">
-          Requires Node.js 18 or newer. <code>list</code> prints all 100
+          Requires Node.js 18 or newer. <code>list</code> prints all {counts.components}
           components grouped by category.
         </p>
       </section>

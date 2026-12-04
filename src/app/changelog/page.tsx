@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import counts from "@/data/counts.json";
 import { DocsSidebar } from "@/components/DocsSidebar";
 
 export const metadata: Metadata = {
@@ -77,7 +78,7 @@ export default function ChangelogPage() {
             href="/components"
             className="text-sm font-medium text-[var(--acc)] hover:underline"
           >
-            Browse all 100 components
+            Browse all {counts.components} components
           </Link>
         </div>
       </main>

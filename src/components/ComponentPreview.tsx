@@ -79,6 +79,13 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
       "crop",
       "scrub",
       "toggle",
+      "invalid",
+      "play",
+      "pause",
+      "timeupdate",
+      "seek",
+      "ended",
+      "error",
     ];
     for (const ev of events) root.addEventListener(ev, handleAny);
 

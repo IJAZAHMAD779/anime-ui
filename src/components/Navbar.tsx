@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Check, Menu, Moon, Search, Sun, X, Github } from "lucide-react";
+import counts from "@/data/counts.json";
 import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
 import { CommandSearch } from "./CommandSearch";
 import { AnimeLogo } from "./AnimeLogo";
@@ -220,7 +221,7 @@ export function Navbar() {
                 padding: "calc(8 * var(--u)) calc(16 * var(--u))",
               }}
             >
-              Browse 100
+              Browse {counts.components}
             </Link>
           </div>
         </header>

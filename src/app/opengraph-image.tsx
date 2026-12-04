@@ -1,6 +1,7 @@
+import counts from "@/data/counts.json";
 import { ImageResponse } from "next/og";
 
-export const alt = "Anime UI — 100 Zero-Dependency Spring-Physics Web Components";
+export const alt = `Anime UI — ${counts.components} Zero-Dependency Spring-Physics Web Components`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,7 +50,7 @@ export default function OpenGraphImage() {
               fontWeight: 600,
             }}
           >
-            100 Components
+            {counts.components} Components
           </span>
         </div>
 

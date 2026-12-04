@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight, Layers, FileText, Sparkles } from "lucide-react";
+import counts from "@/data/counts.json";
 import { getAllComponents, getCategories } from "@/lib/registry";
 
 const DOC_LINKS = [
@@ -109,7 +110,7 @@ export function CommandSearch({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 100 components, categories, or docs..."
+            placeholder={`Search ${counts.components} components, categories, or docs...`}
             className="w-full bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--mute)] outline-none"
           />
           <button

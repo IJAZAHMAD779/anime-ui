@@ -12,6 +12,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import counts from "@/data/counts.json";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -79,7 +80,7 @@ export const metadata: Metadata = {
     template: "%s — Anime UI",
   },
   description:
-    "100 zero-dependency Web Components powered by damped harmonic springs and a single shared 2D canvas effects engine. Created by Ijaz Ahmad.",
+    `${counts.components} zero-dependency Web Components powered by damped harmonic springs and a single shared 2D canvas effects engine. Created by Ijaz Ahmad.`,
   keywords: [
     "Anime UI",
     "Web Components",
@@ -97,13 +98,13 @@ export const metadata: Metadata = {
     siteName: "Anime UI",
     title: "Anime UI — Crafted for Motion",
     description:
-      "100 zero-dependency Web Components powered by damped harmonic springs and a single 2D canvas effects engine.",
+      `${counts.components} zero-dependency Web Components powered by damped harmonic springs and a single 2D canvas effects engine.`,
   },
   twitter: {
     card: "summary_large_image",
     title: "Anime UI — Crafted for Motion",
     description:
-      "100 zero-dependency Web Components powered by damped harmonic springs and a single 2D canvas effects engine.",
+      `${counts.components} zero-dependency Web Components powered by damped harmonic springs and a single 2D canvas effects engine.`,
   },
 };
 

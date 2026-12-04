@@ -543,7 +543,7 @@ const ITEMS = [
  attrs: 'Play/Pause + bar scrubber',
  events: 'toggle, scrub',
  },
- // 24 Rare & Specialized Components (100 total)
+ // 24 Rare & Specialized Components (102 total)
  {
  id: 'cropper', name: 'Image Cropper', tag: 'anime-cropper', cat: 'data', orig: false, pro: true,
  how: 'Drag the crop box and click Crop Frame for a slash +.',
@@ -711,6 +711,20 @@ const ITEMS = [
  html: '<anime-knob></anime-knob>',
  attrs: 'Vertical-drag studio dial',
  events: 'input, change (e.detail: value)',
+ },
+ {
+ id: 'wizard', name: 'Form Wizard', tag: 'anime-wizard', cat: 'forms', orig: false, wide: true,
+ how: 'Continue through each step; required fields are checked before the next panel.',
+ html: '<anime-wizard success="Brief saved to the render queue."><section data-label="Brief"><anime-input data-required name="title" label="Project title" placeholder="Project title — Neon alley, 12 cuts"></anime-input><anime-select data-required name="format" label="Format" placeholder="Pick a format"><option value="short">Short</option><option value="series">Series</option><option value="mv">Music video</option></anime-select></section><section data-label="Style"><anime-input data-required name="reference" label="Reference" placeholder="Reference — long take, rim light"></anime-input><anime-textarea name="notes" label="Notes" maxlength="120" placeholder="Timing notes, camera moves..."></anime-textarea></section><section data-label="Review"><p>One last look. Finishing locks the brief for the render queue.</p><anime-checkbox data-required name="confirm">I confirm this brief</anime-checkbox></section></anime-wizard>',
+ attrs: 'step (0-based), loading, disabled, next-label, finish-label, success, validate="off"; direct child <section data-label> panels with optional [data-required] fields',
+ events: 'change (step, label), invalid (step, fields), complete (values); methods next(), prev(), go(i), reset()',
+ },
+ {
+ id: 'audio', name: 'Audio Player', tag: 'anime-audio', cat: 'data', orig: false, wide: true,
+ how: 'Press play or scrub the seek bar; elapsed time, duration, and mute stay in sync.',
+ html: '<anime-audio src="/audio/spring-take.wav" title="Spring take 04"></anime-audio>',
+ attrs: 'src, title, volume (0–1), loop, muted, disabled',
+ events: 'play, pause, timeupdate, seek, ended, error (e.detail); methods play(), pause(), toggle(), seek(seconds)',
  },
 ];
 

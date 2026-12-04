@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LandingClient } from "@/components/LandingClient";
+import counts from "@/data/counts.json";
 import { getCategories } from "@/lib/registry";
 
 export default function HomePage() {
@@ -22,7 +23,7 @@ export default function HomePage() {
             href="/components"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111418] hover:text-[var(--acc)] transition-colors"
           >
-            View all 100
+            View all {counts.components}
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
