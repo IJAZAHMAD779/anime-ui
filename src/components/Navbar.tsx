@@ -292,12 +292,9 @@ export function Navbar() {
               >
                 Anime UI
               </span>
-              <span className="hidden sm:inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-mono text-[var(--mute)]">
-                100
-              </span>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
               {NAV_LINKS.map((link) => {
                 const active =
                   link.href === "/components"
@@ -324,10 +321,11 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
+              aria-label="Search components"
               className="inline-flex items-center gap-2 h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--mute)] hover:text-[var(--text)] hover:border-[var(--text)]/30 transition-colors cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Search components...</span>
+              <span className="hidden lg:inline">Search components...</span>
               <kbd className="hidden lg:inline-flex items-center gap-0.5 rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 text-[10px] font-mono">
                 ⌘K
               </kbd>
@@ -379,7 +377,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Open menu"
-              className="md:hidden grid h-9 w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] cursor-pointer"
+              className="lg:hidden grid h-9 w-9 place-items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] cursor-pointer"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -387,7 +385,7 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 space-y-3">
+          <div className="lg:hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 space-y-3">
             <nav className="grid gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => (
                 <Link

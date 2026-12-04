@@ -34,19 +34,20 @@ export default function ThemingPage() {
   return (
     <main className="flex-1 min-w-0 py-10 space-y-10 max-w-4xl">
         <header className="space-y-3 border-b border-[var(--border)] pb-8">
-          <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight leading-[1.12]">
             Theme Studio
           </h1>
-          <p className="text-base text-[var(--secondary)]">
-            Customize CSS custom properties live across all 100 components and the 2D canvas effects engine, then copy the generated tokens.
+          <p className="text-base text-[var(--secondary)] leading-relaxed">
+            Change the shared CSS variables used by every component, then copy
+            the generated block into your global stylesheet.
           </p>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/50 p-6 space-y-6">
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[var(--mute)]">
-                Color Preset
+              <label className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--mute)]">
+                Color preset
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {(Object.keys(THEME_PRESETS) as ThemePreset[]).map((key) => (
@@ -71,19 +72,20 @@ export default function ThemingPage() {
             </div>
 
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Surface Mode</span>
+              <span className="text-sm font-medium">Dark mode</span>
               <button
                 type="button"
                 onClick={() => setDark(!dark)}
-                className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-1.5 text-xs font-medium cursor-pointer"
+                aria-pressed={dark}
+                className="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-1.5 text-xs font-medium cursor-pointer"
               >
-                {dark ? "Dark Mode" : "Light Mode"}
+                {dark ? "On" : "Off"}
               </button>
             </div>
 
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="font-medium">Border Radius (--sk-r)</span>
+                <span className="font-medium">Corner radius (--sk-r)</span>
                 <span className="font-mono text-[var(--mute)]">{radius}px</span>
               </div>
               <input
@@ -98,7 +100,7 @@ export default function ThemingPage() {
 
             <div className="space-y-2">
               <div className="flex justify-between text-xs">
-                <span className="font-medium">Border Weight (--sk-bw)</span>
+                <span className="font-medium">Border width (--sk-bw)</span>
                 <span className="font-mono text-[var(--mute)]">{borderWidth}px</span>
               </div>
               <input
@@ -131,7 +133,7 @@ export default function ThemingPage() {
         </div>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-display font-semibold">Generated CSS Variables</h2>
+          <h2 className="text-lg font-display font-semibold">Generated CSS</h2>
           <CodeBlock code={cssOutput} language="css" />
         </section>
       </main>
