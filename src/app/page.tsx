@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LandingClient } from "@/components/LandingClient";
+import { Footer } from "@/components/Footer";
 import counts from "@/data/counts.json";
 import { getCategories } from "@/lib/registry";
 
@@ -51,6 +52,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <Footer />
     </LandingClient>
   );
 }
