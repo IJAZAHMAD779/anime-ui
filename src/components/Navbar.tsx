@@ -19,7 +19,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const { dark, setDark, preset, setPreset } = useTheme();
+  const { dark, setDark, preset, setPreset, customAccent } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -200,10 +200,10 @@ export function Navbar() {
                   type="button"
                   title={THEME_PRESETS[key].label}
                   aria-label={THEME_PRESETS[key].label}
-                  aria-pressed={preset === key}
+                  aria-pressed={!customAccent && preset === key}
                   onClick={() => setPreset(key)}
                   className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${
-                    preset === key
+                    !customAccent && preset === key
                       ? "ring-2 ring-[#111418] ring-offset-1 scale-110"
                       : "opacity-75 hover:opacity-100 hover:scale-110"
                   }`}
@@ -254,19 +254,19 @@ export function Navbar() {
                   <button
                     key={key}
                     type="button"
-                    aria-pressed={preset === key}
+                    aria-pressed={!customAccent && preset === key}
                     onClick={() => setPreset(key)}
                     className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#111418] hover:bg-black/5 focus-visible:bg-black/5 cursor-pointer"
                   >
                     <span
                       className={`h-4 w-4 shrink-0 rounded-full ${
-                        preset === key ? "ring-2 ring-[#111418] ring-offset-2" : ""
+                        !customAccent && preset === key ? "ring-2 ring-[#111418] ring-offset-2" : ""
                       }`}
                       style={{ background: THEME_PRESETS[key].swatch }}
                       aria-hidden="true"
                     />
                     <span>{THEME_PRESETS[key].label}</span>
-                    {preset === key && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
+                    {!customAccent && preset === key && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
                   </button>
                 ))}
               </div>
@@ -342,10 +342,10 @@ export function Navbar() {
                   type="button"
                   title={THEME_PRESETS[key].label}
                   aria-label={THEME_PRESETS[key].label}
-                  aria-pressed={preset === key}
+                  aria-pressed={!customAccent && preset === key}
                   onClick={() => setPreset(key)}
                   className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${
-                    preset === key
+                    !customAccent && preset === key
                       ? "ring-2 ring-[var(--text)] ring-offset-2 ring-offset-[var(--surface)] scale-110"
                       : "hover:scale-110 opacity-80 hover:opacity-100"
                   }`}

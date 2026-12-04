@@ -10,6 +10,7 @@
   --mute: #6b7280;
   --border: rgba(17, 20, 24, 0.1);
   --acc: #ff5512;
+  --acc-ink: #ffffff;
   --soft: #b8c7e0;
   --pri: #16191f;
   --panel-dark: #12151b;
@@ -56,7 +57,7 @@ html.dark {
   --text: #f3f2ff;
   --secondary: #b9b5db;
   --mute: #8883b0;
-  --border: rgba(184, 179, 255, 0.14);
+  --border: rgba(243, 242, 255, 0.13);
 
   --sk-card: #16142c;
   --sk-surf: #1e1b3a;
@@ -67,7 +68,7 @@ html.dark {
   --sk-pri-ink: #ffffff;
   --sk-acc-soft: color-mix(in srgb, var(--sk-acc) 20%, var(--sk-card));
   --sk-btn-line: var(--sk-soft);
-  --sk-alt-line: #8883b0;
+  --sk-alt-line: #a5a2b5;
   --sk-tick: #f3f2ff;
 }
 

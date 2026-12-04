@@ -8,7 +8,7 @@ import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
 
 export function LandingHeroWorkbench() {
   const ready = useAnimeComponents(["button", "toggle", "slider", "knob", "progress", "toast"]);
-  const { preset, setPreset } = useTheme();
+  const { preset, setPreset, customAccent } = useTheme();
   const [status, setStatus] = useState("Ready");
   const [engineActive, setEngineActive] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
@@ -98,7 +98,7 @@ export function LandingHeroWorkbench() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href="/components"
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[var(--acc)] text-white text-sm font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-[var(--acc)]/20"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[var(--acc)] text-[var(--acc-ink)] text-sm font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-[var(--acc)]/20"
             >
               Browse 100 Components
               <ArrowRight className="w-4 h-4" />
@@ -197,7 +197,7 @@ export function LandingHeroWorkbench() {
                     onClick={() => setPreset(key)}
                     title={THEME_PRESETS[key].label}
                     className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${
-                      preset === key ? "ring-2 ring-[var(--text)] ring-offset-2 scale-110" : "opacity-75 hover:opacity-100"
+                      !customAccent && preset === key ? "ring-2 ring-[var(--text)] ring-offset-2 scale-110" : "opacity-75 hover:opacity-100"
                     }`}
                     style={{ background: THEME_PRESETS[key].swatch }}
                   />
