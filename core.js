@@ -794,8 +794,8 @@ canvas.sakuga-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:
     });
   }
   // two lettering styles: hollow (white with an ink edge) and dotted (screentone letters)
-  const hollow = () => ({ col: "#ffffff", edge: "#1d1a4a" }),
-    dotted = () => ({ dots: true, edge: "#1d1a4a" });
+  const hollow = () => ({ col: "#ffffff", edge: P.line }),
+    dotted = () => ({ dots: true, edge: P.line });
 
   // ───────── for components ─────────
   const at = (el, fx = 0.5, fy = 0.5) => {

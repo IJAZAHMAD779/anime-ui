@@ -362,7 +362,7 @@ export function StudioFlipSection() {
             }}
           >
             <span
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-[var(--acc)] text-white font-semibold tabular-nums whitespace-nowrap max-[820px]:hidden"
+              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 bg-[var(--acc)] text-[var(--acc-ink)] font-semibold tabular-nums whitespace-nowrap max-[820px]:hidden"
               style={{
                 fontSize: "calc(11.5 * var(--u))",
                 padding: "calc(5 * var(--u)) calc(7 * var(--u))",

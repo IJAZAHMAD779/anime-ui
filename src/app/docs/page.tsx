@@ -65,7 +65,7 @@ export default function DocsPage() {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
         <Link
           href="/docs/installation"
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--acc)] px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--acc)] px-5 py-2.5 text-sm font-medium text-[var(--acc-ink)] hover:opacity-90 transition-opacity"
         >
           Installation guide
           <ArrowRight className="w-4 h-4" />
