@@ -1,3 +1,4 @@
+import counts from "@/data/counts.json";
 import Link from "next/link";
 import { ArrowLeft, Layers } from "lucide-react";
 import { AnimeLogo } from "@/components/AnimeLogo";
@@ -18,7 +19,7 @@ export default function NotFound() {
             Off the timeline
           </h1>
           <p className="text-sm text-[var(--secondary)] leading-relaxed">
-            The page or component you are looking for doesn&apos;t exist. Jump back to the homepage or explore all 100 components.
+            The page or component you are looking for doesn&apos;t exist. Jump back to the homepage or explore all {counts.components} components.
           </p>
         </div>
 
@@ -35,7 +36,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--acc)]/50 transition-colors"
           >
             <Layers className="w-4 h-4" />
-            Browse 100 Components
+            Browse {counts.components} Components
           </Link>
         </div>
       </div>

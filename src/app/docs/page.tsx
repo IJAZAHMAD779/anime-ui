@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import counts from "@/data/counts.json";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
   title: "Documentation — Anime UI",
   description:
-    "Install Anime UI, learn how the spring and canvas engine works, and browse all 100 components.",
+    `Install Anime UI, learn how the spring and canvas engine works, and browse all ${counts.components} components.`,
 };
 
 export default function DocsPage() {
@@ -20,7 +21,7 @@ export default function DocsPage() {
         </h1>
         <p className="text-base text-[var(--secondary)] leading-relaxed">
           Anime UI is an open-source set of{" "}
-          <strong>100 Shadow DOM custom elements</strong>. Components sit still
+          <strong>{counts.components} Shadow DOM custom elements</strong>. Components sit still
           until you interact with them; spring motion and canvas effects run
           only while something is moving.
         </p>
@@ -74,7 +75,7 @@ export default function DocsPage() {
           href="/components"
           className="text-sm font-medium text-[var(--secondary)] hover:text-[var(--acc)] transition-colors"
         >
-          Browse 100 components
+          Browse {counts.components} components
         </Link>
       </div>
     </main>

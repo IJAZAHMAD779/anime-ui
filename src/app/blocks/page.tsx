@@ -11,6 +11,7 @@ const BLOCK_ANCHORS = [
   { id: "settings", label: "Settings" },
   { id: "billing", label: "Billing" },
   { id: "upload", label: "Asset Upload" },
+  { id: "empty", label: "Empty State" },
 ];
 
 export default function BlocksPage() {
@@ -105,6 +106,22 @@ export default function BlocksPage() {
   <anime-button type="submit">Submit Shot</anime-button>
 </form>`;
 
+  const emptyCode = `<div class="empty-state">
+  <div class="empty-art" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="12" width="34" height="24" rx="4" />
+      <path d="M14 19h6M28 19h6M14 25h20M14 31h12" />
+    </svg>
+  </div>
+  <h2>No shots in this scene</h2>
+  <p>Drop a keyframe or start from a blank timeline. Nothing renders until you add the first shot.</p>
+  <div class="empty-actions">
+    <anime-button>Import keyframe</anime-button>
+    <a href="#upload">See upload block</a>
+  </div>
+  <p class="empty-tip">Tip: keep one clear action and one quiet escape hatch.</p>
+</div>`;
+
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 space-y-14">
       <header className="space-y-4 border-b border-[var(--border)] pb-8">
@@ -115,7 +132,7 @@ export default function BlocksPage() {
           Compositions
         </h1>
         <p className="text-[var(--secondary)] max-w-2xl">
-          Examples combining multiple components in auth flows, sidebar shells, analytics panels, checkout cards, and upload forms.
+          Examples combining multiple components in auth flows, sidebar shells, analytics panels, checkout cards, upload forms, and empty states.
         </p>
 
         <nav aria-label="Block sections" className="flex flex-wrap gap-2 pt-2">
@@ -376,6 +393,57 @@ export default function BlocksPage() {
             Combines <code>&lt;anime-file&gt;</code> dropzone, <code>&lt;anime-tags&gt;</code> chips, and <code>&lt;anime-textarea&gt;</code> with character limits.
           </p>
           <CodeBlock code={uploadCode} language="html" />
+        </div>
+      </section>
+
+      {/* 8. Empty State */}
+      <section id="empty" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-10 border-t border-[var(--border)]">
+        <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-dot-grid p-5 sm:p-8 flex justify-center overflow-x-auto">
+          {ready ? (
+            <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-7 sm:p-8 text-center shadow-xl">
+              <div className="mx-auto mb-5 grid h-20 w-20 place-items-center rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--surface)]/50 text-[var(--acc)]">
+                <svg
+                  viewBox="0 0 48 48"
+                  className="h-10 w-10"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="7" y="12" width="34" height="24" rx="4" />
+                  <path d="M14 19h6M28 19h6M14 25h20M14 31h12" />
+                </svg>
+              </div>
+              <h2 className="text-lg font-display font-bold">No shots in this scene</h2>
+              <p className="mx-auto mt-1.5 max-w-xs text-sm text-[var(--secondary)]">
+                Drop a keyframe or start from a blank timeline. Nothing renders until you add the first shot.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <anime-button>Import keyframe</anime-button>
+                <a
+                  href="#upload"
+                  className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--acc)]/60"
+                >
+                  See upload block
+                </a>
+              </div>
+              <p className="mt-4 text-xs text-[var(--mute)]">
+                Tip: keep one clear action and one quiet escape hatch.
+              </p>
+            </div>
+          ) : (
+            <div className="text-xs font-mono text-[var(--mute)]">Loading block...</div>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-xl font-display font-semibold">Empty State</h2>
+          <p className="text-sm text-[var(--secondary)]">
+            A zero-result panel for scenes, searches, and new workspaces. One primary <code>&lt;anime-button&gt;</code>, one quiet secondary link, and copy that explains what happens next.
+          </p>
+          <CodeBlock code={emptyCode} language="html" />
         </div>
       </section>
     </div>

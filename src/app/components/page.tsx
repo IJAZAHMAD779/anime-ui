@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import counts from "@/data/counts.json";
 import { getAllComponents, getCategories } from "@/lib/registry";
 
 export const metadata = {
-  title: "Components (100) — Anime UI",
+  title: `Components (${counts.components}) — Anime UI`,
   description:
-    "Browse all 100 zero-dependency Anime UI components organized into 9 categories.",
+    `Browse all ${counts.components} zero-dependency Anime UI components organized into ${counts.categories} categories.`,
 };
 
 export default function ComponentsIndexPage() {
@@ -16,7 +17,7 @@ export default function ComponentsIndexPage() {
     <main className="flex-1 min-w-0 py-10 space-y-12">
       <div className="space-y-3 border-b border-[var(--border)] pb-8">
         <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--acc)]">
-          100 components · 9 categories
+          {counts.components} components · {counts.categories} categories
         </p>
         <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight leading-[1.12]">
           Component Library
@@ -69,7 +70,7 @@ export default function ComponentsIndexPage() {
       <section className="space-y-4">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-xl font-display font-semibold">
-            All 100 Components
+            All {counts.components} Components
           </h2>
           <span className="font-mono text-xs text-[var(--mute)]">
             {components.length}

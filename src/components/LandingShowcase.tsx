@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Copy, Sparkles, Terminal, Zap } from "lucide-react";
+import counts from "@/data/counts.json";
 import { useAnimeComponents } from "./AnimeLoader";
 import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
 
@@ -83,7 +84,7 @@ export function LandingHeroWorkbench() {
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-mono text-[var(--acc)]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>100 Free Components · Zero Dependencies · MIT</span>
+            <span>{counts.components} Free Components · Zero Dependencies · MIT</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.04]">
@@ -92,7 +93,7 @@ export function LandingHeroWorkbench() {
           </h1>
 
           <p className="text-base sm:text-lg text-[var(--secondary)] max-w-xl leading-relaxed">
-            Calm and crisp at rest, alive on contact. 100 framework-agnostic Web Components powered by damped harmonic springs and a single shared 2D canvas effects engine.
+            Calm and crisp at rest, alive on contact. {counts.components} framework-agnostic Web Components powered by damped harmonic springs and a single shared 2D canvas effects engine.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -100,7 +101,7 @@ export function LandingHeroWorkbench() {
               href="/components"
               className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[var(--acc)] text-[var(--acc-ink)] text-sm font-semibold hover:opacity-90 transition-opacity shadow-lg shadow-[var(--acc)]/20"
             >
-              Browse 100 Components
+              Browse {counts.components} Components
               <ArrowRight className="w-4 h-4" />
             </Link>
 
@@ -260,7 +261,7 @@ export function LandingBentoShowcase() {
           href="/components"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--acc)] hover:underline shrink-0"
         >
-          View all 100 components
+          View all {counts.components} components
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import counts from "@/data/counts.json";
 import DoodleCrewFooter from "@/components/ui/doodle-footer";
 
 export function Footer() {
@@ -7,7 +8,7 @@ export function Footer() {
     <DoodleCrewFooter
       wordmark="ANIME UI"
       brand="Anime UI"
-      blurb="100 spring-physics web components on a shared 2D canvas."
+      blurb={`${counts.components} spring-physics web components on a shared 2D canvas.`}
       tagline="Quiet at rest, responsive on contact."
       palette={{
         background: "var(--bg)",
@@ -18,7 +19,7 @@ export function Footer() {
         {
           title: "Library",
           links: [
-            { label: "All 100 Components", href: "/components" },
+            { label: `All ${counts.components} Components`, href: "/components" },
             { label: "UI Blocks", href: "/blocks" },
             { label: "Theme Studio", href: "/docs/theming" },
             { label: "VFX Architecture", href: "/docs/architecture" },
@@ -58,7 +59,7 @@ export function Footer() {
           variant: "outline",
         },
         {
-          label: "Browse 100 Components",
+          label: `Browse ${counts.components} Components`,
           href: "/components",
           icon: "bolt",
           variant: "solid",

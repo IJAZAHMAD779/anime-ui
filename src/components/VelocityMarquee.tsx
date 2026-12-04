@@ -1,12 +1,13 @@
 "use client";
 
+import counts from "@/data/counts.json";
 const WORDMARKS = [
   { text: "HARMONIC", style: { fontFamily: "var(--font-archivo), sans-serif", textTransform: "uppercase" as const, letterSpacing: "-0.01em" } },
   { text: "SAKUGA FX", style: { fontFamily: "var(--font-unbounded), sans-serif", fontWeight: 700, letterSpacing: "0.02em" } },
   { text: "ZERO DEPS", style: { fontFamily: "var(--font-syncopate), sans-serif", fontWeight: 700, letterSpacing: "0.04em" } },
   { text: "CANVAS 2D", style: { fontFamily: "var(--font-michroma), sans-serif", letterSpacing: "0.06em" } },
   { text: "SHADOW DOM", style: { fontWeight: 300, letterSpacing: "0.14em" } },
-  { text: "100 Elements", style: { fontWeight: 600, letterSpacing: "-0.03em" } },
+  { text: `${counts.components} Elements`, style: { fontWeight: 600, letterSpacing: "-0.03em" } },
   { text: "INTERNALS", style: { fontFamily: "var(--font-unbounded), sans-serif", fontWeight: 700, letterSpacing: "0.02em" } },
   { text: "SPRING KIT", style: { fontFamily: "var(--font-archivo), sans-serif", textTransform: "uppercase" as const } },
 ];
@@ -32,7 +33,7 @@ export function VelocityMarquee() {
           color: "rgba(15, 20, 30, 0.55)",
         }}
       >
-        100 web components with spring physics &amp; canvas FX
+        {counts.components} web components with spring physics &amp; canvas FX
       </p>
 
       <div

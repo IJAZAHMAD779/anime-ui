@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Check, Copy } from "lucide-react";
+import counts from "@/data/counts.json";
 import { useAnimeComponents } from "./AnimeLoader";
 
 type MotionButton = HTMLElement & {
@@ -397,7 +398,7 @@ export function HeroStage({
               letterSpacing: "0.01em",
             }}
           >
-            Anime UI, 100 spring-driven web components{" "}
+            Anime UI, {counts.components} spring-driven web components{" "}
             <br className="hidden min-[821px]:block" />
             you can drop into any stack.
           </p>

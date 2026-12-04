@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "count": 100,
+  "count": 102,
   "categories": [
     {
       "id": "actions",
@@ -11,8 +11,8 @@
     {
       "id": "pickers",
       "name": "Pickers & Rich Forms",
-      "description": "Selects, comboboxes, OTP pins, date/time pickers, file dropzones, and signature pads.",
-      "count": 12
+      "description": "Selects, comboboxes, OTP pins, date/time pickers, multi-step wizards, file dropzones, and signature pads.",
+      "count": 13
     },
     {
       "id": "navigation",
@@ -53,8 +53,8 @@
     {
       "id": "effects",
       "name": "Media, Effects & Micro-FX",
-      "description": "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, and TOTP.",
-      "count": 9
+      "description": "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, audio playback, and TOTP.",
+      "count": 10
     }
   ],
   "components": [
@@ -857,6 +857,22 @@
       "category": "actions",
       "tier": "pro",
       "description": "Drag vertically (0–100); hitting 100 fires"
+    },
+    {
+      "slug": "wizard",
+      "name": "Form Wizard",
+      "tag": "anime-wizard",
+      "category": "pickers",
+      "tier": "extended",
+      "description": "Continue through each step; required fields are checked before the next panel"
+    },
+    {
+      "slug": "audio",
+      "name": "Audio Player",
+      "tag": "anime-audio",
+      "category": "effects",
+      "tier": "extended",
+      "description": "Press play or scrub the seek bar; elapsed time, duration, and mute stay in sync"
     }
   ]
 }
