@@ -131,17 +131,17 @@ Browse every component with live demos, attributes, events, and install commands
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/components.webp" alt="Anime UI component library" />
-      <sub><strong>Component library.</strong> Live previews, API tables, and copy-ready install commands.</sub>
+      <br /><sub><strong>Component library.</strong> Live previews, API tables, and copy-ready install commands.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/theming.webp" alt="Anime UI Theme Studio" />
-      <sub><strong>Theme Studio.</strong> Pick a preset or any accent, then copy the generated CSS variables.</sub>
+      <br /><sub><strong>Theme Studio.</strong> Pick a preset or any accent, then copy the generated CSS variables.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/button.webp" alt="Anime UI button component page" />
-      <sub><strong>One component at a time.</strong> Preview, code, events, accessibility notes, and bundle size.</sub>
+      <br /><sub><strong>One component at a time.</strong> Preview, code, events, accessibility notes, and bundle size.</sub>
     </td>
     <td width="50%" valign="top" align="center">
       <img src="docs/assets/mobile.webp" alt="Anime UI on a narrow mobile screen" width="300" />
