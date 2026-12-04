@@ -62,7 +62,7 @@ class SakugaCandlestick extends fx.Base {
     this.candles.forEach((k, i) => {
       const cx = (i + 0.5) * step, bull = k.c >= k.o;
       if (i === this.hover) {
-        g.fillStyle = 'var(--sk-surf, #f4f6fa)';
+        g.fillStyle = getComputedStyle(this).getPropertyValue('--sk-surf').trim() || '#f4f6fa';
         g.fillRect(i * step + 2, 0, step - 4, H);
       }
       g.strokeStyle = fx.P.ink; g.lineWidth = 2;
