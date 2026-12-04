@@ -11,7 +11,6 @@ import {
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import counts from "@/data/counts.json";
 
 const interTight = Inter_Tight({
@@ -119,7 +118,6 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar />
           <div className="flex-1">{children}</div>
-          <Footer />
         </ThemeProvider>
       </body>
     </html>
