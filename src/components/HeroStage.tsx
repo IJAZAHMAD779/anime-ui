@@ -380,21 +380,20 @@ export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
 
         {/* Bottom-Right Subtitle + CTA + Live Preview */}
         <div
-          className="flex flex-col items-start"
+          className="flex flex-col items-start min-[1024px]:ml-auto min-[1024px]:w-full min-[1024px]:max-w-[600px]"
           style={{ paddingBottom: "calc(10 * var(--u))" }}
         >
           <p
             ref={subRef}
-            className="m-0 text-[#111418] max-[820px]:!text-[16px] max-[820px]:!mt-[16px]"
+            className="m-0 text-[#111418] min-[1024px]:[text-wrap:balance] max-[820px]:!text-[16px] max-[820px]:!mt-[16px]"
             style={{
               fontSize: "clamp(16px, calc(23.5 * var(--u)), 23.5px)",
               lineHeight: 1.15,
               letterSpacing: "0.01em",
             }}
           >
-            Anime UI, {counts.components} spring-driven web components{" "}
-            <br className="hidden min-[821px]:block" />
-            you can drop into any stack.
+            Anime UI, {counts.components} spring-driven web components you can
+            drop into any stack.
           </p>
 
           <div
@@ -402,7 +401,7 @@ export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
             className="pointer-events-auto flex w-full flex-col items-start gap-5 max-[820px]:!mt-[18px]"
             style={{ marginTop: "calc(22 * var(--u))" }}
           >
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 min-[1024px]:w-full min-[1024px]:justify-between">
               <Link
                 href="/components"
                 className="inline-flex items-center justify-center bg-[#16191f] text-white font-medium hover:bg-[#2b3140] hover:scale-105 transition-all duration-300 max-[820px]:!h-[44px] max-[820px]:!px-[24px] max-[820px]:!text-[15px] max-[820px]:!rounded-[12px]"
@@ -443,7 +442,7 @@ export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
 
             <div
               ref={previewCardRef}
-              className="hero-preview pointer-events-auto w-full max-w-md rounded-2xl border border-[#111418]/12 bg-white/80 p-4 text-left shadow-[0_14px_34px_rgba(20,30,60,0.08)] backdrop-blur-sm"
+              className="hero-preview pointer-events-auto w-full max-w-md min-[1024px]:max-w-none rounded-2xl border border-[#111418]/12 bg-white/80 p-4 text-left shadow-[0_14px_34px_rgba(20,30,60,0.08)] backdrop-blur-sm"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#111418]/55">
@@ -469,11 +468,14 @@ export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
                 {previewReady ? (
                   <>
                     <anime-button ref={previewButtonRef}>Try it</anime-button>
-                    <anime-slider
-                      ref={previewSliderRef}
-                      value="45"
-                      label="Energy"
-                    />
+                    <div className="contents min-[1024px]:block min-[1024px]:min-w-0 min-[1024px]:flex-1">
+                      <anime-slider
+                        ref={previewSliderRef}
+                        className="min-[1024px]:w-full"
+                        value="45"
+                        label="Energy"
+                      />
+                    </div>
                   </>
                 ) : previewError ? (
                   <button
