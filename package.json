@@ -7,7 +7,9 @@
     "build:registry": "node scripts/build-registry.mjs",
     "build": "node scripts/build-registry.mjs && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cli:pack": "npm pack ./packages/cli --pack-destination ./packages/cli",
+    "test:cli": "node scripts/cli-smoke.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

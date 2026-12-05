@@ -273,7 +273,7 @@ export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
   }, [previewReady]);
 
   async function copyCli() {
-    const command = "npx anime-ui init";
+    const command = "npx --yes anime-ui-kit init";
     let copied = false;
 
     try {
@@ -431,7 +431,7 @@ export function HeroStage({ enterSignal }: { enterSignal: boolean }) {
                 }}
               >
                 <span aria-live="polite">
-                  {copiedCli ? "Copied" : "npx anime-ui init"}
+                  {copiedCli ? "Copied" : "npx --yes anime-ui-kit init"}
                 </span>
                 {copiedCli ? (
                   <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />

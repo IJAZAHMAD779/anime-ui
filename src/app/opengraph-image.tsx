@@ -64,7 +64,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "22px", color: "#6b7280" }}>
-          <span>npx anime-ui init</span>
+          <span>npx --yes anime-ui-kit init</span>
           <span>by Ijaz Ahmad · ijazahmad.dev</span>
         </div>
       </div>

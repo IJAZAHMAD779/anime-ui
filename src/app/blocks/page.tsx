@@ -89,7 +89,7 @@ export default function BlocksPage() {
   <anime-chart></anime-chart>
 </div>`;
 
-  const settingsCode = `npx anime-ui add toggle select slider rating button`;
+  const settingsCode = `npx --yes anime-ui-kit add toggle select slider rating button`;
 
   const billingCode = `<form class="anime-checkout">
   <anime-radio label="Billing Cycle">

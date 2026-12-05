@@ -4,7 +4,7 @@ import counts from "@/data/counts.json";
 export const metadata = {
   title: "Installation & CLI",
   description:
-    "Install Anime UI with the npx anime-ui CLI, load it in Next.js / React, or use plain script tags.",
+    "Install Anime UI with the npx --yes anime-ui-kit CLI, load it in Next.js / React, or use plain script tags.",
 };
 
 export default function InstallationPage() {
@@ -32,12 +32,21 @@ export default function InstallationPage() {
           scripts by name:
         </p>
         <CodeBlock
-          code={`npx anime-ui init\nnpx anime-ui add button slider kanban command\nnpx anime-ui list`}
+          code={`npx --yes anime-ui-kit init\nnpx --yes anime-ui-kit add button slider kanban command\nnpx --yes anime-ui-kit list`}
           language="bash"
         />
         <p className="text-xs text-[var(--mute)]">
-          Requires Node.js 18 or newer. <code>list</code> prints all {counts.components}
-          components grouped by category.
+          Requires Node.js 18 or newer. The package is{" "}
+          <code>anime-ui-kit</code>; the old <code>npx anime-ui</code> command
+          resolves to an unrelated npm package. <code>list</code> prints all{" "}
+          {counts.components} components grouped by category.
+        </p>
+        <p className="text-xs text-[var(--mute)]">
+          The registry is bundled into the npm package, so <code>init</code>,{" "}
+          <code>add</code>, and <code>list</code> do not need network access
+          after installation. The examples include <code>--yes</code>, which
+          skips npm&apos;s install prompt in CI and coding agents; omit it for
+          an interactive shell.
         </p>
       </section>
 
