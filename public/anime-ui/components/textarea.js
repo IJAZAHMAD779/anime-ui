@@ -8,7 +8,7 @@ class SakugaTextarea extends fx.Base {
   static formAssociated = true;
   static observedAttributes = ['disabled', 'placeholder', 'value', 'maxlength', 'rows'];
   static css = `
-    :host { width: var(--sk-textarea-width, 100%); max-width: 340px; }
+    :host { width: var(--sk-textarea-width, 340px); max-width: 100%; }
     .box { position: relative; }
     textarea { width: 100%; min-height: 92px; padding: 12px 14px 26px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font: 500 14.5px/1.45 inherit; box-shadow: var(--sk-sh); resize: vertical; will-change: transform; }
     textarea::placeholder { color: var(--sk-dim); }

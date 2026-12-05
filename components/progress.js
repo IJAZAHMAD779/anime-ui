@@ -104,7 +104,7 @@ class SakugaProgress extends fx.Base {
         sfx('don', b.x - 26, top - 62, { size: 170, rot: -0.12, life: 1.05 }); }
       this.tag.x = 1.5; this.emit('anime:done');
     } else if (demo && this.doneAt && this.t - this.doneAt > 3.6) this.reset();
-    const n = this.doneAt ? 100 : Math.floor(p * 100), key = this.doneAt ? (this.getAttribute('done-label') || 'Complete ✓') : n + '%';
+    const n = this.doneAt ? 100 : Math.floor(p * 100), key = this.doneAt ? (this.getAttribute('done-label') || 'Complete') : n + '%';
     if (key !== this.lastPct) { this.lastPct = key; this.pct.textContent = key; if (n % 5 === 0 && !this.doneAt) this.tag.x = 1.1; }
     this.pct.style.transform = `skewX(-12deg) scale(${this.tag.step(dt)})`;
     this.box.style.setProperty('--v', p); this.box.setAttribute('aria-valuenow', n);

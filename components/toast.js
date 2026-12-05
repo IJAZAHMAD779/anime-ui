@@ -6,19 +6,20 @@
 // the toast is hidden; position it yourself (for example position: fixed; bottom: 24px; left: 24px).
 (() => {
 function component(fx) {
-const { Spring, rnd, at, esc, lines, puff, shards, ticks, sfx, wob, dotted } = fx;
+const { Spring, rnd, at, esc, icon, lines, puff, shards, ticks, sfx, wob, dotted } = fx;
 
 class SakugaToast extends fx.Base {
   static css = `
-    :host { width: 236px; height: 56px; }
-    .toast { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px; width: 236px; padding: 12px 14px; border: var(--sk-bw) solid var(--sk-ink); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); font-weight: 700; font-size: 15px; white-space: nowrap; visibility: hidden; will-change: transform; }
+    :host { width: 288px; max-width: calc(100vw - 32px); height: 56px; }
+    .toast { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px; width: 288px; max-width: calc(100vw - 32px); padding: 12px 14px; border: var(--sk-bw) solid var(--sk-ink); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); font-weight: 700; font-size: 15px; white-space: nowrap; visibility: hidden; will-change: transform; }
     .toast.on { visibility: visible; }
     .ic { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sk-pri); border: 2.4px solid var(--sk-ink); }
     .ic svg { width: 15px; height: 15px; fill: none; stroke: var(--sk-on-pri); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
     .msg { overflow: hidden; text-overflow: ellipsis; }
+    .x .sk-ico { width: 13px; height: 13px; display: block; }
     .x { margin-left: auto; flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; font-weight: 900; font-size: 15px; cursor: pointer; }`;
   get open() { return this.state > 0 && this.state < 3; }
-  render() { return `<div class="toast" part="toast"><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 10.5l4.5 4.5 8.5-10"/></svg></span><span class="msg" role="status"></span><button class="x" type="button" part="close" aria-label="Dismiss">✕</button></div>`; }
+  render() { return `<div class="toast" part="toast"><span class="ic" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3.5 10.5l4.5 4.5 8.5-10"/></svg></span><span class="msg" role="status"></span><button class="x" type="button" part="close" aria-label="Dismiss">${icon('close', 13)}</button></div>`; }
   setup() {
     this.toast = this.$('.toast'); this.msg = this.$('.msg'); this.sx = new Spring(-280, 280, 18); this.ss = new Spring(1, 420, 26); this.state = 0; this.at0 = 0; this.t = 0;
     this.$('.x').addEventListener('click', () => this.hide());

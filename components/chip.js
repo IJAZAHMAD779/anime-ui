@@ -1,7 +1,7 @@
 // Sakuga Chip: a toggleable filter pill that squashes, slides in a check, and fires ticks & .
 (() => {
 function component(fx) {
-const { at, esc, squashy, ticks, puff, sfx, hollow } = fx;
+const { at, esc, icon, squashy, ticks, puff, sfx, hollow } = fx;
 
 class SakugaChip extends fx.Base {
   static observedAttributes = ['selected'];
@@ -9,6 +9,7 @@ class SakugaChip extends fx.Base {
     .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 999px; background: var(--sk-card); color: var(--sk-ink); font: 700 13.5px/1.1 inherit; box-shadow: 3px 4px 0 var(--sk-soft); cursor: pointer; will-change: transform; }
     .chip[aria-pressed="true"] { background: var(--sk-ink); color: #fff; box-shadow: 3px 4px 0 var(--sk-acc); }
     .chk { display: none; font-weight: 900; color: var(--sk-acc); }
+    .chk .sk-ico { width: 12px; height: 12px; display: block; }
     .chip[aria-pressed="true"] .chk { display: inline; }`;
 
   get selected() { return this.hasAttribute('selected'); }
@@ -16,7 +17,7 @@ class SakugaChip extends fx.Base {
 
   render() {
     return `<button class="chip" type="button" aria-pressed="${this.selected}">
-      <span class="chk" aria-hidden="true">✓</span>
+      <span class="chk" aria-hidden="true">${icon('check', 12)}</span>
       <span><slot>Filter</slot></span>
     </button>`;
   }

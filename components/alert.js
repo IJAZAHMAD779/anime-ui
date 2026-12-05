@@ -1,7 +1,7 @@
 // Sakuga Alert: a dismissible banner callout (info, success, warning, danger) that pops in and dismisses with puffs & .
 (() => {
 function component(fx) {
-const { later, at, esc, Spring, puff, ticks, kira, sfx, hollow } = fx;
+const { later, at, esc, icon, Spring, puff, ticks, kira, sfx, hollow } = fx;
 
 class SakugaAlert extends fx.Base {
   static observedAttributes = ['tone', 'title', 'dismissible'];
@@ -20,13 +20,13 @@ class SakugaAlert extends fx.Base {
 
   render() {
     const tone = this.getAttribute('tone') || 'info';
-    const icon = { info: 'i', success: '✓', warning: '!', danger: '×' }[tone] || 'i';
+    const glyph = { info: 'i', success: icon('check', 14), warning: '!', danger: icon('close', 13) }[tone] || 'i';
     const title = esc(this.getAttribute('title') || 'Notice');
     const dismiss = this.hasAttribute('dismissible');
     return `<div class="box" role="alert" data-tone="${esc(tone)}">
-      <div class="badge" aria-hidden="true">${icon}</div>
+      <div class="badge" aria-hidden="true">${glyph}</div>
       <div class="txt"><p class="ttl">${title}</p><p class="msg"><slot>All systems nominal.</slot></p></div>
-      ${dismiss ? '<button class="x" type="button" aria-label="Dismiss">&times;</button>' : ''}
+      ${dismiss ? `<button class="x" type="button" aria-label="Dismiss">${icon('close', 12)}</button>` : ''}
     </div>`;
   }
 

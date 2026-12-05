@@ -1,7 +1,7 @@
-// Sakuga Date: a date picker with a manga-ink calendar popup that springs open with puffs & , and picks a day with wedges & .
+// Sakuga Date: a date picker with a real calendar icon, a manga-ink popup that springs open with puffs, and a wedge/pon on pick.
 (() => {
 function component(fx) {
-const { later, at, esc, squashy, Spring, puff, ticks, sfx, hollow } = fx;
+const { later, at, esc, icon, squashy, Spring, puff, ticks, sfx, hollow } = fx;
 
 class SakugaDate extends fx.Base {
   static delegates = true;
@@ -12,10 +12,13 @@ class SakugaDate extends fx.Base {
     .wrap { position: relative; width: 100%; }
     .trig { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font-weight: 700; box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }
     .trig:disabled { opacity: .45; cursor: not-allowed; }
-    .pop { position: absolute; left: 0; top: calc(100% + 8px); width: 264px; padding: 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 16px; background: var(--sk-card); box-shadow: var(--sk-sh); z-index: 60; display: none; transform-origin: top left; }
+    .trig .sk-ico { flex: none; opacity: .72; }
+    .trig:focus-visible { outline: 2.5px solid var(--sk-acc); outline-offset: 3px; }
+    .pop { position: absolute; left: 0; top: calc(100% + 8px); width: min(264px, calc(100vw - 32px)); padding: 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 16px; background: var(--sk-card); box-shadow: var(--sk-sh); z-index: 60; display: none; transform-origin: top left; }
     .pop.vis { display: block; }
     .hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font: italic 800 14.5px/1.1 "Avenir Next", "Nunito", system-ui, sans-serif; }
-    .nav { width: 28px; height: 28px; border: 2px solid var(--sk-ink); border-radius: 8px; background: transparent; font-weight: 800; cursor: pointer; }
+    .nav { width: 28px; height: 28px; border: 2px solid var(--sk-ink); border-radius: 8px; background: transparent; cursor: pointer; display: grid; place-items: center; padding: 0; }
+    .nav .sk-ico { width: 15px; height: 15px; }
     .nav:hover { background: var(--sk-surf, #f4f6fa); }
     .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
     .dow span { font-size: 11px; font-weight: 800; color: var(--sk-dim); padding: 2px 0; }
@@ -37,13 +40,13 @@ class SakugaDate extends fx.Base {
     return `<div class="wrap">
       <button class="trig" type="button" aria-label="${label}" aria-expanded="false">
         <span class="txt">${esc(this._val)}</span>
-        <span aria-hidden="true">&#128197;</span>
+        ${icon('calendar', 18)}
       </button>
       <div class="pop" role="dialog" aria-label="Calendar">
         <div class="hd">
-          <button class="nav prev" type="button" aria-label="Previous month">&lsaquo;</button>
+          <button class="nav prev" type="button" aria-label="Previous month">${icon('chevronLeft', 15)}</button>
           <span class="mtitle"></span>
-          <button class="nav next" type="button" aria-label="Next month">&rsaquo;</button>
+          <button class="nav next" type="button" aria-label="Next month">${icon('chevronRight', 15)}</button>
         </div>
         <div class="dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
         <div class="days"></div>

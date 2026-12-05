@@ -17,7 +17,7 @@ const ITEMS = [
  },
  {
  id: 'toggle', name: 'Toggle', tag: 'anime-toggle', cat: 'forms', orig: true,
- how: 'Flip it, then flip it back (43 painted smear frames).',
+ how: 'Flip it: 43 painted smear frames, tinted live to the current accent.',
  html: '<anime-toggle label="Notifications"></anime-toggle>',
  attrs: 'checked, disabled, label, name, value',
  events: 'change (read el.checked)',
@@ -110,9 +110,9 @@ const ITEMS = [
  },
  {
  id: 'otp', name: 'OTP / PIN Input', tag: 'anime-otp', cat: 'forms', orig: false,
- how: 'Enter 4 digits to trigger an impact burst + ',
- html: '<anime-otp length="4" label="PIN Code"></anime-otp>',
- attrs: 'length (default 4), label, name, disabled',
+ how: 'Enter 4 digits to trigger an impact burst.',
+ html: '<anime-otp length="4" label="PIN Code" value="2468"></anime-otp>',
+ attrs: 'length (default 4), label, name, value, disabled',
  events: 'input, complete, change (e.detail: value)',
  },
  {
@@ -173,8 +173,8 @@ const ITEMS = [
  },
  {
  id: 'modal', name: 'Modal Dialog', tag: 'anime-modal', cat: 'overlay', orig: false,
- how: 'Launch the dialog for an impact burst behind it + ',
- html: '<div class="inline-stack"><anime-button variant="secondary" data-demo="open-modal">Open Modal</anime-button><anime-modal title="Anime Dialog"><p>This modal springs in with corner puffs and an impact burst behind the frame. Press Escape or × to close.</p></anime-modal></div>',
+ how: 'Launch the dialog for a spring entrance with corner puffs and glints.',
+ html: '<div class="inline-stack"><anime-button variant="secondary" data-demo="open-modal">Open Modal</anime-button><anime-modal title="Anime Dialog"><p>This dialog springs in with corner puffs and glints. Press Escape or use the close button to dismiss it.</p></anime-modal></div>',
  attrs: 'open, title',
  events: 'open, close; methods el.show(), el.hide()',
  },
@@ -201,7 +201,7 @@ const ITEMS = [
  },
  {
  id: 'spinner', name: 'Spinner', tag: 'anime-spinner', cat: 'overlay', orig: false,
- how: 'Click the charging ring to fire a burst + ',
+ how: 'Click the charging ring to fire a burst.',
  html: '<anime-spinner label="Click ring to burst"></anime-spinner>',
  attrs: 'label',
  events: 'burst; method el.complete',
@@ -264,14 +264,14 @@ const ITEMS = [
  },
  {
  id: 'date', name: 'Date Picker', tag: 'anime-date', cat: 'forms', orig: false,
- how: 'Open the calendar and pick a day for wedges.',
+ how: 'Open the calendar, step months, and pick a day for wedges.',
  html: '<anime-date label="Release Date"></anime-date>',
  attrs: 'value (YYYY-MM-DD), label, name, disabled',
  events: 'change (e.detail: value)',
  },
  {
  id: 'time', name: 'Time Picker', tag: 'anime-time', cat: 'forms', orig: false,
- how: 'Step hours/minutes to pop digits; toggle AM/PM for.',
+ how: 'Step hours and single minutes to pop digits; toggle AM/PM.',
  html: '<anime-time label="Air Time"></anime-time>',
  attrs: 'label, name',
  events: 'change (e.detail: value)',
@@ -285,14 +285,14 @@ const ITEMS = [
  },
  {
  id: 'range', name: 'Dual Range Slider', tag: 'anime-range', cat: 'forms', orig: false,
- how: 'Drag min and max handles; release for puffs & ticks.',
+ how: 'Drag either handle: both stretch, bubble their value, and kick up cloud on release.',
  html: '<anime-range low="20" high="75"></anime-range>',
  attrs: 'low, high, name',
  events: 'input, change (e.detail: low, high)',
  },
  {
  id: 'password', name: 'Password Field', tag: 'anime-password', cat: 'forms', orig: false,
- how: 'Type for dust & strength bar; toggle eye for a slash.',
+ how: 'Type for dust and a strength bar; the eye icon reveals or masks the value.',
  html: '<anime-password placeholder="Secret key..."></anime-password>',
  attrs: 'placeholder, name',
  events: 'input (e.detail: value)',
@@ -313,7 +313,7 @@ const ITEMS = [
  },
  {
  id: 'sidebar', name: 'Sidebar Rail', tag: 'anime-sidebar', cat: 'nav', orig: false,
- how: 'Click ⇄ to collapse/expand with speed lines.',
+ how: 'Collapse or expand the rail; icons, labels, and active state adapt.',
  html: '<anime-sidebar></anime-sidebar>',
  attrs: 'Collapsible navigation rail',
  events: 'toggle (e.detail: collapsed), select (item)',
@@ -390,16 +390,16 @@ const ITEMS = [
  },
  {
  id: 'meter', name: 'Power Meter', tag: 'anime-meter', cat: 'data', orig: false,
- how: 'Click bars to set level; level 8 fires a burst + ',
+ how: 'Click bars to set level; level 8 fires a burst.',
  html: '<anime-meter value="5"></anime-meter>',
  attrs: 'value (1..8)',
  events: 'change (e.detail: value)',
  },
  {
  id: 'lightbox', name: 'Media Lightbox', tag: 'anime-lightbox', cat: 'data', orig: false,
- how: 'Click the preview to spring open a framed lightbox + ',
- html: '<anime-lightbox title="Key Animation #01"></anime-lightbox>',
- attrs: 'title',
+ how: 'Click the preview to spring open a framed lightbox.',
+ html: '<anime-lightbox title="Animator Girl" src="/images/anime/animator-girl.webp"></anime-lightbox>',
+ attrs: 'title, src',
  events: 'Opens modal lightbox; Escape closes',
  },
  // 20 Enterprise & Pro Components
@@ -440,7 +440,7 @@ const ITEMS = [
  },
  {
  id: 'daterange', name: 'Date Range Picker', tag: 'anime-daterange', cat: 'forms', orig: false, pro: true,
- how: 'Pick start and end dates to sweep the range & pop.',
+ how: 'Pick start and end dates to sweep the range and lock it.',
  html: '<anime-daterange></anime-daterange>',
  attrs: 'name; form-associated',
  events: 'change (e.detail: start, end)',
@@ -475,21 +475,21 @@ const ITEMS = [
  },
  {
  id: 'chart', name: 'Area Chart', tag: 'anime-chart', cat: 'data', orig: false, pro: true, wide: true,
- how: 'Hover for crosshair readout; click any point for kira.',
+ how: 'Draw-in reveal, gradient fill, grid labels, and a keyboard crosshair.',
  html: '<anime-chart></anime-chart>',
  attrs: 'Canvas-drawn area chart',
  events: 'select (e.detail: index, value)',
  },
  {
  id: 'candlestick', name: 'Candlestick Chart', tag: 'anime-candlestick', cat: 'data', orig: false, pro: true, wide: true,
- how: 'Hover candles for OHLC data; click to fire kira.',
+ how: 'Crisp DPR candles, distinct bull/bear bodies, price grid, and hover OHLC.',
  html: '<anime-candlestick></anime-candlestick>',
  attrs: 'Financial OHLC canvas chart',
  events: 'select (candle OHLC)',
  },
  {
  id: 'gauge', name: 'Radial Gauge', tag: 'anime-gauge', cat: 'data', orig: false, pro: true,
- how: 'Click presets; hitting MAX! (98%) fires a burst + ',
+ how: 'Click presets; hitting MAX! (98%) fires a burst.',
  html: '<anime-gauge></anime-gauge>',
  attrs: 'Spring-driven SVG needle',
  events: 'change (e.detail: value)',
@@ -531,7 +531,7 @@ const ITEMS = [
  },
  {
  id: 'terminal', name: 'CLI Terminal', tag: 'anime-terminal', cat: 'overlay', orig: false, pro: true, wide: true,
- how: 'Type "anime" or "help" and press Enter for a burst + ',
+ how: 'Type "anime" or "help" and press Enter for a burst.',
  html: '<anime-terminal></anime-terminal>',
  attrs: 'Interactive command emulator',
  events: 'command (e.detail: command)',
@@ -546,16 +546,16 @@ const ITEMS = [
  // 24 Rare & Specialized Components (102 total)
  {
  id: 'cropper', name: 'Image Cropper', tag: 'anime-cropper', cat: 'data', orig: false, pro: true,
- how: 'Drag the crop box and click Crop Frame for a slash +.',
- html: '<anime-cropper></anime-cropper>',
- attrs: 'Draggable crop region',
+ how: 'Move the box or pull any of eight handles; lock a ratio and crop.',
+ html: '<anime-cropper src="/images/anime/animator-girl.webp"></anime-cropper>',
+ attrs: 'src, crop region with 8 resize handles',
  events: 'crop (e.detail: x, y, w, h)',
  },
  {
  id: 'gradient', name: 'Gradient Picker', tag: 'anime-gradient', cat: 'forms', orig: false, pro: true,
- how: 'Adjust angle or switch presets; Copy CSS for kira.',
+ how: 'Add or remove stops, edit hex and position, turn the angle dial, copy CSS.',
  html: '<anime-gradient></anime-gradient>',
- attrs: 'Angle slider + stop presets',
+ attrs: 'Multi-stop gradient, hex editing, angle dial, presets',
  events: 'copy (e.detail: css)',
  },
  {
@@ -623,7 +623,7 @@ const ITEMS = [
  },
  {
  id: 'sankey', name: 'Sankey Diagram', tag: 'anime-sankey', cat: 'data', orig: false, pro: true, wide: true,
- how: 'Hover or click flow ribbons to highlight & fire.',
+ how: 'Proportioned ribbons with node and percent labels; hover to isolate a flow.',
  html: '<anime-sankey></anime-sankey>',
  attrs: 'SVG ribbon flow diagram',
  events: 'select (e.detail: flow)',
@@ -672,16 +672,16 @@ const ITEMS = [
  },
  {
  id: 'marquee', name: 'Infinite Marquee', tag: 'anime-marquee', cat: 'data', orig: false, pro: true, wide: true,
- how: 'Hover to pause ticker; click any badge for kira.',
+ how: 'The ticker eases to a slow coast on hover or focus, then eases back up.',
  html: '<anime-marquee></anime-marquee>',
- attrs: 'Pause-on-hover ticker',
+ attrs: 'Speed-attribute ticker with slow hover pause',
  events: 'select (e.detail: item)',
  },
  {
  id: 'spotlight', name: 'Spotlight Card', tag: 'anime-spotlight', cat: 'data', orig: false, pro: true,
- how: 'Move cursor across the dark card for a reactive radial light.',
+ how: 'Move the cursor to cast an accent spotlight over a hidden pattern.',
  html: '<anime-spotlight></anime-spotlight>',
- attrs: 'Pointer-tracking radial light',
+ attrs: 'Pointer-tracking accent spotlight and mask reveal',
  events: 'select',
  },
  {
@@ -693,10 +693,10 @@ const ITEMS = [
  },
  {
  id: 'reactions', name: 'Reaction Bar', tag: 'anime-reactions', cat: 'data', orig: false, pro: true,
- how: 'Toggle emoji reactions for kira glints, ticks.',
+ how: 'Toggle icon reactions for kira glints and ticks.',
  html: '<anime-reactions></anime-reactions>',
- attrs: 'Interactive emoji counters',
- events: 'change (e.detail: emoji, count, active)',
+ attrs: 'Interactive icon counters',
+ events: 'change (e.detail: reaction, count, active)',
  },
  {
  id: 'sortable', name: 'Sortable List', tag: 'anime-sortable', cat: 'nav', orig: false, pro: true,
@@ -721,9 +721,9 @@ const ITEMS = [
  },
  {
  id: 'audio', name: 'Audio Player', tag: 'anime-audio', cat: 'data', orig: false, wide: true,
- how: 'Press play or scrub the seek bar; elapsed time, duration, and mute stay in sync.',
+ how: 'Play over a waveform seek, adjust volume and speed, and keep time in sync.',
  html: '<anime-audio src="/audio/spring-take.wav" title="Spring take 04"></anime-audio>',
- attrs: 'src, title, volume (0–1), loop, muted, disabled',
+ attrs: 'src, title, volume (0–1), loop, muted, disabled; volume + rate controls',
  events: 'play, pause, timeupdate, seek, ended, error (e.detail); methods play(), pause(), toggle(), seek(seconds)',
  },
 ];

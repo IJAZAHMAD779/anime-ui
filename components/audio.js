@@ -1,6 +1,5 @@
-// Sakuga Audio: a compact audio player with a real <audio> engine, a spring-squash play button, a token-coloured
-// seek bar, mute, elapsed / duration readouts, and honest loading, error, and empty states. It uses the browser's
-// own media element, so streaming, seeking, keyboard support, and screen-reader time labels come for free.
+// Sakuga Audio: a compact audio player with a real <audio> engine, a waveform seek bar, a spring-squash play button,
+// mute + volume, playback rate, elapsed / duration readouts, and honest loading, error, and empty states.
 //
 // One file, no dependencies. Load it with a script tag and point src at any audio URL:
 //
@@ -26,7 +25,7 @@ class SakugaAudio extends fx.Base {
   static observedAttributes = ['src', 'title', 'disabled', 'loop', 'volume', 'muted'];
   static css = `
     :host { display: block; width: 100%; max-width: 430px; }
-    .ap { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); transition: border-color .18s ease; }
+    .ap { --pct: 0%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); transition: border-color .18s ease; }
     .ap[data-state="error"] { border-color: #e5484d; }
     .play { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 2.5px solid var(--sk-btn-line); border-radius: 50%; background: var(--sk-pri); color: var(--sk-on-pri); cursor: pointer; box-shadow: 3px 3px 0 var(--sk-soft); will-change: transform; }
     .play:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sk-soft); }
@@ -34,28 +33,43 @@ class SakugaAudio extends fx.Base {
     .play svg { width: 20px; height: 20px; overflow: visible; }
     .play .tri { fill: currentColor; }
     .play .bars { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
-    .mid { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; }
-    .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 800 13px/1.25 "Avenir Next", "Nunito", system-ui, sans-serif; color: var(--sk-ink); }
+    /* <svg> is a foreign element, so the HTML hidden attribute does not hide it for us. */
+    .play .tri[hidden], .play .bars[hidden] { display: none !important; }
+    .mid { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+    .titlerow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 800 13px/1.25 "Avenir Next", "Nunito", system-ui, sans-serif; color: var(--sk-ink); }
     .title.empty { font-style: normal; font-weight: 700; color: var(--sk-dim); }
-    .seek { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 0; padding: 0; background: transparent; cursor: pointer; }
+    .trackarea { position: relative; height: 27px; }
+    .wave { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; color: var(--sk-soft); pointer-events: none; }
+    .wave i { flex: 1 1 0; min-width: 1.5px; height: var(--h); border-radius: 2px; background: currentColor; opacity: .8; }
+    .wave.fill { color: var(--sk-acc); clip-path: inset(0 calc(100% - var(--pct)) 0 0); }
+    .wave.fill i { opacity: 1; }
+    .seek { position: absolute; inset: 0; -webkit-appearance: none; appearance: none; width: 100%; height: 100%; margin: 0; padding: 0; background: transparent; cursor: pointer; opacity: 0; }
     .seek:disabled { cursor: not-allowed; opacity: .5; }
-    .seek::-webkit-slider-runnable-track { height: 6px; border: 1.6px solid var(--sk-btn-line); border-radius: 99px; background: linear-gradient(to right, var(--sk-fill) 0 var(--pct, 0%), var(--sk-track) var(--pct, 0%) 100%); }
-    .seek::-moz-range-track { height: 6px; border: 1.6px solid var(--sk-btn-line); border-radius: 99px; background: var(--sk-track); }
-    .seek::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--sk-fill); }
-    .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -5px; border: 2.2px solid var(--sk-btn-line); border-radius: 50%; background: var(--sk-card); box-shadow: 1px 1px 0 var(--sk-soft); }
-    .seek::-moz-range-thumb { width: 12px; height: 12px; border: 2.2px solid var(--sk-btn-line); border-radius: 50%; background: var(--sk-card); }
-    .seek:focus-visible { outline: 2.5px solid var(--sk-acc); outline-offset: 2px; border-radius: 6px; }
+    .trackarea:focus-within { outline: 2.5px solid var(--sk-acc); outline-offset: 2px; border-radius: 5px; }
+    .trackarea::after { content: ""; position: absolute; top: 50%; left: var(--pct); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border: 2px solid var(--sk-btn-line); border-radius: 50%; background: var(--sk-card); pointer-events: none; box-shadow: 1px 1px 0 var(--sk-soft); }
+    .trackarea.playing::after { background: var(--sk-acc); }
+    .seek::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+    .seek::-moz-range-track { height: 100%; background: transparent; }
+    .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; background: transparent; border: 0; }
+    .seek::-moz-range-thumb { width: 22px; height: 22px; background: transparent; border: 0; }
     .times { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 700 10.5px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--sk-dim); letter-spacing: .02em; }
     .times .dur { text-align: right; }
+    .rate { flex: none; padding: 2px 5px; border: 1.5px solid var(--sk-btn-line); border-radius: 5px; background: var(--sk-surf); color: var(--sk-dim); font: 800 9px/1 -apple-system, "Segoe UI", system-ui, sans-serif; cursor: pointer; font-variant-numeric: tabular-nums; }
+    .rate:hover { color: var(--sk-ink); border-color: var(--sk-acc); }
+    .rate:focus-visible { outline: 2px solid var(--sk-acc); outline-offset: 1px; }
     .ap[data-state="error"] .times { color: #e5484d; }
-    .mute { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--sk-dim); cursor: pointer; }
+    .mute { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--sk-dim); cursor: pointer; }
     .mute:hover:not(:disabled) { background: var(--sk-surf); color: var(--sk-ink); }
     .mute:disabled { opacity: .4; cursor: not-allowed; }
-    .mute svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .mute svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .mute .slash { display: none; }
     .mute[aria-pressed="true"] .slash { display: block; }
+    .vol { flex: none; width: 48px; height: 22px; accent-color: var(--sk-acc); cursor: pointer; }
+    .vol:focus-visible { outline: 2px solid var(--sk-acc); outline-offset: 2px; border-radius: 4px; }
     .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    @media (max-width: 360px) { .ap { gap: 8px; padding: 9px 10px; } .mute { width: 34px; } }
+    @media (max-width: 460px) { .vol { display: none; } }
+    @media (max-width: 360px) { .ap { gap: 7px; padding: 9px 10px; } .play { width: 40px; height: 40px; } .mute { width: 30px; } .rate { display: none; } }
     @media (prefers-reduced-motion: reduce) { .ap, .play { transition: none; } }`;
 
   get src() { return this.getAttribute('src') || ''; }
@@ -71,16 +85,21 @@ class SakugaAudio extends fx.Base {
 
   render() {
     const title = (this.getAttribute('title') || '').trim();
+    const bars = Array.from({ length: 40 }, (_, i) => {
+      const h = 5 + Math.round(Math.abs(Math.sin(i * .72)) * 11 + Math.abs(Math.sin(i * .23 + 1)) * 6);
+      return `<i style="--h:${Math.min(23, h)}px"></i>`;
+    }).join('');
     return `<div class="ap" data-state="loading" role="group" aria-label="${esc(title ? `Audio player: ${title}` : 'Audio player')}">
       <button class="play" type="button" aria-label="Play"${this.disabled ? ' disabled' : ''}>
         <svg class="tri" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.4l9.2 5.6L7 15.6z"/></svg>
         <svg class="bars" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M7 4.5v11M13 4.5v11"/></svg>
       </button>
       <div class="mid">
-        <span class="title${title ? '' : ' empty'}">${esc(title || 'Audio')}</span>
-        <input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+        <div class="titlerow"><span class="title${title ? '' : ' empty'}">${esc(title || 'Audio')}</span><button class="rate" type="button" aria-label="Playback speed">1×</button></div>
+        <div class="trackarea"><span class="wave" aria-hidden="true">${bars}</span><span class="wave fill" aria-hidden="true">${bars}</span><input class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled></div>
         <div class="times"><span class="cur">0:00</span><span class="dur">--:--</span></div>
       </div>
+      <input class="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
       <button class="mute" type="button" aria-label="Mute" aria-pressed="false"${this.disabled ? ' disabled' : ''}>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7.5h3l4-3.5v12l-4-3.5H4z"/><path d="M14 7.5a3.5 3.5 0 010 5"/><path class="slash" d="M13 4l5 12"/></svg>
       </button>
@@ -99,12 +118,28 @@ class SakugaAudio extends fx.Base {
     this.muteBtn = this.$('.mute');
     this.statusEl = this.$('.status');
     this.titleEl = this.$('.title');
+    this.trackEl = this.$('.trackarea'); this.volEl = this.$('.vol'); this.rateBtn = this.$('.rate');
+    this.rates = [1, 1.25, 1.5, 2]; this._rate = 0;
     this.sp = new Spring(1, 520, 15);
     this._dur = 0;
     this.scrubbing = false;
 
     this.playBtn.addEventListener('click', () => this.toggle());
     this.muteBtn.addEventListener('click', () => this.toggleMute());
+    this.volEl.addEventListener('input', () => {
+      this.audio.volume = Number(this.volEl.value);
+      if (this.audio.volume > 0) this.audio.muted = false;
+      this.paintMute();
+    });
+    this.rateBtn.addEventListener('click', () => {
+      this._rate = (this._rate + 1) % this.rates.length;
+      const r = this.rates[this._rate];
+      this.audio.playbackRate = r;
+      this.rateBtn.textContent = `${r}×`;
+      this.announce(`Playback speed ${r} times`);
+      this.emit('ratechange', { rate: r });
+    });
+    this.audio.addEventListener('volumechange', () => { this.volEl.value = String(this.audio.volume); this.paintMute(); });
     this.seekEl.addEventListener('input', () => this.onSeekInput());
     this.seekEl.addEventListener('pointerdown', () => { this.scrubbing = true; });
     this.seekEl.addEventListener('pointerup', () => { this.scrubbing = false; });
@@ -124,6 +159,7 @@ class SakugaAudio extends fx.Base {
     });
     this.audio.addEventListener('error', () => this.onError());
 
+    this.ap.style.setProperty('--pct', '0%');
     this.applySrc();
     this.paint();
   }
@@ -200,7 +236,7 @@ class SakugaAudio extends fx.Base {
     if (!this.scrubbing && d > 0) {
       const pct = Math.min(100, Math.max(0, (t / d) * 100));
       this.seekEl.value = String(Math.round(pct * 10));
-      this.seekEl.style.setProperty('--pct', `${pct.toFixed(2)}%`);
+      this.ap.style.setProperty('--pct', `${pct.toFixed(2)}%`);
     }
     this.seekEl.setAttribute('aria-valuetext', `${fmt(t)} of ${d ? fmt(d) : 'unknown length'}`);
     this.emit('timeupdate', { currentTime: t, duration: d });
@@ -209,7 +245,7 @@ class SakugaAudio extends fx.Base {
   onSeekInput() {
     if (!this.audio || !this._dur) return;
     const pct = Number(this.seekEl.value) / 1000;
-    this.seekEl.style.setProperty('--pct', `${(pct * 100).toFixed(2)}%`);
+    this.ap.style.setProperty('--pct', `${(pct * 100).toFixed(2)}%`);
     this.audio.currentTime = pct * this._dur;
     this.curEl.textContent = fmt(this.audio.currentTime);
     this.seekEl.setAttribute('aria-valuetext', `${fmt(this.audio.currentTime)} of ${fmt(this._dur)}`);
@@ -234,8 +270,12 @@ class SakugaAudio extends fx.Base {
       this.ap.dataset.state = playing ? 'playing' : (this._dur ? 'ready' : 'loading');
     }
     this.playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    this.playBtn.querySelector('.tri').hidden = playing;
-    this.playBtn.querySelector('.bars').hidden = !playing;
+    // SVGElement has no .hidden property (that is HTMLElement-only), so toggle the attribute itself.
+    this.playBtn.querySelector('.tri').toggleAttribute('hidden', playing);
+    this.playBtn.querySelector('.bars').toggleAttribute('hidden', !playing);
+    this.playBtn.querySelector('.tri').setAttribute('aria-hidden', String(playing));
+    this.playBtn.querySelector('.bars').setAttribute('aria-hidden', String(!playing));
+    this.trackEl.classList.toggle('playing', playing);
     this.paintMute();
     if (playing) this.sp.x = 1.18;
     fx.wake?.(500);

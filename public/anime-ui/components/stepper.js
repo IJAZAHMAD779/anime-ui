@@ -1,7 +1,7 @@
 // Sakuga Stepper: a multi-step progress indicator where advancing slashes the node, and reaching the end fires a burst + 
 (() => {
 function component(fx) {
-const { at, esc, Spring, slash, burst, puff, kira, sfx } = fx;
+const { at, esc, icon, Spring, slash, burst, puff, kira, sfx } = fx;
 
 class SakugaStepper extends fx.Base {
   static fromChildren = true;
@@ -10,6 +10,7 @@ class SakugaStepper extends fx.Base {
     :host { width: var(--sk-stepper-width, 100%); max-width: 420px; }
     .wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; position: relative; }
     .step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; cursor: pointer; background: none; border: 0; padding: 0; color: inherit; }
+    .dot .sk-ico { width: 15px; height: 15px; }
     .dot { width: 34px; height: 34px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 999px; background: var(--sk-card); font: italic 800 14px/1 "Avenir Next", "Nunito", system-ui, sans-serif; display: grid; place-items: center; box-shadow: 3px 4px 0 var(--sk-soft); position: relative; z-index: 2; will-change: transform; }
     .step.done .dot { background: var(--sk-pri); color: #fff; }
     .step.cur .dot { background: var(--sk-acc); color: #fff; }
@@ -64,7 +65,7 @@ class SakugaStepper extends fx.Base {
     this.els.forEach((el, i) => {
       el.classList.toggle('done', i < this._step);
       el.classList.toggle('cur', i === this._step);
-      this.dots[i].textContent = i < this._step ? '✓' : String(i + 1);
+      this.dots[i].innerHTML = i < this._step ? icon('check', 15) : String(i + 1);
     });
     const pct = this.steps.length > 1 ? (this._step / (this.steps.length - 1)) * 100 : 100;
     this.fill.style.width = `${pct}%`;

@@ -1,15 +1,17 @@
-// Sakuga DateRange: an enterprise start-to-end date range picker with span highlight, puffs on open &  on lock.
+// Sakuga DateRange: a start-to-end date range picker with a real calendar icon, span highlight, puffs on open and a pon on lock.
 (() => {
 function component(fx) {
-const { later, at, esc, squashy, Spring, puff, ticks, sfx, hollow } = fx;
+const { later, at, esc, icon, squashy, Spring, puff, ticks, sfx, hollow } = fx;
 
 class SakugaDateRange extends fx.Base {
   static formAssociated = true;
   static css = `
     :host { width: var(--sk-daterange-width, 270px); }
     .wrap { position: relative; width: 100%; }
+    .trig .sk-ico { flex: none; opacity: .72; }
+    .trig:focus-visible { outline: 2.5px solid var(--sk-acc); outline-offset: 3px; }
     .trig { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); color: var(--sk-ink); font-weight: 700; font-size: 13px; box-shadow: var(--sk-sh); cursor: pointer; will-change: transform; }
-    .pop { position: absolute; left: 0; top: calc(100% + 8px); width: 268px; padding: 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 16px; background: var(--sk-card); box-shadow: var(--sk-sh); z-index: 65; display: none; transform-origin: top left; }
+    .pop { position: absolute; left: 0; top: calc(100% + 8px); width: min(268px, calc(100vw - 32px)); padding: 12px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: 16px; background: var(--sk-card); box-shadow: var(--sk-sh); z-index: 65; display: none; transform-origin: top left; }
     .pop.vis { display: block; }
     .hd { font: italic 800 13.5px/1.1 "Avenir Next", "Nunito", system-ui, sans-serif; margin-bottom: 8px; display: flex; justify-content: space-between; }
     .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
@@ -25,7 +27,7 @@ class SakugaDateRange extends fx.Base {
     return `<div class="wrap">
       <button class="trig" type="button" aria-expanded="false">
         <span class="txt">Dec 08 &rarr; Dec 15</span>
-        <span aria-hidden="true">&#128197;</span>
+        ${icon('calendar', 18)}
       </button>
       <div class="pop" role="dialog" aria-label="Date range">
         <div class="hd"><span>December 2026</span><span class="hint" style="color:var(--sk-dim);font-weight:600">Pick start</span></div>
