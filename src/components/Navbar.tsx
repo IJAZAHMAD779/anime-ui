@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Check, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import counts from "@/data/counts.json";
-import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
 import { CommandSearch } from "./CommandSearch";
 
 const NAV_LINKS = [
@@ -18,7 +17,6 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const { preset, setPreset, customAccent } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -187,29 +185,6 @@ export function Navbar() {
               <span className="hidden sm:inline">Search</span>
             </button>
 
-            <div
-              className="hidden sm:flex items-center gap-1.5"
-              role="group"
-              aria-label="Theme presets"
-            >
-              {(Object.keys(THEME_PRESETS) as ThemePreset[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  title={THEME_PRESETS[key].label}
-                  aria-label={THEME_PRESETS[key].label}
-                  aria-pressed={!customAccent && preset === key}
-                  onClick={() => setPreset(key)}
-                  className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${
-                    !customAccent && preset === key
-                      ? "ring-2 ring-[#111418] ring-offset-1 scale-110"
-                      : "opacity-75 hover:opacity-100 hover:scale-110"
-                  }`}
-                  style={{ background: THEME_PRESETS[key].swatch }}
-                />
-              ))}
-            </div>
-
             <Link
               href="/components"
               className="inline-flex items-center justify-center bg-[#16191f] text-[#fafafa] hover:bg-[#2b3140] transition-colors font-medium whitespace-nowrap max-[1023px]:min-h-10"
@@ -243,32 +218,6 @@ export function Navbar() {
                 </Link>
               ))}
             </nav>
-            <div className="pt-3 mt-2 border-t border-black/10">
-              <p className="px-3 pb-1.5 text-xs font-medium text-[#6b7280]">
-                Theme preset
-              </p>
-              <div role="group" aria-label="Theme presets" className="grid gap-0.5">
-                {(Object.keys(THEME_PRESETS) as ThemePreset[]).map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={!customAccent && preset === key}
-                    onClick={() => setPreset(key)}
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-[#111418] hover:bg-black/5 focus-visible:bg-black/5 cursor-pointer"
-                  >
-                    <span
-                      className={`h-4 w-4 shrink-0 rounded-full ${
-                        !customAccent && preset === key ? "ring-2 ring-[#111418] ring-offset-2" : ""
-                      }`}
-                      style={{ background: THEME_PRESETS[key].swatch }}
-                      aria-hidden="true"
-                    />
-                    <span>{THEME_PRESETS[key].label}</span>
-                    {!customAccent && preset === key && <Check className="ml-auto h-4 w-4" aria-hidden="true" />}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         )}
 

@@ -29,7 +29,6 @@ import {
 import { getAllComponents, getCategories } from "@/lib/registry";
 import { categoryShortLabel } from "@/lib/categoryLabels";
 import { AnimeLogo } from "./AnimeLogo";
-import { THEME_PRESETS, ThemePreset, useTheme } from "./ThemeProvider";
 
 const DOC_NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/docs", label: "Introduction", icon: BookOpen },
@@ -68,7 +67,6 @@ export function DocsSidebar({
   const pathname = usePathname();
   const categories = getCategories();
   const components = getAllComponents();
-  const { preset, setPreset, customAccent } = useTheme();
 
   const [filter, setFilter] = useState("");
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
@@ -383,33 +381,6 @@ export function DocsSidebar({
 
       <div className="border-t border-[var(--border)] px-4 py-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--mute)]">
-            Theme
-          </span>
-          <div
-            className="flex items-center gap-1.5"
-            role="group"
-            aria-label="Theme presets"
-          >
-            {(Object.keys(THEME_PRESETS) as ThemePreset[]).map((key) => (
-              <button
-                key={key}
-                type="button"
-                title={THEME_PRESETS[key].label}
-                aria-label={THEME_PRESETS[key].label}
-                aria-pressed={!customAccent && preset === key}
-                onClick={() => setPreset(key)}
-                className={`h-3.5 w-3.5 rounded-full transition-transform ${
-                  !customAccent && preset === key
-                    ? "scale-110 ring-2 ring-[var(--text)] ring-offset-2 ring-offset-[var(--bg)]"
-                    : "opacity-75 hover:scale-110 hover:opacity-100"
-                }`}
-                style={{ background: THEME_PRESETS[key].swatch }}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="mt-2 flex items-center justify-between gap-2">
           <a
             href="https://github.com/IJAZAHMAD779/anime-ui"
             target="_blank"
