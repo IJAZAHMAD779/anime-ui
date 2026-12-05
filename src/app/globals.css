@@ -249,12 +249,21 @@ summary:focus-visible,
 }
 
 .hero-content {
-  padding: clamp(240px, calc(300 * var(--u)), 320px) calc(90 * var(--u)) calc(64 * var(--u));
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(240px, calc(300 * var(--u)), 320px) min(calc(90 * var(--u)), 112px) calc(64 * var(--u));
 }
 
 .hero-preview anime-slider {
   --sk-slider-width: clamp(104px, 34vw, 170px);
   margin: 0;
+}
+
+@media (min-width: 1024px) {
+  /* The preview card fills the desktop column, so the slider grows with it. */
+  .hero-preview anime-slider {
+    --sk-slider-width: 100%;
+  }
 }
 
 @media (min-width: 821px) and (max-width: 1023px) {
