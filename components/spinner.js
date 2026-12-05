@@ -1,4 +1,4 @@
-// Sakuga Spinner: an anime energy-charge ring that spins smoothly and can fire a burst +  on demand.
+// Sakuga Spinner: an anime energy-charge ring whose dot sits on the leading edge of the arc, with a burst on demand.
 (() => {
 function component(fx) {
 const { at, esc, squashy, burst, kira, puff, sfx } = fx;
@@ -9,6 +9,7 @@ class SakugaSpinner extends fx.Base {
     .ring { width: 52px; height: 52px; cursor: pointer; will-change: transform; }
     svg { width: 100%; height: 100%; overflow: visible; }
     .track { fill: none; stroke: var(--sk-track, #d0d7e3); stroke-width: 5.5; }
+    .dot { filter: drop-shadow(0 0 2px var(--sk-card)); }
     .arc { fill: none; stroke: var(--sk-ink); stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 76 120; transform-origin: 26px 26px; animation: spin 0.9s linear infinite; }
     .dot { fill: var(--sk-acc); stroke: var(--sk-ink); stroke-width: 2; transform-origin: 26px 26px; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -22,7 +23,7 @@ class SakugaSpinner extends fx.Base {
         <svg viewBox="0 0 52 52">
           <circle class="track" cx="26" cy="26" r="20"/>
           <circle class="arc" cx="26" cy="26" r="20"/>
-          <circle class="dot" cx="46" cy="26" r="4.5"/>
+          <circle class="dot" cx="10.1" cy="13.7" r="4.5"/>
         </svg>
       </div>
       <span class="lbl">${label}</span>

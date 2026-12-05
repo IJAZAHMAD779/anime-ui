@@ -1,14 +1,19 @@
 // Sakuga Time: a segmented HH:MM AM/PM picker where stepping digits pops them on springs with ticks & .
 (() => {
 function component(fx) {
-const { at, esc, squashy, Spring, ticks, sfx, hollow } = fx;
+const { at, esc, icon, squashy, Spring, ticks, sfx, hollow } = fx;
 
 class SakugaTime extends fx.Base {
   static formAssociated = true;
   static css = `
     .box { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); }
     .seg { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .arr { width: 26px; height: 18px; border: 0; border-radius: 6px; background: transparent; color: var(--sk-dim); font-size: 10px; font-weight: 900; cursor: pointer; display: grid; place-items: center; }
+    .arr { width: 26px; height: 18px; border: 0; border-radius: 6px; background: transparent; color: var(--sk-dim); cursor: pointer; display: grid; place-items: center; padding: 0; }
+    .arr .sk-ico { width: 12px; height: 12px; transition: transform .15s ease; }
+    .arr.up .sk-ico { transform: rotate(180deg); }
+    .arr:active .sk-ico { transform: scale(.8); }
+    .arr.up:active .sk-ico { transform: rotate(180deg) scale(.8); }
+    .arr:focus-visible { outline: 2px solid var(--sk-acc); outline-offset: 1px; }
     .arr:hover { background: var(--sk-surf, #f4f6fa); color: var(--sk-ink); }
     .num { min-width: 32px; text-align: center; font: italic 800 18px/1 "Avenir Next", "Nunito", system-ui, sans-serif; will-change: transform; }
     .col { font: 800 18px/1 inherit; color: var(--sk-dim); }
@@ -21,15 +26,15 @@ class SakugaTime extends fx.Base {
     const label = esc(this.getAttribute('label') || 'Time');
     return `<div class="box" role="group" aria-label="${label}">
       <div class="seg">
-        <button class="arr" type="button" data-d="h" data-v="1" aria-label="Increase hour">&#9650;</button>
+        <button class="arr up" type="button" data-d="h" data-v="1" aria-label="Increase hour">${icon('chevronDown', 12)}</button>
         <span class="num h">09</span>
-        <button class="arr" type="button" data-d="h" data-v="-1" aria-label="Decrease hour">&#9660;</button>
+        <button class="arr" type="button" data-d="h" data-v="-1" aria-label="Decrease hour">${icon('chevronDown', 12)}</button>
       </div>
       <span class="col">:</span>
       <div class="seg">
-        <button class="arr" type="button" data-d="m" data-v="5" aria-label="Increase minutes">&#9650;</button>
+        <button class="arr up" type="button" data-d="m" data-v="1" aria-label="Increase minutes">${icon('chevronDown', 12)}</button>
         <span class="num m">30</span>
-        <button class="arr" type="button" data-d="m" data-v="-5" aria-label="Decrease minutes">&#9660;</button>
+        <button class="arr" type="button" data-d="m" data-v="-1" aria-label="Decrease minutes">${icon('chevronDown', 12)}</button>
       </div>
       <button class="ampm" type="button">AM</button>
     </div>`;

@@ -72,7 +72,7 @@
       "tag": "anime-toggle",
       "category": "actions",
       "tier": "core",
-      "description": "Flip it, then flip it back (43 painted smear frames)"
+      "description": "Flip it: 43 painted smear frames, tinted live to the current accent"
     },
     {
       "slug": "slider",
@@ -176,7 +176,7 @@
       "tag": "anime-otp",
       "category": "pickers",
       "tier": "extended",
-      "description": "Enter 4 digits to trigger an impact burst +"
+      "description": "Enter 4 digits to trigger an impact burst"
     },
     {
       "slug": "tags",
@@ -248,7 +248,7 @@
       "tag": "anime-modal",
       "category": "overlays",
       "tier": "extended",
-      "description": "Launch the dialog for an impact burst behind it +"
+      "description": "Launch the dialog for a spring entrance with corner puffs and glints"
     },
     {
       "slug": "alert",
@@ -280,7 +280,7 @@
       "tag": "anime-spinner",
       "category": "overlays",
       "tier": "extended",
-      "description": "Click the charging ring to fire a burst +"
+      "description": "Click the charging ring to fire a burst"
     },
     {
       "slug": "skeleton",
@@ -352,7 +352,7 @@
       "tag": "anime-date",
       "category": "pickers",
       "tier": "extended",
-      "description": "Open the calendar and pick a day for wedges"
+      "description": "Open the calendar, step months, and pick a day for wedges"
     },
     {
       "slug": "time",
@@ -360,7 +360,7 @@
       "tag": "anime-time",
       "category": "pickers",
       "tier": "extended",
-      "description": "Step hours/minutes to pop digits; toggle AM/PM for"
+      "description": "Step hours and single minutes to pop digits; toggle AM/PM"
     },
     {
       "slug": "combobox",
@@ -376,7 +376,7 @@
       "tag": "anime-range",
       "category": "actions",
       "tier": "extended",
-      "description": "Drag min and max handles; release for puffs & ticks"
+      "description": "Drag either handle: both stretch, bubble their value, and kick up cloud on release"
     },
     {
       "slug": "password",
@@ -384,7 +384,7 @@
       "tag": "anime-password",
       "category": "actions",
       "tier": "extended",
-      "description": "Type for dust & strength bar; toggle eye for a slash"
+      "description": "Type for dust and a strength bar; the eye icon reveals or masks the value"
     },
     {
       "slug": "signature",
@@ -408,7 +408,7 @@
       "tag": "anime-sidebar",
       "category": "navigation",
       "tier": "extended",
-      "description": "Click ⇄ to collapse/expand with speed lines"
+      "description": "Collapse or expand the rail; icons, labels, and active state adapt"
     },
     {
       "slug": "command",
@@ -496,7 +496,7 @@
       "tag": "anime-meter",
       "category": "charts",
       "tier": "extended",
-      "description": "Click bars to set level; level 8 fires a burst +"
+      "description": "Click bars to set level; level 8 fires a burst"
     },
     {
       "slug": "lightbox",
@@ -504,7 +504,7 @@
       "tag": "anime-lightbox",
       "category": "overlays",
       "tier": "extended",
-      "description": "Click the preview to spring open a framed lightbox +"
+      "description": "Click the preview to spring open a framed lightbox"
     },
     {
       "slug": "kanban",
@@ -552,7 +552,7 @@
       "tag": "anime-daterange",
       "category": "pickers",
       "tier": "pro",
-      "description": "Pick start and end dates to sweep the range & pop"
+      "description": "Pick start and end dates to sweep the range and lock it"
     },
     {
       "slug": "editor",
@@ -592,7 +592,7 @@
       "tag": "anime-chart",
       "category": "charts",
       "tier": "pro",
-      "description": "Hover for crosshair readout; click any point for kira"
+      "description": "Draw-in reveal, gradient fill, grid labels, and a keyboard crosshair"
     },
     {
       "slug": "candlestick",
@@ -600,7 +600,7 @@
       "tag": "anime-candlestick",
       "category": "charts",
       "tier": "pro",
-      "description": "Hover candles for OHLC data; click to fire kira"
+      "description": "Crisp DPR candles, distinct bull/bear bodies, price grid, and hover OHLC"
     },
     {
       "slug": "gauge",
@@ -608,7 +608,7 @@
       "tag": "anime-gauge",
       "category": "charts",
       "tier": "pro",
-      "description": "Click presets; hitting MAX! (98%) fires a burst +"
+      "description": "Click presets; hitting MAX! (98%) fires a burst"
     },
     {
       "slug": "heatmap",
@@ -656,7 +656,7 @@
       "tag": "anime-terminal",
       "category": "data-display",
       "tier": "pro",
-      "description": "Type \"anime\" or \"help\" and press Enter for a burst +"
+      "description": "Type \"anime\" or \"help\" and press Enter for a burst"
     },
     {
       "slug": "waveform",
@@ -672,7 +672,7 @@
       "tag": "anime-cropper",
       "category": "effects",
       "tier": "pro",
-      "description": "Drag the crop box and click Crop Frame for a slash +"
+      "description": "Move the box or pull any of eight handles; lock a ratio and crop"
     },
     {
       "slug": "gradient",
@@ -680,7 +680,7 @@
       "tag": "anime-gradient",
       "category": "effects",
       "tier": "pro",
-      "description": "Adjust angle or switch presets; Copy CSS for kira"
+      "description": "Add or remove stops, edit hex and position, turn the angle dial, copy CSS"
     },
     {
       "slug": "cron",
@@ -760,7 +760,7 @@
       "tag": "anime-sankey",
       "category": "charts",
       "tier": "pro",
-      "description": "Hover or click flow ribbons to highlight & fire"
+      "description": "Proportioned ribbons with node and percent labels; hover to isolate a flow"
     },
     {
       "slug": "radialbar",
@@ -816,7 +816,7 @@
       "tag": "anime-marquee",
       "category": "surfaces",
       "tier": "pro",
-      "description": "Hover to pause ticker; click any badge for kira"
+      "description": "The ticker eases to a slow coast on hover or focus, then eases back up"
     },
     {
       "slug": "spotlight",
@@ -824,7 +824,7 @@
       "tag": "anime-spotlight",
       "category": "surfaces",
       "tier": "pro",
-      "description": "Move cursor across the dark card for a reactive radial light"
+      "description": "Move the cursor to cast an accent spotlight over a hidden pattern"
     },
     {
       "slug": "magnetic",
@@ -840,7 +840,7 @@
       "tag": "anime-reactions",
       "category": "effects",
       "tier": "pro",
-      "description": "Toggle emoji reactions for kira glints, ticks"
+      "description": "Toggle icon reactions for kira glints and ticks"
     },
     {
       "slug": "sortable",
@@ -872,7 +872,7 @@
       "tag": "anime-audio",
       "category": "effects",
       "tier": "extended",
-      "description": "Press play or scrub the seek bar; elapsed time, duration, and mute stay in sync"
+      "description": "Play over a waveform seek, adjust volume and speed, and keep time in sync"
     }
   ]
 }

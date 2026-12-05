@@ -12,7 +12,7 @@
 // Read el.step and call el.next(), el.prev(), el.go(i), or el.reset(). It fires change, invalid, and complete.
 (() => {
 function component(fx) {
-const { at, esc, Spring, ticks, burst, kira, puff } = fx;
+const { at, esc, icon, Spring, ticks, burst, kira, puff } = fx;
 
 class SakugaWizard extends fx.Base {
   static fromChildren = true;
@@ -21,8 +21,9 @@ class SakugaWizard extends fx.Base {
   static css = `
     :host { display: block; width: 100%; max-width: 520px; }
     .wz { position: relative; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); overflow: hidden; }
-    .head { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 14px 16px 12px; list-style: none; border-bottom: 2px dashed var(--sk-soft); background: var(--sk-surf); }
+    .head { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 14px 16px 12px; list-style: none; border-bottom: 2px dashed var(--sk-soft); background: var(--sk-surf); overflow: hidden; }
     .st { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; color: var(--sk-dim); }
+    .dot .sk-ico { width: 14px; height: 14px; }
     .dot { flex: none; width: 28px; height: 28px; border: 2.3px solid var(--sk-btn-line); border-radius: 999px; background: var(--sk-card); display: grid; place-items: center; font: italic 800 12.5px/1 "Avenir Next", "Nunito", system-ui, sans-serif; color: var(--sk-dim); transition: background .2s ease, color .2s ease; }
     .st.done .dot { background: var(--sk-acc-soft); color: var(--sk-ink); }
     .st.cur .dot { background: var(--sk-pri); color: var(--sk-on-pri); box-shadow: 2.5px 3px 0 var(--sk-soft); }
@@ -43,13 +44,24 @@ class SakugaWizard extends fx.Base {
     .btn.next { border-color: var(--sk-btn-line); background: var(--sk-pri); color: var(--sk-on-pri); }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
     .btn[hidden] { display: none; }
-    @media (max-width: 430px) {
-      .head { gap: 6px; padding: 12px 12px 10px; }
-      .st { gap: 5px; }
-      .dot { width: 24px; height: 24px; font-size: 11.5px; }
-      .lbl { font-size: 10.5px; }
-      .meta { font-size: 11px; }
-      .btn { min-height: 38px; padding: 8px 12px; font-size: 12.5px; }
+    @media (max-width: 560px) {
+      :host { max-width: none; }
+      .wz { border-radius: 16px; }
+      .head { gap: 4px; padding: 11px 12px 10px; justify-content: space-between; }
+      .st { flex: 0 0 auto; gap: 0; }
+      .lbl { display: none; }
+      .dot { width: 27px; height: 27px; font-size: 11.5px; }
+      .panel { min-height: 0; padding: 14px 12px; }
+      .foot { padding: 10px 12px; gap: 8px; }
+      .meta { flex: 1 1 100%; font-size: 11px; }
+      .acts { width: 100%; margin-left: 0; }
+      .btn { flex: 1; min-height: 40px; padding: 9px 12px; font-size: 12.5px; }
+      .note { padding: 9px 12px; font-size: 12px; }
+    }
+    @media (max-width: 380px) {
+      .dot { width: 24px; height: 24px; font-size: 10.5px; }
+      .head { padding: 10px; }
+      .panel { padding: 12px 10px; }
     }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }`;
 
@@ -70,7 +82,7 @@ class SakugaWizard extends fx.Base {
     });
     return `<div class="wz" role="group" aria-label="${esc(this.getAttribute('label') || 'Form wizard')}">
       <ol class="head" aria-label="Steps">${this._labels.map((l, i) =>
-        `<li class="st" data-i="${i}"${i === this.i ? ' aria-current="step"' : ''}><span class="dot">${i + 1}</span><span class="lbl">${esc(l)}</span></li>`
+        `<li class="st" data-i="${i}" aria-label="Step ${i + 1}: ${esc(l)}"${i === this.i ? ' aria-current="step"' : ''}><span class="dot">${i + 1}</span><span class="lbl">${esc(l)}</span></li>`
       ).join('')}</ol>
       <div class="panel"><slot></slot></div>
       <p class="note" role="status" aria-live="polite" hidden></p>
@@ -163,7 +175,7 @@ class SakugaWizard extends fx.Base {
       if (i === this.i) el.setAttribute('aria-current', 'step');
       else el.removeAttribute('aria-current');
       const dot = el.firstElementChild;
-      if (dot) dot.textContent = i < this.i || (this.done && i === this.i) ? '✓' : String(i + 1);
+      if (dot) dot.innerHTML = i < this.i || (this.done && i === this.i) ? icon('check', 14) : String(i + 1);
     });
     const total = this.steps.length;
     const label = this._labels[this.i] || '';

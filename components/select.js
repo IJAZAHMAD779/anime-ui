@@ -16,7 +16,7 @@ class SakugaSelect extends fx.Base {
     .val.empty { color: var(--sk-dim); font-weight: 500; }
     .chev { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--sk-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
     .wrap.open .chev { transform: rotate(180deg); }
-    .menu { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 40; padding: 6px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); transform-origin: top center; display: none; }
+    .menu { position: fixed; left: 0; top: 0; z-index: 1000; padding: 6px; border: var(--sk-bw) solid var(--sk-btn-line); border-radius: var(--sk-r); background: var(--sk-card); box-shadow: var(--sk-sh); transform-origin: top center; display: none; max-height: min(280px, 46vh); overflow-y: auto; overscroll-behavior: contain; }
     .menu.vis { display: block; }
     .opt { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--sk-ink); font-weight: 600; cursor: pointer; text-align: left; }
     .opt:hover, .opt.hi { background: var(--sk-surf, #f4f6fa); }
@@ -66,9 +66,17 @@ class SakugaSelect extends fx.Base {
       else if (e.key === 'Enter' && this.open) { e.preventDefault(); this.pick(this.hi, true); }
     });
     this._outside = (e) => { if (this.open && !e.composedPath().includes(this)) this.setOpen(false); };
+    this._place = () => { if (this.open) this.place(); };
     document.addEventListener('pointerdown', this._outside);
+    addEventListener('resize', this._place);
+    addEventListener('scroll', this._place, true);
   }
-  disconnectedCallback() { super.disconnectedCallback(); document.removeEventListener('pointerdown', this._outside); }
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    document.removeEventListener('pointerdown', this._outside);
+    removeEventListener('resize', this._place);
+    removeEventListener('scroll', this._place, true);
+  }
 
   attributeChangedCallback(name) {
     if (name === 'disabled' && this.trig) this.trig.disabled = this.disabled;
@@ -93,6 +101,18 @@ class SakugaSelect extends fx.Base {
   }
 
   toggle() { this.setOpen(!this.open); }
+  place() {
+    if (!this.trig || !this.menu) return;
+    const r = this.trig.getBoundingClientRect();
+    this.menu.style.left = '0px'; this.menu.style.top = '0px';
+    this.menu.style.width = `${Math.max(120, r.width)}px`;
+    const h = Math.min(this.menu.scrollHeight, innerHeight * .46);
+    const up = innerHeight - r.bottom < h + 14 && r.top > innerHeight - r.bottom;
+    this.menu.classList.toggle('up', up);
+    this.menu.style.top = `${up ? Math.max(8, r.top - h - 8) : Math.min(innerHeight - h - 8, r.bottom + 8)}px`;
+    this.menu.style.left = `${Math.max(8, Math.min(innerWidth - r.width - 8, r.left))}px`;
+    this.menu.style.transformOrigin = up ? 'bottom center' : 'top center';
+  }
   setOpen(v) {
     if (this.disabled || this.open === v) return;
     this.open = v;
@@ -100,6 +120,7 @@ class SakugaSelect extends fx.Base {
     this.trig.setAttribute('aria-expanded', String(v));
     if (v) {
       this.menu.classList.add('vis');
+      this.place();
       this.ms.x = 0.72; this.ms.to = 1;
       const c = at(this.trig);
       puff(c.x - c.w / 2 + 10, c.y + c.h / 2 + 6, { n: 3, size: 8, vx: -18, vy: 8, life: 0.55 });

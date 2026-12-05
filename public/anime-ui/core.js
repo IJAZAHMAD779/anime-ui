@@ -46,6 +46,93 @@
     ink: "#111418",
     sfx: ["#111418", "#ffffff"],
   };
+  // One line-icon set, drawn from the same 24px grid and always stroked with currentColor.
+  // Components call fx.icon("eye") so no control has to fall back to an emoji glyph.
+  const ICONS = {
+    eye: '<path d="M2.2 12S6 5.4 12 5.4 21.8 12 21.8 12 18 18.6 12 18.6 2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3.2"/>',
+    eyeOff: '<path d="m3 3 18 18"/><path d="M10.6 5.6A10.8 10.8 0 0 1 12 5.4c6 0 9.8 6.6 9.8 6.6a17.7 17.7 0 0 1-3 3.7"/><path d="M6.5 6.9A17.8 17.8 0 0 0 2.2 12S6 18.6 12 18.6a10.7 10.7 0 0 0 5.4-1.5"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.3 4.3"/>',
+    calendar: '<rect x="3" y="4.8" width="18" height="16.2" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.8h18"/><path d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 17h.01M12 17h.01"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/>',
+    chevronDown: '<path d="m5 9 7 7 7-7"/>',
+    chevronLeft: '<path d="m15 5-7 7 7 7"/>',
+    chevronRight: '<path d="m9 5 7 7-7 7"/>',
+    folder: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2.2 2.4h7.3A2.5 2.5 0 0 1 21 9.9v7.6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/>',
+    folderOpen: '<path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4H9l2.2 2.4h7.3A2.5 2.5 0 0 1 21 8.9V10"/><path d="M4.6 20h13.8a2 2 0 0 0 1.9-1.4l1.3-5.1a1.5 1.5 0 0 0-1.5-1.9H4.4a1.5 1.5 0 0 0-1.5 1.9l1.3 5.1A2 2 0 0 0 6 20Z"/>',
+    file: '<path d="M6 2.8h7.2L19 8.6v12.6H6Z"/><path d="M13 2.8v6h6"/>',
+    code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    bolt: '<path d="M13.5 2 4 13.5h6L9.5 22 20 10.5h-6.2Z"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18h1.4a1.9 1.9 0 0 0 1.2-3.4 1.9 1.9 0 0 1 1.2-3.4H18A3 3 0 0 0 21 11a8 8 0 0 0-9-8Z"/><circle cx="7.5" cy="11.5" r=".8"/><circle cx="10" cy="7.5" r=".8"/><circle cx="15" cy="7.5" r=".8"/><circle cx="17.5" cy="11.5" r=".8"/>',
+    sliders: '<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>',
+    panel: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/>',
+    sparkles: '<path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7Z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>',
+    flame: '<path d="M12.4 2.5c.8 3.2-1.8 4.4-2.7 6.3-.7 1.4-.4 2.9.8 3.5.1-2.1 1.3-3.3 2.6-4.1 1.5 2 4.4 4 4.4 7.3a5.5 5.5 0 1 1-11 0c0-3.2 2.2-5.3 3.6-7.4 1.2-1.7 1.8-3.5 2.3-5.6Z"/>',
+    heart: '<path d="M12 20.3S3.5 15.2 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 5.9-8.5 11-8.5 11Z" fill="currentColor" stroke="none"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" fill="currentColor" stroke="none"/>',
+    thumbsUp: '<path d="M7 10v10H4V10ZM7 10l3.3-6.2A1.7 1.7 0 0 1 13.5 5v4h5.1a1.8 1.8 0 0 1 1.8 2.2l-1.5 7A2.4 2.4 0 0 1 16.6 20H7"/>',
+    play: '<path d="M8 5.4v13.2L19 12Z" fill="currentColor" stroke="none"/>',
+    pause: '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" stroke="none"/>',
+    volume: '<path d="M4 9.5h4L13 5v14l-5-4.5H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    mute: '<path d="M4 9.5h4L13 5v14l-5-4.5H4Z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/>',
+    arrowLeft: '<path d="M20 12H4M10 6l-6 6 6 6"/>',
+    arrowRight: '<path d="M4 12h16M14 6l6 6-6 6"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    check: '<path d="m4.5 12.5 5 5 10-11"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+    reset: '<path d="M3.5 9A9 9 0 1 1 4 15"/><path d="M3.5 3.8V9h5.2"/>',
+    expand: '<path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',
+    crop: '<path d="M6 2v16h16M2 6h16v16"/>',
+    grip: '<circle cx="9" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="17" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="1.2" fill="currentColor" stroke="none"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>',
+    moon: '<path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    download: '<path d="M12 3v11M7 9l5 5 5-5M4 19.5h16"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+    link: '<path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7L11.5 6.3"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.5-1.5"/>',
+    dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  };
+  const icon = (name, size = 16, cls = "") =>
+    `<svg class="sk-ico${cls ? ` ${cls}` : ""}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.dots}</svg>`;
+  // Read a design token, with a fallback for pages that load a component on its own.
+  const token = (name, fallback = "", el) => {
+    try {
+      return (
+        getComputedStyle(el || document.documentElement)
+          .getPropertyValue(name)
+          .trim() || fallback
+      );
+    } catch {
+      return fallback;
+    }
+  };
+  // Canvas cannot read var() or color-mix(); turn a hex/rgb token into rgba() with alpha.
+  const withAlpha = (color, a = 1) => {
+    const c = String(color || "").trim();
+    if (!c) return `rgba(0,0,0,${a})`;
+    if (c.startsWith("#")) {
+      const h = c.slice(1);
+      const n =
+        h.length === 3 || h.length === 4
+          ? h
+              .split("")
+              .map((x) => x + x)
+              .join("")
+          : h;
+      const r = parseInt(n.slice(0, 2), 16),
+        g = parseInt(n.slice(2, 4), 16),
+        b = parseInt(n.slice(4, 6), 16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+    const m = c.match(/rgba?\(([^)]+)\)/i);
+    if (m) {
+      const [r, g, b] = m[1].split(/[\s,\/]+/).map(Number);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+    return c;
+  };
   const VARS =
     "--sk-card:#fff;--sk-surf:#f4f6fa;--sk-surf-2:#eaeef5;--sk-ink:#111418;--sk-dim:#6b7280;--sk-soft:#b8c7e0;--sk-pri:#ff5512;--sk-pri-ink:#ffffff;--sk-acc:#ff5512;--sk-acc-soft:color-mix(in srgb,var(--sk-acc) 14%,var(--sk-card));--sk-track:#d0d7e3;--sk-r:15px;--sk-bw:3.2px;--sk-sh:6px 7px 0 var(--sk-soft);--sk-btn-sh:var(--sk-sh);--sk-btn-line:var(--sk-ink);--sk-alt-sh:var(--sk-sh);--sk-alt-line:var(--sk-ink);--sk-tick:var(--sk-ink);--sk-fill:var(--sk-acc);--sk-on-pri:#fff;";
   // :where() keeps these at no specificity, so a page's own :root { --sk-acc: ... } wins.
@@ -949,6 +1036,9 @@ canvas.back{position:absolute;left:-160px;top:-160px;width:calc(100% + 320px);he
     clamp,
     lerp,
     rnd,
+    icon,
+    token,
+    withAlpha,
     Spring,
     advance,
     later,
