@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { getCategories, getCategoryById, getComponentsByCategory } from "@/lib/registry";
+import { StaticComponentPreview } from "@/components/StaticComponentPreview";
 
 export function generateStaticParams() {
   return getCategories().map((c) => ({ category: c.id }));
@@ -49,25 +50,33 @@ export default async function CategoryPage({
             <Link
               key={comp.slug}
               href={`/components/${comp.slug}`}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)]/40 hover:bg-[var(--surface)] p-5 flex flex-col justify-between gap-4 transition-all hover:border-[var(--acc)]/50"
+              className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)]/40 hover:bg-[var(--surface)] p-2.5 flex flex-col gap-3 transition-all hover:border-[var(--acc)]/50"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-base font-display font-semibold text-[var(--text)] group-hover:text-[var(--acc)] transition-colors">
-                    {comp.name}
-                  </h2>
-                  <span className="text-xs font-mono text-[var(--mute)]">
-                    {(comp.sizeBytes / 1024).toFixed(1)} KB
-                  </span>
+              <StaticComponentPreview
+                slug={comp.slug}
+                name={comp.name}
+                sizes="(min-width: 1024px) 560px, (min-width: 768px) 44vw, 92vw"
+              />
+
+              <div className="flex flex-1 flex-col justify-between gap-4 px-2 pb-2">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-base font-display font-semibold text-[var(--text)] group-hover:text-[var(--acc)] transition-colors">
+                      {comp.name}
+                    </h2>
+                    <span className="text-xs font-mono text-[var(--mute)]">
+                      {(comp.sizeBytes / 1024).toFixed(1)} KB
+                    </span>
+                  </div>
+                  <div className="text-xs font-mono text-[var(--acc)]">&lt;{comp.tag}&gt;</div>
+                  <p className="text-xs text-[var(--secondary)] leading-relaxed pt-1">
+                    {comp.description}
+                  </p>
                 </div>
-                <div className="text-xs font-mono text-[var(--acc)]">&lt;{comp.tag}&gt;</div>
-                <p className="text-xs text-[var(--secondary)] leading-relaxed pt-1">
-                  {comp.description}
-                </p>
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs text-[var(--mute)]">
-                <span className="font-mono">npx --yes anime-ui-kit add {comp.slug}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                <div className="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs text-[var(--mute)]">
+                  <span className="font-mono">npx --yes anime-ui-kit add {comp.slug}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </div>
               </div>
             </Link>
           ))}
