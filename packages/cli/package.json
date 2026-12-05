@@ -1,10 +1,19 @@
 {
-  "name": "anime-ui",
-  "version": "2.0.0",
+  "name": "anime-ui-kit",
+  "version": "2.0.1",
   "description": "CLI for installing zero-dependency Anime UI Web Components into any HTML, React, or Next.js project.",
   "type": "module",
   "bin": {
-    "anime-ui": "./bin/anime-ui.mjs"
+    "anime-ui-kit": "bin/anime-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "node scripts/prepare-assets.mjs"
   },
   "keywords": [
     "ui",
@@ -12,10 +21,24 @@
     "animation",
     "anime",
     "spring-physics",
-    "cli"
+    "cli",
+    "design-system"
   ],
+  "author": "IJAZAHMAD",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IJAZAHMAD779/anime-ui.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://animeui-kit.vercel.app/docs/installation",
+  "bugs": {
+    "url": "https://github.com/IJAZAHMAD779/anime-ui/issues"
+  },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -8,7 +8,7 @@ import { getAllComponents, getCategories } from "@/lib/registry";
 
 const DOC_LINKS = [
   { title: "Introduction", href: "/docs", desc: "Why Anime UI? Damped springs + 2D canvas" },
-  { title: "Installation & CLI", href: "/docs/installation", desc: "npx anime-ui init & CDN script setup" },
+  { title: "Installation & CLI", href: "/docs/installation", desc: "npx --yes anime-ui-kit init & CDN script setup" },
   { title: "Theme Studio", href: "/docs/theming", desc: "Live CSS variable customizer & presets" },
   { title: "Architecture & Performance", href: "/docs/architecture", desc: "Single shared canvas & idle-sleep loop" },
   { title: "UI Blocks & Templates", href: "/blocks", desc: "Pre-built multi-component compositions" },

@@ -76,7 +76,7 @@ export function LandingHeroWorkbench() {
 
   async function copyCli() {
     try {
-      await navigator.clipboard.writeText("npx anime-ui init");
+      await navigator.clipboard.writeText("npx --yes anime-ui-kit init");
       setCopiedCli(true);
       setTimeout(() => setCopiedCli(false), 1600);
     } catch {}
@@ -116,7 +116,7 @@ export function LandingHeroWorkbench() {
               className="inline-flex items-center gap-2.5 h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-mono text-[var(--text)] hover:border-[var(--acc)]/50 transition-colors cursor-pointer"
             >
               <Terminal className="w-4 h-4 text-[var(--acc)]" />
-              <span>npx anime-ui init</span>
+              <span>npx --yes anime-ui-kit init</span>
               {copiedCli ? (
                 <Check className="w-3.5 h-3.5 text-emerald-500" />
               ) : (

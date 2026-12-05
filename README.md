@@ -95,9 +95,24 @@ Because the elements are registered by the browser, they work directly in JSX wi
 
 </details>
 
-### Repository CLI
+### CLI
 
-The source-only installer lives in [`packages/cli`](packages/cli). It copies `core.js` and named components into a project and writes `anime-ui.json`:
+The official installer is the [`anime-ui-kit`](packages/cli) npm package. `init` writes `anime-ui.json` and copies `core.js`; `add` copies only the components you name:
+
+```bash
+npx --yes anime-ui-kit init
+npx --yes anime-ui-kit add button slider kanban
+npx --yes anime-ui-kit list
+```
+
+`--yes` skips npm's interactive install prompt, which makes the same commands safe in CI and coding agents. The registry, `core.js`, and the toggle sprite sheet are bundled into the tarball, so these commands work without network access after the package is installed. Node.js 18 or newer is required.
+
+> **Use `anime-ui-kit`, not `anime-ui`.** The `anime-ui` name on npm belongs to an unrelated package with no executable, so `npx anime-ui init` fails with `could not determine executable to run`.
+
+<details>
+<summary><strong>Running the CLI from a source checkout</strong></summary>
+
+<br />
 
 ```bash
 git clone https://github.com/IJAZAHMAD779/anime-ui.git /path/to/anime-ui
@@ -108,7 +123,9 @@ node /path/to/anime-ui/packages/cli/bin/anime-ui.mjs add button slider kanban
 node /path/to/anime-ui/packages/cli/bin/anime-ui.mjs list
 ```
 
-It requires Node.js 18 or newer. Run it from a clone so it can use the registry bundled with the repository.
+The source checkout path needs no npm publish; it reads the registry from `public/` in the clone.
+
+</details>
 
 ## What's inside
 
@@ -206,7 +223,7 @@ Read the full **[VFX engine architecture](https://animeui-kit.vercel.app/docs/ar
 ```text
 components/          Vanilla Web Component source (Shadow DOM)
 core.js              Shared spring clock, canvas renderer, public SakugaFX API
-packages/cli/        Repo-local installer for core.js and component files
+packages/cli/        Publishable anime-ui-kit CLI (bundled registry + runtime assets)
 scripts/             Registry builder and component de-duplication
 public/anime-ui/     Built component files served by the docs site
 src/                 Next.js 15 + TypeScript docs, demos, and Theme Studio
@@ -232,6 +249,12 @@ Type-check the documentation site with:
 
 ```bash
 npx tsc --noEmit
+```
+
+Verify the CLI tarball installs and works without network access:
+
+```bash
+npm run test:cli
 ```
 
 The vanilla components themselves are dependency-free and can be tested directly in `components.html` or any blank HTML page.

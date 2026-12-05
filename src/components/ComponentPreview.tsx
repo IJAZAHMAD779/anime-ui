@@ -138,7 +138,7 @@ export function ComponentPreview({ component }: { component: ComponentItem }) {
     };
   }, [ready, resetKey, component.slug, component.tag]);
 
-  const cliSnippet = `npx anime-ui add ${component.slug}`;
+  const cliSnippet = `npx --yes anime-ui-kit add ${component.slug}`;
   const htmlSnippet = `<script src="/anime-ui/core.js"></script>\n<script src="/anime-ui/components/${component.file}.js"></script>\n\n${component.html}`;
   const reactSnippet = `"use client";\nimport Script from "next/script";\n\nexport function Demo() {\n  return (\n    <>\n      <Script src="/anime-ui/core.js" strategy="afterInteractive" />\n      <Script src="/anime-ui/components/${component.file}.js" strategy="afterInteractive" />\n      <${component.tag} />\n    </>\n  );\n}`;
 

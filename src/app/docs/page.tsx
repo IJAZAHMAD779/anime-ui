@@ -53,13 +53,17 @@ export default function DocsPage() {
           Initialise the project, then add the components you need:
         </p>
         <CodeBlock
-          code={`npx anime-ui init\nnpx anime-ui add button toggle modal`}
+          code={`npx --yes anime-ui-kit init\nnpx --yes anime-ui-kit add button toggle modal`}
           language="bash"
         />
         <p className="text-xs text-[var(--mute)]">
-          Requires Node.js 18 or newer. Run{" "}
-          <code className="text-[var(--secondary)]">npx anime-ui list</code> to
-          see every component and category.
+          Requires Node.js 18 or newer. The examples use <code>--yes</code> so
+          they also work in CI and agents. Run{" "}
+          <code className="text-[var(--secondary)]">npx --yes anime-ui-kit list</code> to
+          see every component and category. The old{" "}
+          <code className="text-[var(--secondary)]">npx anime-ui</code> command
+          belongs to an unrelated npm package; use{" "}
+          <code className="text-[var(--secondary)]">anime-ui-kit</code> instead.
         </p>
       </section>
 

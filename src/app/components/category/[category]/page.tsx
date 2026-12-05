@@ -66,7 +66,7 @@ export default async function CategoryPage({
                 </p>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs text-[var(--mute)]">
-                <span className="font-mono">npx anime-ui add {comp.slug}</span>
+                <span className="font-mono">npx --yes anime-ui-kit add {comp.slug}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </Link>

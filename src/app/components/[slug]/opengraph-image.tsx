@@ -81,7 +81,7 @@ export default async function ComponentOpenGraph({
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "22px", color: "#6b7280" }}>
-          <span>{`npx anime-ui add ${comp?.slug || "button"}`}</span>
+          <span>{`npx --yes anime-ui-kit add ${comp?.slug || "button"}`}</span>
           <span>{`${comp ? `${(comp.sizeBytes / 1024).toFixed(1)} KB · ` : ""}MIT License`}</span>
         </div>
       </div>
