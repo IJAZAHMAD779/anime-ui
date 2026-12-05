@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { getCategories, getCategoryById, getComponentsByCategory } from "@/lib/registry";
 import { StaticComponentPreview } from "@/components/StaticComponentPreview";
 
@@ -58,25 +57,11 @@ export default async function CategoryPage({
                 sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
               />
 
-              <div className="flex flex-1 flex-col justify-between gap-4 px-2 pb-2">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-base font-display font-semibold text-[var(--text)] group-hover:text-[var(--acc)] transition-colors">
-                      {comp.name}
-                    </h2>
-                    <span className="text-xs font-mono text-[var(--mute)]">
-                      {(comp.sizeBytes / 1024).toFixed(1)} KB
-                    </span>
-                  </div>
-                  <div className="text-xs font-mono text-[var(--acc)]">&lt;{comp.tag}&gt;</div>
-                  <p className="text-xs text-[var(--secondary)] leading-relaxed pt-1">
-                    {comp.description}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--mute)]">
-                  <span className="font-mono">npx --yes anime-ui-kit add {comp.slug}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </div>
+              <div className="px-2 pb-2">
+                <h2 className="truncate text-[15px] font-display font-semibold tracking-[-0.01em] text-[var(--text)] transition-colors group-hover:text-[var(--acc)]">
+                  {comp.name}
+                </h2>
+                <p className="mt-1 text-xs text-[var(--mute)]">1 component</p>
               </div>
             </Link>
           ))}
