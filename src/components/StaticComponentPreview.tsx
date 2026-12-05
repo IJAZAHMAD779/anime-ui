@@ -15,7 +15,7 @@ export function StaticComponentPreview({
   const { dark } = useTheme();
 
   return (
-    <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
+    <div className="relative aspect-[2/1] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)]">
       <Image
         src={`/anime-ui/previews/${dark ? "dark/" : ""}${slug}.webp`}
         alt={`Preview of the ${name} component`}
