@@ -22,6 +22,9 @@ export const THEME_PRESETS: Record<
 export const DEFAULT_ACCENT = THEME_PRESETS.vermilion.acc;
 export const ACCENT_STORAGE_KEY = "anime-ui-accent";
 const PRESET_STORAGE_KEY = "anime-ui-preset";
+// One-time migration: older builds let people pick a preset in the header. Reset those
+// legacy choices so the retired switcher leaves everyone on the default Studio Orange.
+const THEME_RESET_KEY = "anime-ui-theme-default-reset";
 const DARK_STORAGE_KEY = "anime-ui-dark";
 
 const DARK_INK_BASE = "#f7f6fb";
@@ -185,6 +188,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
+      if (!localStorage.getItem(THEME_RESET_KEY)) {
+        localStorage.removeItem(PRESET_STORAGE_KEY);
+        localStorage.removeItem(ACCENT_STORAGE_KEY);
+        localStorage.setItem(THEME_RESET_KEY, "1");
+      }
       const savedPreset = localStorage.getItem(PRESET_STORAGE_KEY) as ThemePreset | null;
       if (savedPreset && THEME_PRESETS[savedPreset]) setPresetState(savedPreset);
       const savedAccent = normalizeHex(localStorage.getItem(ACCENT_STORAGE_KEY) ?? "");
