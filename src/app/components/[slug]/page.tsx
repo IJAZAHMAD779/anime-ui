@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ComponentPreview } from "@/components/ComponentPreview";
 import {
   getAdjacentComponents,
   getAllComponents,
-  getCategoryById,
   getComponentBySlug,
 } from "@/lib/registry";
 
@@ -20,9 +19,9 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const comp = getComponentBySlug(slug);
-  if (!comp) return { title: "Component Not Found — Anime UI" };
+  if (!comp) return { title: "Component Not Found" };
   return {
-    title: `${comp.name} (<${comp.tag}>) — Anime UI`,
+    title: `${comp.name} (<${comp.tag}>)`,
     description: comp.description,
   };
 }
@@ -36,28 +35,10 @@ export default async function ComponentDetailPage({
   const comp = getComponentBySlug(slug);
   if (!comp) notFound();
 
-  const category = getCategoryById(comp.category);
   const { prev, next } = getAdjacentComponents(comp.slug);
 
   return (
     <main className="flex-1 min-w-0 py-10 space-y-10">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 text-xs text-[var(--mute)]" aria-label="Breadcrumb">
-          <Link href="/components" className="hover:text-[var(--text)]">
-            Components
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          {category && (
-            <>
-              <Link href={`/components/category/${category.id}`} className="hover:text-[var(--text)]">
-                {category.name}
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </>
-          )}
-          <span className="text-[var(--text)] font-medium">{comp.name}</span>
-        </nav>
-
         {/* Header */}
         <header className="space-y-3">
           <div className="flex flex-wrap items-center gap-3">

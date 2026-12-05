@@ -2,7 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 
 import counts from "@/data/counts.json";
 export const metadata = {
-  title: "Installation & CLI — Anime UI",
+  title: "Installation & CLI",
   description:
     "Install Anime UI with the npx anime-ui CLI, load it in Next.js / React, or use plain script tags.",
 };
