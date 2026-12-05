@@ -45,7 +45,7 @@ export default async function CategoryPage({
           <p className="text-sm text-[var(--secondary)] max-w-2xl">{cat.description}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((comp) => (
             <Link
               key={comp.slug}
@@ -55,7 +55,7 @@ export default async function CategoryPage({
               <StaticComponentPreview
                 slug={comp.slug}
                 name={comp.name}
-                sizes="(min-width: 1024px) 560px, (min-width: 768px) 44vw, 92vw"
+                sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 44vw, 92vw"
               />
 
               <div className="flex flex-1 flex-col justify-between gap-4 px-2 pb-2">
@@ -73,7 +73,7 @@ export default async function CategoryPage({
                     {comp.description}
                   </p>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs text-[var(--mute)]">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--mute)]">
                   <span className="font-mono">npx --yes anime-ui-kit add {comp.slug}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
