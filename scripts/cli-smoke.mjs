@@ -69,6 +69,13 @@ try {
     "bin",
     "anime-ui.mjs"
   );
+  const installedBin = path.join(
+    project,
+    "node_modules",
+    ".bin",
+    "anime-ui-kit"
+  );
+  assertFile(installedBin);
   const assets = path.join(
     project,
     "node_modules",
@@ -85,7 +92,7 @@ try {
     NO_COLOR: "1",
   };
 
-  const version = run(process.execPath, [cli, "--version"], {
+  const version = run(installedBin, ["--version"], {
     cwd: project,
     env,
   }).trim();

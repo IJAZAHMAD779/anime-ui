@@ -4,7 +4,7 @@
   "description": "CLI for installing zero-dependency Anime UI Web Components into any HTML, React, or Next.js project.",
   "type": "module",
   "bin": {
-    "anime-ui-kit": "./bin/anime-ui.mjs"
+    "anime-ui-kit": "bin/anime-ui.mjs"
   },
   "files": [
     "bin",
