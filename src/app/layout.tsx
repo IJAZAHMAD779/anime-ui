@@ -10,7 +10,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { Navbar } from "@/components/Navbar";
 import counts from "@/data/counts.json";
 
 const interTight = Inter_Tight({
@@ -116,7 +115,6 @@ export default function RootLayout({
     <html lang="en" className={fontVars} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
-          <Navbar />
           <div className="flex-1">{children}</div>
         </ThemeProvider>
       </body>

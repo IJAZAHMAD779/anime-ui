@@ -4,7 +4,7 @@ import counts from "@/data/counts.json";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = {
-  title: "Documentation — Anime UI",
+  title: "Documentation",
   description:
     `Install Anime UI, learn how the spring and canvas engine works, and browse all ${counts.components} components.`,
 };

@@ -342,8 +342,8 @@ export default function BlocksPage() {
                   Select billing cycle and enter card details
                 </p>
               </div>
-              <anime-radio label="Billing Cycle">
-                <option value="monthly" selected>Monthly ($19/mo)</option>
+              <anime-radio label="Billing Cycle" value="monthly">
+                <option value="monthly">Monthly ($19/mo)</option>
                 <option value="yearly">Annual ($15/mo)</option>
               </anime-radio>
               <anime-cardinput />

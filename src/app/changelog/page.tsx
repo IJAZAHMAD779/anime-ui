@@ -1,12 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import counts from "@/data/counts.json";
-import { DocsSidebar } from "@/components/DocsSidebar";
-
-export const metadata: Metadata = {
-  title: "Changelog",
-  description: "Release notes and milestones for Anime UI.",
-};
 
 const RELEASES = [
   {
@@ -34,54 +27,50 @@ const RELEASES = [
 
 export default function ChangelogPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col lg:flex-row gap-4 lg:gap-8">
-      <DocsSidebar />
+    <main className="min-w-0 py-10 space-y-10 max-w-3xl">
+      <header className="space-y-3 border-b border-[var(--border)] pb-8">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.12]">
+          Changelog
+        </h1>
+        <p className="text-base text-[var(--secondary)]">
+          Releases and notable changes to Anime UI.
+        </p>
+      </header>
 
-      <main className="flex-1 min-w-0 py-10 space-y-10 max-w-3xl">
-        <header className="space-y-3 border-b border-[var(--border)] pb-8">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.12]">
-            Changelog
-          </h1>
-          <p className="text-base text-[var(--secondary)]">
-            Releases and notable changes to Anime UI.
-          </p>
-        </header>
-
-        <div className="space-y-10">
-          {RELEASES.map((rel, index) => (
-            <article
-              key={rel.version}
-              className={`space-y-3 ${
-                index > 0 ? "border-t border-[var(--border)] pt-10" : ""
-              }`}
-            >
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="font-mono text-xs font-semibold text-[var(--acc)]">
-                  {rel.version}
-                </span>
-                <span className="text-xs text-[var(--mute)]">{rel.date}</span>
-              </div>
-              <h2 className="text-xl font-semibold text-[var(--text)]">
-                {rel.title}
-              </h2>
-              <ul className="space-y-1.5 text-sm text-[var(--secondary)] list-disc pl-5 marker:text-[var(--mute)]">
-                {rel.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="border-t border-[var(--border)] pt-6">
-          <Link
-            href="/components"
-            className="text-sm font-medium text-[var(--acc)] hover:underline"
+      <div className="space-y-10">
+        {RELEASES.map((rel, index) => (
+          <article
+            key={rel.version}
+            className={`space-y-3 ${
+              index > 0 ? "border-t border-[var(--border)] pt-10" : ""
+            }`}
           >
-            Browse all {counts.components} components
-          </Link>
-        </div>
-      </main>
-    </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-mono text-xs font-semibold text-[var(--acc)]">
+                {rel.version}
+              </span>
+              <span className="text-xs text-[var(--mute)]">{rel.date}</span>
+            </div>
+            <h2 className="text-xl font-semibold text-[var(--text)]">
+              {rel.title}
+            </h2>
+            <ul className="space-y-1.5 text-sm text-[var(--secondary)] list-disc pl-5 marker:text-[var(--mute)]">
+              {rel.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div className="border-t border-[var(--border)] pt-6">
+        <Link
+          href="/components"
+          className="text-sm font-medium text-[var(--acc)] hover:underline"
+        >
+          Browse all {counts.components} components
+        </Link>
+      </div>
+    </main>
   );
 }

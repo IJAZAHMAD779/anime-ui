@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DocsShell } from "@/components/DocsShell";
 
 export const metadata: Metadata = {
   title: "UI Blocks & Templates",
@@ -6,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function BlocksLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <DocsShell>{children}</DocsShell>;
 }

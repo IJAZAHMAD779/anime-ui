@@ -31,16 +31,7 @@ export default function ComponentsIndexPage() {
 
   return (
     <main className="flex-1 min-w-0 py-8 sm:py-10">
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-1.5 text-xs text-[var(--mute)]"
-      >
-        <span>Components</span>
-        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="font-medium text-[var(--text)]">Overview</span>
-      </nav>
-
-      <header className="mt-6 border-b border-dashed border-[var(--border)] pb-8">
+      <header className="border-b border-dashed border-[var(--border)] pb-8">
         <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--acc)]">
           Component library
         </p>

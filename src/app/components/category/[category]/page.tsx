@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getCategories, getCategoryById, getComponentsByCategory } from "@/lib/registry";
 
 export function generateStaticParams() {
@@ -14,9 +14,9 @@ export async function generateMetadata({
 }) {
   const { category } = await params;
   const cat = getCategoryById(category);
-  if (!cat) return { title: "Category Not Found — Anime UI" };
+  if (!cat) return { title: "Category Not Found" };
   return {
-    title: `${cat.name} (${cat.count}) — Anime UI`,
+    title: `${cat.name} (${cat.count})`,
     description: cat.description,
   };
 }
@@ -35,13 +35,6 @@ export default async function CategoryPage({
   return (
     <main className="flex-1 min-w-0 py-10 space-y-8">
         <div className="space-y-3 border-b border-[var(--border)] pb-6">
-          <Link
-            href="/components"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--mute)] hover:text-[var(--text)]"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            All Categories
-          </Link>
           <div className="flex items-center gap-3">
             <h1 className="text-3xl font-display font-bold tracking-tight">{cat.name}</h1>
             <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-mono text-[var(--acc)]">
