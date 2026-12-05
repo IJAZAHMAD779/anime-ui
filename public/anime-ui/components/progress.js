@@ -45,7 +45,7 @@ class SakugaProgress extends fx.Base {
   }
   connectedCallback() {
     super.connectedCallback();
-    if (this.ready && !this.layer) this.layer = persist((k, tt, dt) => this.paint(tt, dt));
+    if (this.ready && !this.layer) this.layer = persist((k, tt, dt) => this.paint(tt, dt), this.back);
     if (!this._io && typeof IntersectionObserver !== 'undefined') {
       this._io = new IntersectionObserver((entries) => {
         this.vis = entries[0]?.isIntersecting ?? true;

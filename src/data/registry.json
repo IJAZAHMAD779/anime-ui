@@ -168,7 +168,7 @@
       "html": "<anime-progress demo label=\"Loading\"></anime-progress>",
       "attrs": "label, demo",
       "events": "anime:done; call el.set(0..1) and el.reset()",
-      "sizeBytes": 11956
+      "sizeBytes": 11967
     },
     {
       "slug": "rating",
