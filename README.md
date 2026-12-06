@@ -2,12 +2,12 @@
   <img src="docs/assets/brand.webp" width="88" height="88" alt="Anime UI logo" />
   <h1>Anime UI</h1>
   <p><strong>Spring-driven web components for interfaces that feel alive.</strong></p>
-  <p>102 framework-agnostic Custom Elements built on damped springs and a shared Canvas FX engine.<br />Zero dependencies. Shadow DOM. MIT licensed.</p>
+  <p>112 framework-agnostic Custom Elements built on damped springs and a shared Canvas FX engine.<br />Zero dependencies. Shadow DOM. MIT licensed.</p>
 
   <p>
     <a href="https://animeui-kit.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live-demo-ff5512?style=flat-square" /></a>
     <a href="https://github.com/IJAZAHMAD779/anime-ui/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/IJAZAHMAD779/anime-ui?style=flat-square&amp;color=ff5512&amp;label=stars" /></a>
-    <img alt="102 components" src="https://img.shields.io/badge/components-102-111418?style=flat-square" />
+    <img alt="112 components" src="https://img.shields.io/badge/components-112-111418?style=flat-square" />
     <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-ff5512?style=flat-square" />
     <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111418?style=flat-square" />
   </p>
@@ -32,9 +32,9 @@ Most component libraries give you a box and an easing curve. Anime UI gives you 
 
 - **Motion with a reason.** Presses, drags, and scrolling feed damped harmonic springs. Each component settles and stops instead of looping forever.
 - **Framework-agnostic by design.** Every component is a standard Custom Element. Use it in plain HTML, React, Next.js, Vue, Svelte, or any stack that renders the DOM. No wrapper, adapter, or runtime dependency.
-- **A real design language.** Ink outlines, offset shadows, screentone details, and one coherent `--sk-*` token system across all 102 components. Light, dark, four presets, or any accent color you want.
+- **A real design language.** Ink outlines, offset shadows, screentone details, and one coherent `--sk-*` token system across all 112 components. Light, dark, four presets, or any accent color you want.
 - **Fast by construction.** One shared `requestAnimationFrame` loop drives every spring and canvas effect. When everything settles, it stops scheduling frames. Canvas FX are skipped entirely for `prefers-reduced-motion`.
-- **Install only what you use.** Load `core.js` once and add just the component files you need. Registry deduplication cuts the full set from roughly 1.25 MB to 356 KB.
+- **Install only what you use.** Load `core.js` once and add just the component files you need. Registry deduplication cuts the full set from roughly 1.41 MB to 518 KB.
 - **Responsive and accessible.** Layouts are tested from 320 px to 1440 px, controls stay touch-friendly, keyboard focus is visible, and dialogs/menus expose proper ARIA state.
 
 ## Quick start
@@ -131,16 +131,16 @@ The source checkout path needs no npm publish; it reads the registry from `publi
 
 | Category | Count | A few highlights |
 | :--- | ---: | :--- |
-| Actions & Core Inputs | 12 | button, toggle, slider, checkbox, radio, rating |
+| Actions & Core Inputs | 15 | button, icon button, app store, social, toggle, slider, rating |
 | Pickers & Rich Forms | 13 | select, combobox, OTP, tags, file drop, date pickers |
 | Navigation & Wayfinding | 10 | tabs, accordion, breadcrumb, pagination, sidebar |
-| Overlays & Feedback | 13 | modal, drawer, toast, tooltip, popover, alert |
-| Layout & Interactive Surfaces | 10 | card, bento, split, carousel, tilt, spotlight |
-| Data Display & Dev Utils | 12 | table, datagrid, badge, avatar, JSON viewer |
-| Data Visualization & Charts | 11 | chart, candlestick, radar, gauge, heatmap, sankey |
+| Overlays & Feedback | 14 | modal, drawer, toast, notification center, tooltip, alert |
+| Layout & Interactive Surfaces | 11 | card, bento, split, carousel, tilt, spotlight, divider |
+| Data Display & Dev Utils | 15 | table, datagrid, badge, rating summary, empty state, QR, JSON viewer |
+| Data Visualization & Charts | 12 | chart, candlestick, radar, gauge, pie/donut, heatmap, sankey |
 | Productivity & Pro Workflows | 11 | kanban, spreadsheet, gantt, scheduler, code diff |
-| Media, Effects & Micro-FX | 10 | audio, progress, countdown, confetti, cropper |
-| **Total** | **102** | **9 categories** |
+| Media, Effects & Micro-FX | 11 | audio, video player, progress, countdown, confetti, cropper |
+| **Total** | **112** | **9 categories** |
 
 Browse every component with live demos, attributes, events, and install commands at **[animeui-kit.vercel.app/components](https://animeui-kit.vercel.app/components)**.
 
@@ -207,7 +207,7 @@ core.js ── one shared spring clock + one Canvas 2D renderer
    ├── components/button.js      ── <anime-button>
    ├── components/slider.js      ── <anime-slider>
    ├── components/kanban.js      ── <anime-kanban>
-   └── …                         102 independently loadable elements
+   └── …                         112 independently loadable elements
 ```
 
 - **Shadow DOM encapsulation.** Component styles and markup stay isolated; CSS variables are the intentional public API.

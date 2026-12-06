@@ -111,7 +111,10 @@ try {
     env,
   });
   const list = run(process.execPath, [cli, "list"], { cwd: project, env });
-  if (!list.includes("102 Components")) {
+  const expectedCount = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, "public", "registry", "index.json"), "utf8")
+  ).count;
+  if (!list.includes(`${expectedCount} Components`)) {
     throw new Error("CLI list did not read the bundled registry");
   }
 
@@ -132,7 +135,7 @@ try {
   }
 
   console.log(
-    `CLI smoke test passed: anime-ui-kit@${version}, offline init/add/list, 102 components.`
+    `CLI smoke test passed: anime-ui-kit@${version}, offline init/add/list, ${expectedCount} components.`
   );
 } finally {
   fs.rmSync(tempRoot, { recursive: true, force: true });

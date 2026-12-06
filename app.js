@@ -543,7 +543,7 @@ const ITEMS = [
  attrs: 'Play/Pause + bar scrubber',
  events: 'toggle, scrub',
  },
- // 24 Rare & Specialized Components (102 total)
+ // Rare & Specialized Components (112 total)
  {
  id: 'cropper', name: 'Image Cropper', tag: 'anime-cropper', cat: 'data', orig: false, pro: true,
  how: 'Move the box or pull any of eight handles; lock a ratio and crop.',
@@ -725,6 +725,76 @@ const ITEMS = [
  html: '<anime-audio src="/audio/spring-take.wav" title="Spring take 04"></anime-audio>',
  attrs: 'src, title, volume (0–1), loop, muted, disabled; volume + rate controls',
  events: 'play, pause, timeupdate, seek, ended, error (e.detail); methods play(), pause(), toggle(), seek(seconds)',
+ },
+  {
+ id: 'iconbtn', file: 'icon-button', name: 'Icon Button', tag: 'anime-icon-button', cat: 'data', orig: false,
+ how: 'A compact icon action with a spring press, impact ring, and optional badge.',
+ html: '<div class="inline-row"><anime-icon-button icon="heart" label="Save to favourites" variant="solid"></anime-icon-button><anime-icon-button icon="sparkles" label="Generate" variant="soft"></anime-icon-button><anime-icon-button icon="copy" label="Copy link"></anime-icon-button><anime-icon-button icon="mail" label="Notifications" badge="3" toggle></anime-icon-button></div>',
+ attrs: 'icon, label, variant="outline|solid|soft|ghost", size="sm|md|lg", badge, toggle, pressed, disabled',
+ events: 'press (label), change (pressed)',
+ },
+ {
+ id: 'notifications', file: 'notification-center', name: 'Notification Center', tag: 'anime-notification-center', cat: 'overlay', orig: false,
+ how: 'An inbox panel with unread counts, filters, and springy read states.',
+ html: '<anime-notification-center open></anime-notification-center>',
+ attrs: 'open, items (JSON array of {id,kind,title,body,time,unread})',
+ events: 'open, close, read (id, title, unread), readall, viewall; methods toggle(force)',
+ },
+ {
+ id: 'ratingsum', file: 'rating-summary', name: 'Rating Summary', tag: 'anime-rating-summary', cat: 'data', orig: false,
+ how: 'A review score card with fractional stars that pop in one by one.',
+ html: '<anime-rating-summary score="4.8" count="1284" label="Excellent"></anime-rating-summary>',
+ attrs: 'score (0–5), max, count, label',
+ events: 'display-only; updates on attribute change',
+ },
+ {
+ id: 'store', file: 'app-store', name: 'App Store Buttons', tag: 'anime-app-store', cat: 'data', orig: false,
+ how: 'Paired iOS and Android badges with brand marks, sheen, and a spring tap.',
+ html: '<anime-app-store></anime-app-store>',
+ attrs: 'ios-href, android-href, disabled',
+ events: 'download (platform: ios | android)',
+ },
+ {
+ id: 'qr', name: 'QR Code', tag: 'anime-qr', cat: 'data', orig: false,
+ how: 'A scannable QR card (versions 1–10, EC M) with a copy-to-clipboard action.',
+ html: '<anime-qr value="https://anime-ui.dev" title="Open the demo"></anime-qr>',
+ attrs: 'value, label, title; max 214 UTF-8 bytes',
+ events: 'copy (value)',
+ },
+ {
+ id: 'social', name: 'Social Buttons', tag: 'anime-social', cat: 'data', orig: false,
+ how: 'Provider sign-in buttons with real brand marks and a brand-tinted hover.',
+ html: '<anime-social providers="google,github,apple"></anime-social>',
+ attrs: 'providers="google,github,apple", disabled',
+ events: 'social (provider, name)',
+ },
+ {
+ id: 'video', file: 'video-player', name: 'Video Player', tag: 'anime-video-player', cat: 'data', orig: false, wide: true,
+ how: 'A cinematic stage with custom transport, seek rail, mute, and fullscreen.',
+ html: '<anime-video-player title="Spring Loop" description="A study in light and motion" current="24" duration="96"></anime-video-player>',
+ attrs: 'src, poster, title, description, episode, duration, current, loop, muted, autoplay',
+ events: 'play, pause, timeupdate, seek, ended, mute, unmute, fullscreen; methods play(), pause(), toggle(), seek(seconds)',
+ },
+ {
+ id: 'divider', name: 'Content Divider', tag: 'anime-divider', cat: 'data', orig: false,
+ how: 'A chapter-break rule that draws itself out from a floating label.',
+ html: '<anime-divider label="New chapter"></anime-divider>',
+ attrs: 'label',
+ events: 'select (label)',
+ },
+ {
+ id: 'emptystate', file: 'empty-state', name: 'Empty State', tag: 'anime-empty-state', cat: 'data', orig: false,
+ how: 'A blank-panel illustration and clear next step for empty lists and searches.',
+ html: '<anime-empty-state title="No sketches yet" description="This shelf is waiting for its first piece. Start a new canvas and make a mark." action="New sketch"></anime-empty-state>',
+ attrs: 'title, description, action, hide-action, compact',
+ events: 'action (title)',
+ },
+ {
+ id: 'pie', file: 'pie-chart', name: 'Pie / Donut Chart', tag: 'anime-pie-chart', cat: 'data', orig: false,
+ how: 'A spring-animated donut with a hoverable legend and live percentages.',
+ html: '<anime-pie-chart values="38,27,21,14" labels="Action,Drama,Slice of life,Fantasy" total="128" caption="tracks" title="Watch mix"></anime-pie-chart>',
+ attrs: 'values, labels, title, meta, total, caption',
+ events: 'select (index, label, value, percent)',
  },
 ];
 
