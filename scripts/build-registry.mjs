@@ -64,8 +64,8 @@ const CATEGORIES = [
   {
     id: "actions",
     name: "Actions & Core Inputs",
-    description: "Tactile buttons, switches, sliders, checkboxes, and core text inputs with spring squash-and-stretch.",
-    ids: ["button", "toggle", "checkbox", "radio", "input", "textarea", "number", "password", "slider", "range", "knob", "rating"],
+    description: "Tactile buttons, icon buttons, app store badges, social sign-in, switches, sliders, and core text inputs with spring squash-and-stretch.",
+    ids: ["button", "iconbtn", "store", "social", "toggle", "checkbox", "radio", "input", "textarea", "number", "password", "slider", "range", "knob", "rating"],
   },
   {
     id: "pickers",
@@ -82,26 +82,26 @@ const CATEGORIES = [
   {
     id: "overlays",
     name: "Overlays & Feedback",
-    description: "Spring modals, drawers, toasts, popovers, tooltips, alerts, spinners, and skeletons.",
-    ids: ["modal", "drawer", "confirm", "popover", "tooltip", "context", "toast", "alert", "banner", "tour", "lightbox", "spinner", "skeleton"],
+    description: "Spring modals, drawers, toasts, notification centers, popovers, tooltips, alerts, spinners, and skeletons.",
+    ids: ["modal", "drawer", "confirm", "popover", "tooltip", "context", "toast", "notifications", "alert", "banner", "tour", "lightbox", "spinner", "skeleton"],
   },
   {
     id: "surfaces",
     name: "Layout & Interactive Surfaces",
-    description: "Cards, bento grids, 3D tilt, spotlight, magnetic pulls, flipcards, and sortable lists.",
-    ids: ["card", "bento", "split", "carousel", "flipcard", "tilt", "spotlight", "magnetic", "marquee", "sortable"],
+    description: "Cards, bento grids, 3D tilt, spotlight, magnetic pulls, flipcards, dividers, and sortable lists.",
+    ids: ["card", "bento", "split", "carousel", "flipcard", "tilt", "spotlight", "magnetic", "marquee", "sortable", "divider"],
   },
   {
     id: "data-display",
     name: "Data Display & Dev Utils",
-    description: "Tables, editable datagrids, badges, avatars, stats, timelines, terminals, and JSON viewers.",
-    ids: ["table", "datagrid", "badge", "avatar", "chip", "stat", "timeline", "kbd", "copy", "hotkey", "json", "terminal"],
+    description: "Tables, editable datagrids, badges, avatars, rating summaries, empty states, QR codes, stats, timelines, terminals, and JSON viewers.",
+    ids: ["table", "datagrid", "badge", "avatar", "chip", "stat", "ratingsum", "timeline", "emptystate", "qr", "kbd", "copy", "hotkey", "json", "terminal"],
   },
   {
     id: "charts",
     name: "Data Visualization & Charts",
-    description: "Area, candlestick, radar, gauge, heatmap, treemap, funnel, sankey, and waveform charts.",
-    ids: ["chart", "candlestick", "radar", "gauge", "heatmap", "treemap", "funnel", "sankey", "radialbar", "meter", "waveform"],
+    description: "Area, candlestick, radar, gauge, pie and donut, heatmap, treemap, funnel, sankey, and waveform charts.",
+    ids: ["chart", "candlestick", "radar", "gauge", "heatmap", "treemap", "funnel", "sankey", "radialbar", "pie", "meter", "waveform"],
   },
   {
     id: "workflows",
@@ -112,8 +112,8 @@ const CATEGORIES = [
   {
     id: "effects",
     name: "Media, Effects & Micro-FX",
-    description: "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, audio playback, and TOTP.",
-    ids: ["progress", "confetti", "countdown", "reactions", "compare", "cropper", "gradient", "scrubber", "totp", "audio"],
+    description: "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, audio and video playback, and TOTP.",
+    ids: ["progress", "confetti", "countdown", "reactions", "compare", "cropper", "gradient", "scrubber", "totp", "audio", "video"],
   },
 ];
 

@@ -1,6 +1,6 @@
 # anime-ui-kit
 
-Official installer for [Anime UI](https://animeui-kit.vercel.app) — 102 zero-dependency, spring-physics Web Components.
+Official installer for [Anime UI](https://animeui-kit.vercel.app) — 112 zero-dependency, spring-physics Web Components.
 
 ```bash
 npx --yes anime-ui-kit init

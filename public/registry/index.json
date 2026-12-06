@@ -1,12 +1,12 @@
 {
   "version": "2.0.0",
-  "count": 102,
+  "count": 112,
   "categories": [
     {
       "id": "actions",
       "name": "Actions & Core Inputs",
-      "description": "Tactile buttons, switches, sliders, checkboxes, and core text inputs with spring squash-and-stretch.",
-      "count": 12
+      "description": "Tactile buttons, icon buttons, app store badges, social sign-in, switches, sliders, and core text inputs with spring squash-and-stretch.",
+      "count": 15
     },
     {
       "id": "pickers",
@@ -23,26 +23,26 @@
     {
       "id": "overlays",
       "name": "Overlays & Feedback",
-      "description": "Spring modals, drawers, toasts, popovers, tooltips, alerts, spinners, and skeletons.",
-      "count": 13
+      "description": "Spring modals, drawers, toasts, notification centers, popovers, tooltips, alerts, spinners, and skeletons.",
+      "count": 14
     },
     {
       "id": "surfaces",
       "name": "Layout & Interactive Surfaces",
-      "description": "Cards, bento grids, 3D tilt, spotlight, magnetic pulls, flipcards, and sortable lists.",
-      "count": 10
+      "description": "Cards, bento grids, 3D tilt, spotlight, magnetic pulls, flipcards, dividers, and sortable lists.",
+      "count": 11
     },
     {
       "id": "data-display",
       "name": "Data Display & Dev Utils",
-      "description": "Tables, editable datagrids, badges, avatars, stats, timelines, terminals, and JSON viewers.",
-      "count": 12
+      "description": "Tables, editable datagrids, badges, avatars, rating summaries, empty states, QR codes, stats, timelines, terminals, and JSON viewers.",
+      "count": 15
     },
     {
       "id": "charts",
       "name": "Data Visualization & Charts",
-      "description": "Area, candlestick, radar, gauge, heatmap, treemap, funnel, sankey, and waveform charts.",
-      "count": 11
+      "description": "Area, candlestick, radar, gauge, pie and donut, heatmap, treemap, funnel, sankey, and waveform charts.",
+      "count": 12
     },
     {
       "id": "workflows",
@@ -53,8 +53,8 @@
     {
       "id": "effects",
       "name": "Media, Effects & Micro-FX",
-      "description": "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, audio playback, and TOTP.",
-      "count": 10
+      "description": "Storm-cloud progress bars, confetti cannons, countdowns, reactions, cropper, audio and video playback, and TOTP.",
+      "count": 11
     }
   ],
   "components": [
@@ -873,6 +873,86 @@
       "category": "effects",
       "tier": "extended",
       "description": "Play over a waveform seek, adjust volume and speed, and keep time in sync"
+    },
+    {
+      "slug": "iconbtn",
+      "name": "Icon Button",
+      "tag": "anime-icon-button",
+      "category": "actions",
+      "tier": "extended",
+      "description": "A compact icon action with a spring press, impact ring, and optional badge"
+    },
+    {
+      "slug": "notifications",
+      "name": "Notification Center",
+      "tag": "anime-notification-center",
+      "category": "overlays",
+      "tier": "extended",
+      "description": "An inbox panel with unread counts, filters, and springy read states"
+    },
+    {
+      "slug": "ratingsum",
+      "name": "Rating Summary",
+      "tag": "anime-rating-summary",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "A review score card with fractional stars that pop in one by one"
+    },
+    {
+      "slug": "store",
+      "name": "App Store Buttons",
+      "tag": "anime-app-store",
+      "category": "actions",
+      "tier": "extended",
+      "description": "Paired iOS and Android badges with brand marks, sheen, and a spring tap"
+    },
+    {
+      "slug": "qr",
+      "name": "QR Code",
+      "tag": "anime-qr",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "A scannable QR card (versions 1–10, EC M) with a copy-to-clipboard action"
+    },
+    {
+      "slug": "social",
+      "name": "Social Buttons",
+      "tag": "anime-social",
+      "category": "actions",
+      "tier": "extended",
+      "description": "Provider sign-in buttons with real brand marks and a brand-tinted hover"
+    },
+    {
+      "slug": "video",
+      "name": "Video Player",
+      "tag": "anime-video-player",
+      "category": "effects",
+      "tier": "extended",
+      "description": "A cinematic stage with custom transport, seek rail, mute, and fullscreen"
+    },
+    {
+      "slug": "divider",
+      "name": "Content Divider",
+      "tag": "anime-divider",
+      "category": "surfaces",
+      "tier": "extended",
+      "description": "A chapter-break rule that draws itself out from a floating label"
+    },
+    {
+      "slug": "emptystate",
+      "name": "Empty State",
+      "tag": "anime-empty-state",
+      "category": "data-display",
+      "tier": "extended",
+      "description": "A blank-panel illustration and clear next step for empty lists and searches"
+    },
+    {
+      "slug": "pie",
+      "name": "Pie / Donut Chart",
+      "tag": "anime-pie-chart",
+      "category": "charts",
+      "tier": "extended",
+      "description": "A spring-animated donut with a hoverable legend and live percentages"
     }
   ]
 }
