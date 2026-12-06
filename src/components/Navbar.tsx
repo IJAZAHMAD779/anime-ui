@@ -10,7 +10,7 @@ import { CommandSearch } from "./CommandSearch";
 const NAV_LINKS = [
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
-  { href: "/blocks", label: "Blocks" },
+  { href: "/pages", label: "Pages" },
   { href: "/docs/theming", label: "Themes" },
   { href: "/docs/architecture", label: "Architecture" },
 ];
