@@ -36,8 +36,18 @@ const DOC_NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/docs/installation", label: "Installation & CLI", icon: Terminal },
   { href: "/docs/theming", label: "Theme Studio", icon: Palette },
   { href: "/docs/architecture", label: "VFX Architecture", icon: Cpu },
-  { href: "/blocks", label: "Building blocks", icon: Blocks },
   { href: "/changelog", label: "Changelog", icon: History },
+];
+
+const BLOCK_LINKS = [
+  { href: "/blocks#login", label: "Login" },
+  { href: "/blocks#signup", label: "Sign Up" },
+  { href: "/blocks#sidebar", label: "Sidebar Shell" },
+  { href: "/blocks#analytics", label: "Analytics" },
+  { href: "/blocks#settings", label: "Settings" },
+  { href: "/blocks#billing", label: "Billing" },
+  { href: "/blocks#upload", label: "Asset Upload" },
+  { href: "/blocks#empty", label: "Empty State" },
 ];
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -69,11 +79,13 @@ export function DocsSidebar({
   const categories = getCategories();
   const components = getAllComponents();
 
-  const [filter, setFilter] = useState("");
+  const docsActive = DOC_NAV.some((item) => pathname === item.href);
+  const blocksActive = pathname.startsWith("/blocks");
+
+  const [docsOpen, setDocsOpen] = useState(docsActive);
+  const [blocksOpen, setBlocksOpen] = useState(blocksActive);
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  const isFiltering = filter.trim().length > 0;
 
   const activeCategoryId = useMemo(() => {
     const categoryMatch = pathname.match(/^\/components\/category\/([^/]+)/);
@@ -90,6 +102,14 @@ export function DocsSidebar({
   }, [pathname, categories, components]);
 
   useEffect(() => {
+    if (docsActive) setDocsOpen(true);
+  }, [docsActive]);
+
+  useEffect(() => {
+    if (blocksActive) setBlocksOpen(true);
+  }, [blocksActive]);
+
+  useEffect(() => {
     if (!activeCategoryId) return;
     setOpenCategories((current) => {
       if (current.has(activeCategoryId)) return current;
@@ -99,22 +119,16 @@ export function DocsSidebar({
     });
   }, [activeCategoryId]);
 
-  const groupedCategories = useMemo(() => {
-    const query = filter.trim().toLowerCase();
-    return categories
-      .map((category) => {
-        const items = components.filter((component) => {
-          if (component.category !== category.id) return false;
-          if (!query) return true;
-          return (
-            component.name.toLowerCase().includes(query) ||
-            component.slug.toLowerCase().includes(query)
-          );
-        });
-        return { ...category, items };
-      })
-      .filter((category) => !query || category.items.length > 0);
-  }, [categories, components, filter]);
+  const groupedCategories = useMemo(
+    () =>
+      categories.map((category) => ({
+        ...category,
+        items: components.filter(
+          (component) => component.category === category.id
+        ),
+      })),
+    [categories, components]
+  );
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -130,7 +144,7 @@ export function DocsSidebar({
     if (outOfView) {
       container.scrollTop += activeRect.top - containerRect.top - 64;
     }
-  }, [pathname, openCategories, filter]);
+  }, [pathname, openCategories, docsOpen, blocksOpen]);
 
   const toggleCategory = (id: string) => {
     setOpenCategories((current) => {
@@ -162,32 +176,28 @@ export function DocsSidebar({
           </span>
         </Link>
 
-        {onClose && (
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Close navigation"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
+            onClick={onSearch}
+            aria-haspopup="dialog"
+            aria-label="Search components"
+            title="Search components (⌘K)"
+            className="grid h-8 w-8 place-items-center rounded-lg text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <Search className="h-4 w-4" aria-hidden="true" />
           </button>
-        )}
-      </div>
-
-      <div className="px-3 pb-4">
-        <button
-          type="button"
-          onClick={onSearch}
-          aria-haspopup="dialog"
-          aria-label="Search components"
-          className="flex h-9 w-full items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)]/70 px-3 text-left text-xs text-[var(--mute)] transition-colors hover:border-[var(--acc)]/40 hover:text-[var(--text)]"
-        >
-          <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate">Search components...</span>
-          <kbd className="shrink-0 rounded border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--mute)]">
-            ⌘K
-          </kbd>
-        </button>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close navigation"
+              className="grid h-8 w-8 place-items-center rounded-lg text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
 
       <div
@@ -195,38 +205,133 @@ export function DocsSidebar({
         className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-7"
       >
         <nav aria-label="Library navigation">
-          <p className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--mute)]">
-            Documentation
-          </p>
-          <div className="space-y-px">
-            {DOC_NAV.map((item) => {
-              const active = pathname === item.href;
-              const Icon = item.icon;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onNavigate}
-                  aria-current={active ? "page" : undefined}
-                  data-active={active ? "true" : undefined}
-                  className={`flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[13px] transition-colors ${
-                    active
-                      ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
-                      : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+          <ul>
+            <li className="border-b border-dotted border-[var(--border)]">
+              <button
+                type="button"
+                onClick={() => setDocsOpen((open) => !open)}
+                aria-expanded={docsOpen}
+                aria-controls={`${variant}-docs-nav`}
+                aria-label={`${docsOpen ? "Collapse" : "Expand"} Documentation`}
+                data-active={docsActive ? "true" : undefined}
+                className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-3 text-left text-[13px] leading-snug transition-colors ${
+                  docsActive
+                    ? "font-semibold text-[var(--text)]"
+                    : "text-[var(--secondary)] hover:bg-[var(--surface)]/50 hover:text-[var(--text)]"
+                }`}
+              >
+                <BookOpen
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
+                  aria-hidden="true"
+                />
+                <span className="truncate">Documentation</span>
+                <ChevronDown
+                  className={`ml-auto h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
+                    docsOpen ? "rotate-180" : ""
                   }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {docsOpen && (
+                <div
+                  id={`${variant}-docs-nav`}
+                  className="mb-2 ml-3 space-y-0.5 border-l border-[var(--border)] pl-2.5"
                 >
-                  <Icon
-                    className={`h-3.5 w-3.5 shrink-0 ${
-                      active ? "text-[var(--acc)]" : "text-[var(--mute)]"
+                  {DOC_NAV.map((item) => {
+                    const active = pathname === item.href;
+                    const Icon = item.icon;
+
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={active ? "page" : undefined}
+                        data-active={active ? "true" : undefined}
+                        className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                          active
+                            ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                            : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                        }`}
+                      >
+                        <Icon
+                          className={`h-3 w-3 shrink-0 ${
+                            active ? "text-[var(--acc)]" : "text-[var(--mute)]"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </li>
+
+            <li className="border-b border-dotted border-[var(--border)]">
+              <button
+                type="button"
+                onClick={() => setBlocksOpen((open) => !open)}
+                aria-expanded={blocksOpen}
+                aria-controls={`${variant}-blocks-nav`}
+                aria-label={`${blocksOpen ? "Collapse" : "Expand"} Building blocks`}
+                data-active={blocksActive ? "true" : undefined}
+                className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-3 text-left text-[13px] leading-snug transition-colors ${
+                  blocksActive
+                    ? "font-semibold text-[var(--text)]"
+                    : "text-[var(--secondary)] hover:bg-[var(--surface)]/50 hover:text-[var(--text)]"
+                }`}
+              >
+                <Blocks
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
+                  aria-hidden="true"
+                />
+                <span className="truncate">Building blocks</span>
+                <ChevronDown
+                  className={`ml-auto h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
+                    blocksOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {blocksOpen && (
+                <div
+                  id={`${variant}-blocks-nav`}
+                  className="mb-2 ml-3 space-y-0.5 border-l border-[var(--border)] pl-2.5"
+                >
+                  <Link
+                    href="/blocks"
+                    onClick={onNavigate}
+                    aria-current={pathname === "/blocks" ? "page" : undefined}
+                    data-active={pathname === "/blocks" ? "true" : undefined}
+                    className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                      pathname === "/blocks"
+                        ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
                     }`}
-                    aria-hidden="true"
-                  />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
+                  >
+                    <LayoutGrid
+                      className="h-3 w-3 shrink-0 opacity-70"
+                      aria-hidden="true"
+                    />
+                    Overview
+                  </Link>
+                  {BLOCK_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onNavigate}
+                      className="block truncate rounded-md px-2 py-1 text-xs text-[var(--mute)] transition-colors hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </li>
+          </ul>
         </nav>
 
         <div className="mt-7">
@@ -248,34 +353,9 @@ export function DocsSidebar({
             </Link>
           </div>
 
-          <div className="relative mb-2 px-1">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--mute)]"
-              aria-hidden="true"
-            />
-            <input
-              type="text"
-              value={filter}
-              onChange={(event) => setFilter(event.target.value)}
-              placeholder="Filter components..."
-              aria-label="Filter sidebar components"
-              className="h-8 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)]/70 pl-8 pr-7 text-[11px] text-[var(--text)] placeholder:text-[var(--mute)] focus:border-[var(--acc)] focus:outline-none"
-            />
-            {filter && (
-              <button
-                type="button"
-                onClick={() => setFilter("")}
-                aria-label="Clear sidebar filter"
-                className="absolute right-2.5 top-1/2 grid h-5 w-5 -translate-y-1/2 place-items-center rounded text-[var(--mute)] hover:text-[var(--text)]"
-              >
-                <X className="h-3 w-3" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
           <ul>
             {groupedCategories.map((category) => {
-              const open = isFiltering || openCategories.has(category.id);
+              const open = openCategories.has(category.id);
               const categoryActive = activeCategoryId === category.id;
               const CategoryIcon = CATEGORY_ICONS[category.id] ?? Layers;
 
@@ -286,9 +366,7 @@ export function DocsSidebar({
                 >
                   <button
                     type="button"
-                    onClick={() => {
-                      if (!isFiltering) toggleCategory(category.id);
-                    }}
+                    onClick={() => toggleCategory(category.id)}
                     aria-expanded={open}
                     aria-controls={`${variant}-docs-cat-${category.id}`}
                     aria-label={`${open ? "Collapse" : "Expand"} ${
@@ -369,11 +447,6 @@ export function DocsSidebar({
               );
             })}
 
-            {groupedCategories.length === 0 && (
-              <li className="px-2 py-2 text-xs text-[var(--mute)]">
-                No matching components.
-              </li>
-            )}
           </ul>
         </div>
       </div>
