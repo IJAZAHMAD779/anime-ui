@@ -273,14 +273,17 @@ export function DocsSidebar({
             )}
           </div>
 
-          <ul className="space-y-px">
+          <ul>
             {groupedCategories.map((category) => {
               const open = isFiltering || openCategories.has(category.id);
               const categoryActive = activeCategoryId === category.id;
               const CategoryIcon = CATEGORY_ICONS[category.id] ?? Layers;
 
               return (
-                <li key={category.id}>
+                <li
+                  key={category.id}
+                  className="border-b border-dotted border-[var(--border)]"
+                >
                   <button
                     type="button"
                     onClick={() => {
@@ -290,30 +293,23 @@ export function DocsSidebar({
                     aria-controls={`${variant}-docs-cat-${category.id}`}
                     aria-label={`${open ? "Collapse" : "Expand"} ${
                       category.name
-                    }, ${isFiltering ? category.items.length : category.count} components`}
+                    }`}
                     data-active={categoryActive ? "true" : undefined}
-                    className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug transition-colors ${
+                    className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-3 text-left text-[13px] leading-snug transition-colors ${
                       categoryActive
-                        ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
-                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                        ? "font-semibold text-[var(--text)]"
+                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/50 hover:text-[var(--text)]"
                     }`}
                   >
                     <CategoryIcon
-                      className={`h-3.5 w-3.5 shrink-0 ${
-                        categoryActive
-                          ? "text-[var(--acc)]"
-                          : "text-[var(--mute)]"
-                      }`}
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
                       aria-hidden="true"
                     />
                     <span className="truncate">
                       {categoryShortLabel(category.id, category.name)}
                     </span>
-                    <span className="ml-auto shrink-0 font-mono text-[10px] text-[var(--mute)]">
-                      {isFiltering ? category.items.length : category.count}
-                    </span>
                     <ChevronDown
-                      className={`h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
+                      className={`ml-auto h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
                         open ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
@@ -323,7 +319,7 @@ export function DocsSidebar({
                   {open && (
                     <div
                       id={`${variant}-docs-cat-${category.id}`}
-                      className="mb-1 ml-3 mt-0.5 space-y-px border-l border-[var(--border)] pl-2.5"
+                      className="mb-2 ml-3 space-y-0.5 border-l border-[var(--border)] pl-2.5"
                     >
                       <Link
                         href={`/components/category/${category.id}`}
