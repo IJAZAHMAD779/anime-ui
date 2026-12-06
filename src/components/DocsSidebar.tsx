@@ -155,6 +155,15 @@ export function DocsSidebar({
     });
   };
 
+  const openCategory = (id: string) => {
+    setOpenCategories((current) => {
+      if (current.has(id)) return current;
+      const next = new Set(current);
+      next.add(id);
+      return next;
+    });
+  };
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between gap-3 px-5 pb-4 pt-5">
@@ -269,90 +278,10 @@ export function DocsSidebar({
               )}
             </li>
 
-            <li className="border-b border-dotted border-[var(--border)]">
-              <button
-                type="button"
-                onClick={() => setBlocksOpen((open) => !open)}
-                aria-expanded={blocksOpen}
-                aria-controls={`${variant}-blocks-nav`}
-                aria-label={`${blocksOpen ? "Collapse" : "Expand"} Building blocks`}
-                data-active={blocksActive ? "true" : undefined}
-                className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-3 text-left text-[13px] leading-snug transition-colors ${
-                  blocksActive
-                    ? "font-semibold text-[var(--text)]"
-                    : "text-[var(--secondary)] hover:bg-[var(--surface)]/50 hover:text-[var(--text)]"
-                }`}
-              >
-                <Blocks
-                  className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
-                  aria-hidden="true"
-                />
-                <span className="truncate">Building blocks</span>
-                <ChevronDown
-                  className={`ml-auto h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
-                    blocksOpen ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {blocksOpen && (
-                <div
-                  id={`${variant}-blocks-nav`}
-                  className="mb-2 ml-3 space-y-0.5 border-l border-[var(--border)] pl-2.5"
-                >
-                  <Link
-                    href="/blocks"
-                    onClick={onNavigate}
-                    aria-current={pathname === "/blocks" ? "page" : undefined}
-                    data-active={pathname === "/blocks" ? "true" : undefined}
-                    className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
-                      pathname === "/blocks"
-                        ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
-                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
-                    }`}
-                  >
-                    <LayoutGrid
-                      className="h-3 w-3 shrink-0 opacity-70"
-                      aria-hidden="true"
-                    />
-                    Overview
-                  </Link>
-                  {BLOCK_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={onNavigate}
-                      className="block truncate rounded-md px-2 py-1 text-xs text-[var(--mute)] transition-colors hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </li>
           </ul>
         </nav>
 
-        <div className="mt-7">
-          <div className="flex items-baseline justify-between gap-2 px-2 pb-2">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--mute)]">
-              Categories
-            </p>
-            <Link
-              href="/components"
-              onClick={onNavigate}
-              aria-current={pathname === "/components" ? "page" : undefined}
-              className={`text-[11px] font-medium transition-colors ${
-                pathname === "/components"
-                  ? "text-[var(--acc)]"
-                  : "text-[var(--mute)] hover:text-[var(--text)]"
-              }`}
-            >
-              All {components.length}
-            </Link>
-          </div>
-
+        <div className="mt-1">
           <ul>
             {groupedCategories.map((category) => {
               const open = openCategories.has(category.id);
@@ -364,35 +293,48 @@ export function DocsSidebar({
                   key={category.id}
                   className="border-b border-dotted border-[var(--border)]"
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleCategory(category.id)}
-                    aria-expanded={open}
-                    aria-controls={`${variant}-docs-cat-${category.id}`}
-                    aria-label={`${open ? "Collapse" : "Expand"} ${
-                      category.name
-                    }`}
-                    data-active={categoryActive ? "true" : undefined}
-                    className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-3 text-left text-[13px] leading-snug transition-colors ${
-                      categoryActive
-                        ? "font-semibold text-[var(--text)]"
-                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/50 hover:text-[var(--text)]"
-                    }`}
-                  >
-                    <CategoryIcon
-                      className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">
-                      {categoryShortLabel(category.id, category.name)}
-                    </span>
-                    <ChevronDown
-                      className={`ml-auto h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
-                        open ? "rotate-180" : ""
+                  <div className="flex items-center rounded-lg transition-colors hover:bg-[var(--surface)]/50">
+                    <Link
+                      href={`/components/category/${category.id}`}
+                      onClick={() => {
+                        openCategory(category.id);
+                        onNavigate?.();
+                      }}
+                      aria-expanded={open}
+                      aria-controls={`${variant}-docs-cat-${category.id}`}
+                      data-active={categoryActive ? "true" : undefined}
+                      className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-3 text-[13px] leading-snug transition-colors ${
+                        categoryActive
+                          ? "font-semibold text-[var(--text)]"
+                          : "text-[var(--secondary)] hover:text-[var(--text)]"
                       }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                    >
+                      <CategoryIcon
+                        className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">
+                        {categoryShortLabel(category.id, category.name)}
+                      </span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(category.id)}
+                      aria-expanded={open}
+                      aria-controls={`${variant}-docs-cat-${category.id}`}
+                      aria-label={`${open ? "Collapse" : "Expand"} ${
+                        category.name
+                      }`}
+                      className="mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                    >
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform ${
+                          open ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
 
                   {open && (
                     <div
@@ -446,6 +388,82 @@ export function DocsSidebar({
                 </li>
               );
             })}
+
+            <li className="border-b border-dotted border-[var(--border)]">
+              <div className="flex items-center rounded-lg transition-colors hover:bg-[var(--surface)]/50">
+                <Link
+                  href="/blocks"
+                  onClick={() => {
+                    setBlocksOpen(true);
+                    onNavigate?.();
+                  }}
+                  aria-expanded={blocksOpen}
+                  aria-controls={`${variant}-blocks-nav`}
+                  data-active={blocksActive ? "true" : undefined}
+                  className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-3 text-[13px] leading-snug transition-colors ${
+                    blocksActive
+                      ? "font-semibold text-[var(--text)]"
+                      : "text-[var(--secondary)] hover:text-[var(--text)]"
+                  }`}
+                >
+                  <Blocks
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">Building blocks</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setBlocksOpen((open) => !open)}
+                  aria-expanded={blocksOpen}
+                  aria-controls={`${variant}-blocks-nav`}
+                  aria-label={`${blocksOpen ? "Collapse" : "Expand"} Building blocks`}
+                  className="mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                >
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      blocksOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+
+              {blocksOpen && (
+                <div
+                  id={`${variant}-blocks-nav`}
+                  className="mb-2 ml-3 space-y-0.5 border-l border-[var(--border)] pl-2.5"
+                >
+                  <Link
+                    href="/blocks"
+                    onClick={onNavigate}
+                    aria-current={pathname === "/blocks" ? "page" : undefined}
+                    data-active={pathname === "/blocks" ? "true" : undefined}
+                    className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                      pathname === "/blocks"
+                        ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                    }`}
+                  >
+                    <LayoutGrid
+                      className="h-3 w-3 shrink-0 opacity-70"
+                      aria-hidden="true"
+                    />
+                    Overview
+                  </Link>
+                  {BLOCK_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onNavigate}
+                      className="block truncate rounded-md px-2 py-1 text-xs text-[var(--mute)] transition-colors hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </li>
 
           </ul>
         </div>
