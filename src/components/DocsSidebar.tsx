@@ -14,6 +14,7 @@ import {
   Github,
   History,
   Layers,
+  LayoutGrid,
   MousePointerClick,
   Palette,
   Search,
@@ -280,70 +281,72 @@ export function DocsSidebar({
 
               return (
                 <li key={category.id}>
-                  <div
-                    className={`flex items-center rounded-lg transition-colors ${
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!isFiltering) toggleCategory(category.id);
+                    }}
+                    aria-expanded={open}
+                    aria-controls={`${variant}-docs-cat-${category.id}`}
+                    aria-label={`${open ? "Collapse" : "Expand"} ${
+                      category.name
+                    }, ${isFiltering ? category.items.length : category.count} components`}
+                    data-active={categoryActive ? "true" : undefined}
+                    className={`flex w-full min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug transition-colors ${
                       categoryActive
-                        ? "bg-[var(--acc)]/10"
-                        : "hover:bg-[var(--surface)]/70"
+                        ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                        : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
                     }`}
                   >
-                    <Link
-                      href={`/components/category/${category.id}`}
-                      onClick={onNavigate}
-                      aria-current={
-                        pathname === `/components/category/${category.id}`
-                          ? "page"
-                          : undefined
-                      }
-                      data-active={categoryActive ? "true" : undefined}
-                      className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 text-[13px] leading-snug transition-colors ${
+                    <CategoryIcon
+                      className={`h-3.5 w-3.5 shrink-0 ${
                         categoryActive
-                          ? "font-medium text-[var(--acc)]"
-                          : "text-[var(--secondary)] hover:text-[var(--text)]"
+                          ? "text-[var(--acc)]"
+                          : "text-[var(--mute)]"
                       }`}
-                    >
-                      <CategoryIcon
-                        className={`h-3.5 w-3.5 shrink-0 ${
-                          categoryActive
-                            ? "text-[var(--acc)]"
-                            : "text-[var(--mute)]"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">
-                        {categoryShortLabel(category.id, category.name)}
-                      </span>
-                      <span className="ml-auto shrink-0 font-mono text-[10px] text-[var(--mute)]">
-                        {isFiltering ? category.items.length : category.count}
-                      </span>
-                    </Link>
-
-                    {!isFiltering && (
-                      <button
-                        type="button"
-                        onClick={() => toggleCategory(category.id)}
-                        aria-expanded={open}
-                        aria-controls={`${variant}-docs-cat-${category.id}`}
-                        aria-label={`${open ? "Collapse" : "Expand"} ${
-                          category.name
-                        }`}
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
-                      >
-                        <ChevronDown
-                          className={`h-3.5 w-3.5 transition-transform ${
-                            open ? "rotate-180" : ""
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    )}
-                  </div>
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">
+                      {categoryShortLabel(category.id, category.name)}
+                    </span>
+                    <span className="ml-auto shrink-0 font-mono text-[10px] text-[var(--mute)]">
+                      {isFiltering ? category.items.length : category.count}
+                    </span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 shrink-0 text-[var(--mute)] transition-transform ${
+                        open ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
 
                   {open && (
                     <div
                       id={`${variant}-docs-cat-${category.id}`}
                       className="mb-1 ml-3 mt-0.5 space-y-px border-l border-[var(--border)] pl-2.5"
                     >
+                      <Link
+                        href={`/components/category/${category.id}`}
+                        onClick={onNavigate}
+                        aria-current={
+                          pathname === `/components/category/${category.id}`
+                            ? "page"
+                            : undefined
+                        }
+                        data-active={
+                          pathname === `/components/category/${category.id}`
+                            ? "true"
+                            : undefined
+                        }
+                        className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
+                          pathname === `/components/category/${category.id}`
+                            ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                            : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                        }`}
+                      >
+                        <LayoutGrid className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
+                        Overview
+                      </Link>
                       {category.items.map((component) => {
                         const active =
                           pathname === `/components/${component.slug}`;
