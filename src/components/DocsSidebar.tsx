@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
-  Blocks,
   BookOpen,
   ChartLine,
   ChevronDown,
@@ -15,6 +14,7 @@ import {
   History,
   Layers,
   LayoutGrid,
+  LayoutTemplate,
   MousePointerClick,
   Palette,
   Search,
@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { getAllComponents, getCategories } from "@/lib/registry";
 import { categoryShortLabel } from "@/lib/categoryLabels";
+import { PAGE_CATALOG } from "@/lib/pageCatalog";
 import { AnimeLogo } from "./AnimeLogo";
 
 const DOC_NAV: { href: string; label: string; icon: LucideIcon }[] = [
@@ -39,16 +40,10 @@ const DOC_NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/changelog", label: "Changelog", icon: History },
 ];
 
-const BLOCK_LINKS = [
-  { href: "/blocks#login", label: "Login" },
-  { href: "/blocks#signup", label: "Sign Up" },
-  { href: "/blocks#sidebar", label: "Sidebar Shell" },
-  { href: "/blocks#analytics", label: "Analytics" },
-  { href: "/blocks#settings", label: "Settings" },
-  { href: "/blocks#billing", label: "Billing" },
-  { href: "/blocks#upload", label: "Asset Upload" },
-  { href: "/blocks#empty", label: "Empty State" },
-];
+const PAGE_LINKS = PAGE_CATALOG.map((page) => ({
+  href: `/pages/${page.slug}`,
+  label: page.name,
+}));
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   actions: MousePointerClick,
@@ -80,10 +75,10 @@ export function DocsSidebar({
   const components = getAllComponents();
 
   const docsActive = DOC_NAV.some((item) => pathname === item.href);
-  const blocksActive = pathname.startsWith("/blocks");
+  const pagesActive = pathname.startsWith("/pages") || pathname.startsWith("/blocks");
 
   const [docsOpen, setDocsOpen] = useState(docsActive);
-  const [blocksOpen, setBlocksOpen] = useState(blocksActive);
+  const [pagesOpen, setPagesOpen] = useState(pagesActive);
   const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -106,8 +101,8 @@ export function DocsSidebar({
   }, [docsActive]);
 
   useEffect(() => {
-    if (blocksActive) setBlocksOpen(true);
-  }, [blocksActive]);
+    if (pagesActive) setPagesOpen(true);
+  }, [pagesActive]);
 
   useEffect(() => {
     if (!activeCategoryId) return;
@@ -144,7 +139,7 @@ export function DocsSidebar({
     if (outOfView) {
       container.scrollTop += activeRect.top - containerRect.top - 64;
     }
-  }, [pathname, openCategories, docsOpen, blocksOpen]);
+  }, [pathname, openCategories, docsOpen, pagesOpen]);
 
   const toggleCategory = (id: string) => {
     setOpenCategories((current) => {
@@ -392,55 +387,55 @@ export function DocsSidebar({
             <li className="border-b border-dotted border-[var(--border)]">
               <div className="flex items-center rounded-lg transition-colors hover:bg-[var(--surface)]/50">
                 <Link
-                  href="/blocks"
+                  href="/pages"
                   onClick={() => {
-                    setBlocksOpen(true);
+                    setPagesOpen(true);
                     onNavigate?.();
                   }}
-                  aria-expanded={blocksOpen}
-                  aria-controls={`${variant}-blocks-nav`}
-                  data-active={blocksActive ? "true" : undefined}
+                  aria-expanded={pagesOpen}
+                  aria-controls={`${variant}-pages-nav`}
+                  data-active={pagesActive ? "true" : undefined}
                   className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-3 text-[13px] leading-snug transition-colors ${
-                    blocksActive
+                    pagesActive
                       ? "font-semibold text-[var(--text)]"
                       : "text-[var(--secondary)] hover:text-[var(--text)]"
                   }`}
                 >
-                  <Blocks
+                  <LayoutTemplate
                     className="h-3.5 w-3.5 shrink-0 text-[var(--mute)]"
                     aria-hidden="true"
                   />
-                  <span className="truncate">Building blocks</span>
+                  <span className="truncate">Pages</span>
                 </Link>
                 <button
                   type="button"
-                  onClick={() => setBlocksOpen((open) => !open)}
-                  aria-expanded={blocksOpen}
-                  aria-controls={`${variant}-blocks-nav`}
-                  aria-label={`${blocksOpen ? "Collapse" : "Expand"} Building blocks`}
+                  onClick={() => setPagesOpen((open) => !open)}
+                  aria-expanded={pagesOpen}
+                  aria-controls={`${variant}-pages-nav`}
+                  aria-label={`${pagesOpen ? "Collapse" : "Expand"} Pages`}
                   className="mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-md text-[var(--mute)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text)]"
                 >
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform ${
-                      blocksOpen ? "rotate-180" : ""
+                      pagesOpen ? "rotate-180" : ""
                     }`}
                     aria-hidden="true"
                   />
                 </button>
               </div>
 
-              {blocksOpen && (
+              {pagesOpen && (
                 <div
-                  id={`${variant}-blocks-nav`}
+                  id={`${variant}-pages-nav`}
                   className="mb-2 ml-3 space-y-0.5 border-l border-[var(--border)] pl-2.5"
                 >
                   <Link
-                    href="/blocks"
+                    href="/pages"
                     onClick={onNavigate}
-                    aria-current={pathname === "/blocks" ? "page" : undefined}
-                    data-active={pathname === "/blocks" ? "true" : undefined}
+                    aria-current={pathname === "/pages" ? "page" : undefined}
+                    data-active={pathname === "/pages" ? "true" : undefined}
                     className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-xs transition-colors ${
-                      pathname === "/blocks"
+                      pathname === "/pages"
                         ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
                         : "text-[var(--secondary)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
                     }`}
@@ -451,16 +446,25 @@ export function DocsSidebar({
                     />
                     Overview
                   </Link>
-                  {BLOCK_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={onNavigate}
-                      className="block truncate rounded-md px-2 py-1 text-xs text-[var(--mute)] transition-colors hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                  {PAGE_LINKS.map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={active ? "page" : undefined}
+                        data-active={active ? "true" : undefined}
+                        className={`block truncate rounded-md px-2 py-1 text-xs transition-colors ${
+                          active
+                            ? "bg-[var(--acc)]/10 font-medium text-[var(--acc)]"
+                            : "text-[var(--mute)] hover:bg-[var(--surface)]/70 hover:text-[var(--text)]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
                 </div>
               )}
             </li>

@@ -20,7 +20,7 @@ export function Footer() {
           title: "Library",
           links: [
             { label: `All ${counts.components} Components`, href: "/components" },
-            { label: "UI Blocks", href: "/blocks" },
+            { label: "Pages & Templates", href: "/pages" },
             { label: "Theme Studio", href: "/docs/theming" },
             { label: "VFX Architecture", href: "/docs/architecture" },
           ],

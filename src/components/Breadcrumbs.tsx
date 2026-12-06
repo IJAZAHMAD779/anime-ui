@@ -9,6 +9,7 @@ import {
   getComponentBySlug,
 } from "@/lib/registry";
 import { categoryShortLabel } from "@/lib/categoryLabels";
+import { getPageBySlug } from "@/lib/pageCatalog";
 
 type Crumb = {
   label: string;
@@ -61,8 +62,21 @@ function crumbsForPath(pathname: string): Crumb[] {
     }
   }
 
+  if (pathname === "/pages") {
+    return [{ label: "Pages", href: "/pages" }, { label: "Overview" }];
+  }
+
+  const pageMatch = pathname.match(/^\/pages\/([^/]+)$/);
+  if (pageMatch) {
+    const page = getPageBySlug(pageMatch[1]);
+    return [
+      { label: "Pages", href: "/pages" },
+      { label: page?.name ?? "Template" },
+    ];
+  }
+
   if (pathname === "/blocks") {
-    return [{ label: "Blocks", href: "/blocks" }, { label: "Overview" }];
+    return [{ label: "Pages", href: "/pages" }, { label: "Overview" }];
   }
 
   if (DOC_LABELS[pathname]) {
