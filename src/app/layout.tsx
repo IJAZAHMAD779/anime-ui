@@ -1,75 +1,19 @@
 import type { Metadata } from "next";
-import {
-  Archivo_Black,
-  Inter_Tight,
-  JetBrains_Mono,
-  Kaushan_Script,
-  Michroma,
-  Syncopate,
-  Unbounded,
-} from "next/font/google";
+import "@fontsource/inter-tight/latin-300.css";
+import "@fontsource/inter-tight/latin-400.css";
+import "@fontsource/inter-tight/latin-500.css";
+import "@fontsource/inter-tight/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "@fontsource/kaushan-script/latin-400.css";
+import "@fontsource/unbounded/latin-700.css";
+import "@fontsource/syncopate/latin-700.css";
+import "@fontsource/michroma/latin-400.css";
+import "@fontsource/archivo-black/latin-400.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import counts from "@/data/counts.json";
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const kaushanScript = Kaushan_Script({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-});
-
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-unbounded",
-  display: "swap",
-});
-
-const syncopate = Syncopate({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-syncopate",
-  display: "swap",
-});
-
-const michroma = Michroma({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-michroma",
-  display: "swap",
-});
-
-const archivoBlack = Archivo_Black({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-const fontVars = [
-  interTight.variable,
-  jetbrainsMono.variable,
-  kaushanScript.variable,
-  unbounded.variable,
-  syncopate.variable,
-  michroma.variable,
-  archivoBlack.variable,
-].join(" ");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anime-ui.ijazahmad.dev"),
@@ -112,7 +56,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={fontVars} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="stylesheet" href="/cursors/goku.css" />
+      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <div className="flex-1">{children}</div>

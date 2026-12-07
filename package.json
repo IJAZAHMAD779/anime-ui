@@ -12,6 +12,13 @@
     "test:cli": "node scripts/cli-smoke.mjs"
   },
   "dependencies": {
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/kaushan-script": "^5.3.1",
+    "@fontsource/michroma": "^5.3.1",
+    "@fontsource/syncopate": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
     "lucide-react": "^0.475.0",
