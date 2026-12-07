@@ -15,6 +15,15 @@
   --pri: #16191f;
   --panel-dark: #12151b;
 
+  /* Self-hosted via @fontsource — keeps production builds independent of Google Fonts. */
+  --font-sans: "Inter Tight";
+  --font-mono: "JetBrains Mono";
+  --font-script: "Kaushan Script";
+  --font-unbounded: "Unbounded";
+  --font-syncopate: "Syncopate";
+  --font-michroma: "Michroma";
+  --font-archivo: "Archivo Black";
+
   /* Sakuga / Anime UI Web Component Variables */
   --sk-card: #ffffff;
   --sk-surf: #f4f6fa;
@@ -560,84 +569,5 @@ summary:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .docs-drawer {
     animation: none;
-  }
-}
-
-/* Dragonball Adventure cursors by HusenPo — rw-designer.com/cursor-set/son-goku
-   Released to the public domain. Remote ANI is the animated original; the
-   cursor-image and local PNGs are static fallbacks for browsers that cannot
-   decode ANI files or cannot reach the CDN. */
-@media (hover: hover) and (pointer: fine) {
-  html,
-  body {
-    cursor:
-      url("https://www.rw-designer.com/cursor-extern.php?id=54747") 8 8,
-      url("https://www.rw-designer.com/cursor-image/54747-48x48.png") 8 8,
-      url("/cursors/goku-normal.png") 8 8,
-      auto;
-  }
-
-  /* Text surfaces read as text… */
-  input,
-  textarea,
-  [contenteditable="true"],
-  pre,
-  code {
-    cursor:
-      url("https://www.rw-designer.com/cursor-extern.php?id=54749") 8 25,
-      url("https://www.rw-designer.com/cursor-image/54749-48x48.png") 8 25,
-      url("/cursors/goku-text.png") 8 25,
-      text;
-  }
-
-  /* …while every control gets Goku's Super Saiyan pointer. */
-  a,
-  button,
-  [role="button"],
-  [role="link"],
-  [role="tab"],
-  summary,
-  label,
-  select,
-  .cursor-pointer,
-  input[type="checkbox"],
-  input[type="radio"],
-  input[type="file"],
-  input[type="color"],
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"],
-  input[type="image"] {
-    cursor:
-      url("https://www.rw-designer.com/cursor-extern.php?id=54745") 8 8,
-      url("https://www.rw-designer.com/cursor-image/54745-48x48.png") 8 8,
-      url("/cursors/goku-link.png") 8 8,
-      pointer;
-  }
-
-  /* Nyoi-bo crosshair for sliders. */
-  input[type="range"] {
-    cursor:
-      url("https://www.rw-designer.com/cursor-extern.php?id=54748") 24 24,
-      url("https://www.rw-designer.com/cursor-image/54748-48x48.png") 24 24,
-      url("/cursors/goku-precision.png") 24 24,
-      crosshair;
-  }
-
-  /* Disabled affordances show Goku giving up. */
-  :is(input, button, select, textarea)[disabled],
-  :is(input, button, select, textarea)[aria-disabled="true"],
-  :is(input, button, select, textarea).cursor-not-allowed,
-  [disabled],
-  [disabled] *,
-  [aria-disabled="true"],
-  [aria-disabled="true"] *,
-  .cursor-not-allowed,
-  .cursor-not-allowed * {
-    cursor:
-      url("https://www.rw-designer.com/cursor-extern.php?id=54750") 24 12,
-      url("https://www.rw-designer.com/cursor-image/54750-48x48.png") 24 12,
-      url("/cursors/goku-unavailable.png") 24 12,
-      not-allowed;
   }
 }
