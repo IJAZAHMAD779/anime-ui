@@ -10,7 +10,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { AnimeCursor } from "@/components/AnimeCursor";
 import counts from "@/data/counts.json";
 
 const interTight = Inter_Tight({
@@ -117,7 +116,6 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <div className="flex-1">{children}</div>
-          <AnimeCursor />
         </ThemeProvider>
       </body>
     </html>
