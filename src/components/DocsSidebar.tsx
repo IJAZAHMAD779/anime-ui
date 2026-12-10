@@ -291,7 +291,18 @@ export function DocsSidebar({
                   <div className="flex items-center rounded-lg transition-colors hover:bg-[var(--surface)]/50">
                     <Link
                       href={`/components/category/${category.id}`}
-                      onClick={() => {
+                      onClick={(event) => {
+                        if (
+                          open &&
+                          !event.metaKey &&
+                          !event.ctrlKey &&
+                          !event.shiftKey &&
+                          event.button === 0
+                        ) {
+                          event.preventDefault();
+                          toggleCategory(category.id);
+                          return;
+                        }
                         openCategory(category.id);
                         onNavigate?.();
                       }}
@@ -388,7 +399,18 @@ export function DocsSidebar({
               <div className="flex items-center rounded-lg transition-colors hover:bg-[var(--surface)]/50">
                 <Link
                   href="/pages"
-                  onClick={() => {
+                  onClick={(event) => {
+                    if (
+                      pagesOpen &&
+                      !event.metaKey &&
+                      !event.ctrlKey &&
+                      !event.shiftKey &&
+                      event.button === 0
+                    ) {
+                      event.preventDefault();
+                      setPagesOpen(false);
+                      return;
+                    }
                     setPagesOpen(true);
                     onNavigate?.();
                   }}
