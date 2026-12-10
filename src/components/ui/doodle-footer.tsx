@@ -213,12 +213,12 @@ const PRESETS = {
 }
 
 const DEFAULT_CREW: CrewMember[] = [
-  { kind: "yeti", letter: 0, seat: "front", offset: -0.32, name: "Bruno", says: "Hungry. Got snacks?" },
-  { kind: "bird", letter: 1, seat: "top", offset: 0.02, name: "Pip", says: "Tweet us! Seriously." },
-  { kind: "mushroom", letter: 2, seat: "front", offset: 0.12, scale: 0.95, name: "Morel", says: "I'm a fun guy." },
-  { kind: "kid", letter: 4, seat: "top", offset: -0.05, name: "Juno", says: "Up here! Best seat in the house." },
-  { kind: "ghost", letter: 6, seat: "behind", offset: 0, name: "Boo", says: "Boo! …sorry. Hi." },
-  { kind: "cat", letter: 7, seat: "front", offset: 0.42, flip: true, name: "Patch", says: "Arr. Nice cursor." },
+  { kind: "yeti", letter: 0, seat: "front", offset: -0.32, name: "Bruno", says: "112 components. No deps." },
+  { kind: "bird", letter: 1, seat: "top", offset: 0.02, name: "Pip", says: "Spring physics inside." },
+  { kind: "mushroom", letter: 2, seat: "front", offset: 0.12, scale: 0.95, name: "Morel", says: "Grow your UI here." },
+  { kind: "kid", letter: 4, seat: "top", offset: -0.05, name: "Juno", says: "Canvas FX up here." },
+  { kind: "ghost", letter: 6, seat: "behind", offset: 0, name: "Boo", says: "No framework ghosts." },
+  { kind: "cat", letter: 7, seat: "front", offset: 0.42, flip: true, name: "Patch", says: "Copy, paste, ship." },
 ]
 
 const DEFAULT_COLUMNS: FooterColumn[] = [
