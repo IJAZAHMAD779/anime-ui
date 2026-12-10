@@ -57,9 +57,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="stylesheet" href="/cursors/goku.css" />
-      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>
           <div className="flex-1">{children}</div>
